@@ -1,4 +1,8 @@
 # Değişiklik günlüğü
+## F0.7 — 2026-12-04
+- F0.6 onaylı; 0 API maliyetli kişisel MVP.
+- 5 URL erişim denemesi, 4 doğrudan curl DNS hatası; 0 veri yanıtı. 66 kayıtlı matris, kanıt, rapor ve yerel güvenli test kılavuzu. F0.7 bloke.
+
 ## F0.6 — 2026-12-04
 - 66 kaynak kaydı birleştirildi; hak matrisi, maliyet ve teknik lisans ön denetimi.
 - 12 yeni test planı; F0.5 kullanıcı onaylı, açık maddeler korundu.
