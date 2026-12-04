@@ -1,4 +1,9 @@
 # Değişiklik günlüğü
+## F0.4 — 2026-12-04
+- Küresel veri kataloğu ve teknik rapor; kota modeli ve 18 test planı.
+- FRED arşiv/AI ve Twelve Data display kısıtları kaydedildi.
+- F0.3 kullanıcı onaylı; açık denetimler korunuyor.
+
 ## F0.3 — 2026-12-04
 - Türkiye veri kataloğu ve teknik fizibilite raporu.
 - EVDS3, MKK/KAP, BIST lisansları, takvim ve fon erişimi araştırıldı.

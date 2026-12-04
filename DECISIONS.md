@@ -12,3 +12,8 @@
 - D010 (öneri): BIST ve KAP otomasyonu sözleşme/entitlement onayına bağlı.
 - D011 (öneri): Ücretsiz başlangıç hedefi, ticari API satın alımı F0.6 onayına bağlı.
 - D012 (öneri): Fon ve metal referans verisi canlı fiyat olarak sunulmaz.
+
+- D013 (öneri): FRED arşiv/AI ve Twelve Basic gösterim izinleri netleşmeden kapalı.
+- D014 (öneri): Dünya Bankası ve CoinGecko Demo öncelikli koşullu pilot; IMF istatistikleri ayrı hak kontrolü.
+- D015 (öneri): Küresel endeks ve ETF, spot ve vadeli, referans ve canlı fiyat ayrılır.
+- D016 (öneri): Kaynak bazlı cache/archive/AI/export hakları varsayılan kapalı; F0.6 onayı gerekir.
