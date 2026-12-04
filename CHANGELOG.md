@@ -1,4 +1,8 @@
 # Değişiklik günlüğü
+## F0.5 — 2026-12-04
+- Haber kaynak kataloğu, teknik rapor ve entegrasyon planı; 20 test senaryosu.
+- F0.4 kullanıcı onaylı; önceki açık denetimler korunuyor.
+
 ## F0.4 — 2026-12-04
 - Küresel veri kataloğu ve teknik rapor; kota modeli ve 18 test planı.
 - FRED arşiv/AI ve Twelve Data display kısıtları kaydedildi.

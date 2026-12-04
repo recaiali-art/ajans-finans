@@ -17,3 +17,8 @@
 - D014 (öneri): Dünya Bankası ve CoinGecko Demo öncelikli koşullu pilot; IMF istatistikleri ayrı hak kontrolü.
 - D015 (öneri): Küresel endeks ve ETF, spot ve vadeli, referans ve canlı fiyat ayrılır.
 - D016 (öneri): Kaynak bazlı cache/archive/AI/export hakları varsayılan kapalı; F0.6 onayı gerekir.
+
+- D017 (öneri): Resmi RSS ve izinli metadata öncelikli; ücretli API zorunlu değil.
+- D018 (öneri): Olay kümesi kaynakları korur; ajans kopyaları bağımsız teyit sayılmaz.
+- D019 (öneri): Türkçe hedef-varlık duyarlılığı benchmark öncesi deneysel; AI opsiyonel.
+- D020 (öneri): Haber hakları alan bazlı ve varsayılan kapalı; paywall aşılmaz.
