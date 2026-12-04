@@ -7,3 +7,8 @@
 - D006 (öneri): borsapy kişisel pilot; veri dağıtımı lisans onayına bağlı.
 - D007 (öneri): Lightweight Charts öncelikli grafik pilotu, atıf zorunlu.
 - D008 (öneri): AI opsiyonel, FinBERT ağırlıkları lisans ve Türkçe test öncesi kullanılmaz.
+
+- D009 (öneri): EVDS3 ve TCMB XML resmi çekirdek; takvim izinli aktarım.
+- D010 (öneri): BIST ve KAP otomasyonu sözleşme/entitlement onayına bağlı.
+- D011 (öneri): Ücretsiz başlangıç hedefi, ticari API satın alımı F0.6 onayına bağlı.
+- D012 (öneri): Fon ve metal referans verisi canlı fiyat olarak sunulmaz.
