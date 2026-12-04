@@ -29,3 +29,5 @@
 - D024 (öneri): Ticari yayımlama ayrı sözleşme; kod lisansı ve veri hakkı bağımsız.
 
 - D025: F0.7 ortam kaynaklı erişim engeli; gerçek veri doğrulaması olmadan başarılı sayılmaz. Yeniden test gerekli.
+
+- F0.7.1: F0.7 kısmi teslim kullanıcı kabulü; bağımsız laboratuvar kaynakları teslim, yerel çalıştırma ve gerçek veri doğrulaması bekliyor. Önceki açık maddeler korunur.

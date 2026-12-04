@@ -28,3 +28,5 @@
 ## V1.0 — 2026-12-04
 - Ajans Finans başlangıç şartnamesi ve depo yönetim belgeleri.
 - Üretim kodu yok.
+
+- F0.7.1: F0.7 kısmi teslim kullanıcı kabulü; bağımsız laboratuvar kaynakları teslim, yerel çalıştırma ve gerçek veri doğrulaması bekliyor. Önceki açık maddeler korunur.
