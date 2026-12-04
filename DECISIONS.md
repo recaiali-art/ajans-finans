@@ -22,3 +22,8 @@
 - D018 (öneri): Olay kümesi kaynakları korur; ajans kopyaları bağımsız teyit sayılmaz.
 - D019 (öneri): Türkçe hedef-varlık duyarlılığı benchmark öncesi deneysel; AI opsiyonel.
 - D020 (öneri): Haber hakları alan bazlı ve varsayılan kapalı; paywall aşılmaz.
+
+- D021 (öneri): 0 API maliyetli yerel MVP; ücretli planlar ayrı onay.
+- D022 (öneri): Kaynak/plan/alan bazlı deny-by-default, inference ve training ayrı.
+- D023 (öneri): Abonelik bitişi ve hak değişiminde silme/retention denetimi.
+- D024 (öneri): Ticari yayımlama ayrı sözleşme; kod lisansı ve veri hakkı bağımsız.

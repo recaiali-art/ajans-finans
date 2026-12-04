@@ -1,4 +1,8 @@
 # Değişiklik günlüğü
+## F0.6 — 2026-12-04
+- 66 kaynak kaydı birleştirildi; hak matrisi, maliyet ve teknik lisans ön denetimi.
+- 12 yeni test planı; F0.5 kullanıcı onaylı, açık maddeler korundu.
+
 ## F0.5 — 2026-12-04
 - Haber kaynak kataloğu, teknik rapor ve entegrasyon planı; 20 test senaryosu.
 - F0.4 kullanıcı onaylı; önceki açık denetimler korunuyor.
