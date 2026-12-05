@@ -1,4 +1,16 @@
 # Proje durumu
+
+## Devir kontrol noktası — 2026-12-05
+- F0.7.2 yerel kabulü kullanıcı tarafından KISMİ olarak onaylandı.
+- Kanıt: TR05/G01/N12/N13 HTTP 200 ve temel şema başarısı; bağımsız doğruluk, kota ve nihai haklar açık.
+- F0.7.3 Data Validation Lab V1.1: 13 maddelik kapsam onaylı, henüz uygulanmadı. Üretim uygulaması yok.
+- Kaynak ZIP SHA256 doğrulandı; 66 ID üç matriste eşleşti; 9/9 mevcut sentetik test geçti.
+- Lime Edition #D3F36A onaylı. Eski temel tasarım paleti güncel referans değildir; özgün PDF henüz devir paketine alınamadı, ikincil nötr renk farkları açık.
+- Devir paketi KOŞULLU; özgün tasarım PDF'i eksik olduğu için nihai kabul tamamlanmadı.
+- 15 devir belgesi ve birleşik test kanıtları yerel koşullu teslim paketinde hazırlandı; bu commit bunları depoya eklemez.
+
+## Önceki kayıt (tarihsel)
+# Proje durumu
 2026-12-04 — F0.1, F0.2 statik ön inceleme ve F0.3 kullanıcı onaylı. F0.4 kullanıcı onaylı. F0.5 kullanıcı onaylı. F0.6 kullanıcı onaylı; sıfır API maliyetli kişisel MVP kabul edildi. F0.7 kısmi teslim, ağ/DNS nedeniyle BLOKE; 5 URL erişim denemesi, 0 veri yanıtı; yeniden test ve kullanıcı kabulü bekleniyor. F0.6 sözleşme, fiyat teklifleri, LICENSE pin ve FSEK uzman teyidi açık. F0.5 yayıncı hakları, GDELT şartları, canlı feed, model ve repo denetimleri açık. F0.2 tam kod, commit pin, CVE/SBOM, bağımlılık ve runtime denetimleri; F0.3 TEFAS API, EVDS kota, TÜİK otomasyon, KAP üretim ücreti, ticari teklifler; F0.4 aday kaynak hak/kota/endeks kapsamı; F0.6 lisans ve F0.7 canlı erişim testleri açık. 35 ürün, 13 TR ve 18 global ve 20 haber ve 12 lisans test planı çalıştırılmadı. Üretim kodu yok.
 
 - F0.7.1: F0.7 kısmi teslim kullanıcı kabulü; bağımsız laboratuvar kaynakları teslim, yerel çalıştırma ve gerçek veri doğrulaması bekliyor. Önceki açık maddeler korunur.

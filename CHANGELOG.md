@@ -1,4 +1,16 @@
 # Değişiklik günlüğü
+
+## Devir kontrol noktası — 2026-12-05
+- F0.7.2 yerel kabulü kullanıcı tarafından KISMİ olarak onaylandı.
+- Kanıt: TR05/G01/N12/N13 HTTP 200 ve temel şema başarısı; bağımsız doğruluk, kota ve nihai haklar açık.
+- F0.7.3 Data Validation Lab V1.1: 13 maddelik kapsam onaylı, henüz uygulanmadı. Üretim uygulaması yok.
+- Kaynak ZIP SHA256 doğrulandı; 66 ID üç matriste eşleşti; 9/9 mevcut sentetik test geçti.
+- Lime Edition #D3F36A onaylı. Eski temel tasarım paleti güncel referans değildir; özgün PDF henüz devir paketine alınamadı, ikincil nötr renk farkları açık.
+- Devir paketi KOŞULLU; özgün tasarım PDF'i eksik olduğu için nihai kabul tamamlanmadı.
+- 15 devir belgesi ve birleşik test kanıtları yerel koşullu teslim paketinde hazırlandı; bu commit bunları depoya eklemez.
+
+## Önceki kayıtlar
+# Değişiklik günlüğü
 ## F0.7 — 2026-12-04
 - F0.6 onaylı; 0 API maliyetli kişisel MVP.
 - 5 URL erişim denemesi, 4 doğrudan curl DNS hatası; 0 veri yanıtı. 66 kayıtlı matris, kanıt, rapor ve yerel güvenli test kılavuzu. F0.7 bloke.
