@@ -1,0 +1,298 @@
+{
+  "zip_bytes": 63842,
+  "sha256": "CD22799DF73BADC167B759076F2AE785D752DB529FB7CA835F6CA5F326A88144",
+  "zip_comment": "23f9d685f7abefe3dea287116d4bdd358fcc57b4",
+  "entries": 79,
+  "files": 57,
+  "uncompressed_bytes": 106542,
+  "crc": "PASS",
+  "unsafe_entries": [],
+  "pattern_hits": [],
+  "manifest": [
+    {
+      "path": "ajans-finans/.env.example",
+      "bytes": 68,
+      "sha256": "676264CBC4070C7FE93A44FB0D378EE8928289D5B5DCC4C790CE0EA33E260DF7"
+    },
+    {
+      "path": "ajans-finans/.github/workflows/.gitkeep",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "ajans-finans/.gitignore",
+      "bytes": 224,
+      "sha256": "2A78D9175341EBFE777548670AD7DE49C8BDF9A23EF53827961B30723DDF3B03"
+    },
+    {
+      "path": "ajans-finans/CHANGELOG.md",
+      "bytes": 1608,
+      "sha256": "FFE3DF51579083CA067A1047B835B27B377FF115FF9AA39567732AB09D70F568"
+    },
+    {
+      "path": "ajans-finans/DECISIONS.md",
+      "bytes": 2479,
+      "sha256": "4764BB866081F6B387E48AFFB1089CD4B8A8D7C468906D882DC513E2E04FB533"
+    },
+    {
+      "path": "ajans-finans/PROJECT_STATUS.md",
+      "bytes": 1071,
+      "sha256": "EC42855A73310A866119FED184C9FF4F1C3D51527F47003D2126ACB6BDF606AC"
+    },
+    {
+      "path": "ajans-finans/README.md",
+      "bytes": 628,
+      "sha256": "C51D7CBC87127EF689A1ED5324AD84653E55C341E8C9A3F731F1A3CC63411A18"
+    },
+    {
+      "path": "ajans-finans/SECURITY.md",
+      "bytes": 319,
+      "sha256": "A16B74363FE302F9A951D986EB3B121B65487715B6642578E0A17D60130531D2"
+    },
+    {
+      "path": "ajans-finans/adapters/.gitkeep",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "ajans-finans/apps/api/.gitkeep",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "ajans-finans/apps/web/.gitkeep",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "ajans-finans/assets/.gitkeep",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "ajans-finans/docs/architecture/.gitkeep",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "ajans-finans/docs/design/.gitkeep",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "ajans-finans/docs/foundation/00_README.md",
+      "bytes": 443,
+      "sha256": "1B77B35591A5E56883A033FF9D4ABEBCBD044331BAC264C42F1B96A94FCCE2F6"
+    },
+    {
+      "path": "ajans-finans/docs/foundation/01_Proje_Anayasasi.md",
+      "bytes": 915,
+      "sha256": "FF6BC83E53C48F3ECA43196899968077B92731D2087254C98DA5FBF2A52ADD61"
+    },
+    {
+      "path": "ajans-finans/docs/foundation/02_Repo_ve_Lisans_Incelemesi.md",
+      "bytes": 1680,
+      "sha256": "8CFB1AF9099783C189DEE73CB7D81BD7DDCB82A1FFDA2FB324674B563F15F49F"
+    },
+    {
+      "path": "ajans-finans/docs/foundation/03_Ozellik_Matrisi.md",
+      "bytes": 1052,
+      "sha256": "5C74B71395122EAAC8305B071E204AFDE6A947AB9A0B0EB09DDEDA32AC96DC60"
+    },
+    {
+      "path": "ajans-finans/docs/foundation/04_Veri_Katalogu.md",
+      "bytes": 1276,
+      "sha256": "BBDE52EF4BF6959E93F68F74FC095DA1618691A7E2DCA436E83D3690C9729DE1"
+    },
+    {
+      "path": "ajans-finans/docs/foundation/05_Teknik_Mimari.md",
+      "bytes": 1213,
+      "sha256": "ACCCE38A24D0586C76F6A50AC273B0CFB914ADEBD0D719452318ED6F5B88A924"
+    },
+    {
+      "path": "ajans-finans/docs/foundation/06_Veri_Sozlesmesi.md",
+      "bytes": 1068,
+      "sha256": "C5C554BF8B70A54DF245C0E83081CF987D6E9FD4B2412DF6352A0E4A70592823"
+    },
+    {
+      "path": "ajans-finans/docs/foundation/07_Tasarim_Sistemi.md",
+      "bytes": 1027,
+      "sha256": "9E8822361583127D0705AC7EE5ECF997670F7C22670A48AFF92D2B46F6DF5699"
+    },
+    {
+      "path": "ajans-finans/docs/foundation/08_Yol_Haritasi.md",
+      "bytes": 916,
+      "sha256": "19221FEE894EF60FDD1A0609C774AAE922D7562C3CC5741F1B126C9B6FB3019D"
+    },
+    {
+      "path": "ajans-finans/docs/foundation/09_Kabul_Testleri.md",
+      "bytes": 2623,
+      "sha256": "235B1B9CF6A72A72A306580A2707737C8DF3DD9F72A22B3D4850283B7EDC1870"
+    },
+    {
+      "path": "ajans-finans/docs/foundation/10_Baslangic_Promptu.md",
+      "bytes": 825,
+      "sha256": "57994A6DD7E9A1CC235B6DAFB4844885DB9FCF9C3FA41BAAEEEEA92A4A06455D"
+    },
+    {
+      "path": "ajans-finans/docs/foundation/11_Bulten_Standardi.md",
+      "bytes": 738,
+      "sha256": "9FC64C9122C5ED9CFF3DBF755FF4DDB6CE0C681EA67012FD0C45671D05EFB71B"
+    },
+    {
+      "path": "ajans-finans/docs/research/.gitkeep",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "ajans-finans/docs/research/F0.2_Comparison_Matrix.md",
+      "bytes": 1111,
+      "sha256": "6BA6108FA0D9F2E203CF6129B377CFEF9CB17B8F4AC8988F9006D1626BE50361"
+    },
+    {
+      "path": "ajans-finans/docs/research/F0.2_License_Matrix.md",
+      "bytes": 1062,
+      "sha256": "EFFBD382F11C20E1E88F2DF25C4C4AC9ADDB010324B9DD276F972109584780BA"
+    },
+    {
+      "path": "ajans-finans/docs/research/F0.2_Repository_Audit_V1.0.md",
+      "bytes": 5666,
+      "sha256": "6A71A899327AC7519AB9365B7317747FEE5C2A8832F0D9881C91654DA7C4F716"
+    },
+    {
+      "path": "ajans-finans/docs/research/F0.2_Reuse_Catalog.md",
+      "bytes": 981,
+      "sha256": "8AC2C75FC12CB8B424030AC70634F2EE145343C9500354CA6C4D9BF8FD7EDA69"
+    },
+    {
+      "path": "ajans-finans/docs/research/F0.2_Verification.md",
+      "bytes": 542,
+      "sha256": "5EEC096C95355DDC3D826B382E84FB61DE4BFEC589BFAAA8D9F9B55BA21D60C9"
+    },
+    {
+      "path": "ajans-finans/docs/research/F0.3_TR_Data_Catalog_V1.0.md",
+      "bytes": 3797,
+      "sha256": "CB6F2FB29BDD818077B5C2FDA929C6891AAAA7BE5B498B0270807A11E6D47DD7"
+    },
+    {
+      "path": "ajans-finans/docs/research/F0.3_TR_Technical_Report_V1.0.md",
+      "bytes": 4116,
+      "sha256": "C364596481659338E959EA0FF9C313DF30F06FD733909E7B5C74DF10669DCDC4"
+    },
+    {
+      "path": "ajans-finans/docs/research/F0.4_Global_Data_Catalog_V1.0.md",
+      "bytes": 3941,
+      "sha256": "D27E2194F6149F3973DECB63522975ECC56C82B00D7947768129901A7C103115"
+    },
+    {
+      "path": "ajans-finans/docs/research/F0.4_Global_Technical_Report_V1.0.md",
+      "bytes": 5276,
+      "sha256": "25B719BBC69CC36131059DEC1C0CE46EDB315AAE8C6EB016FC39DFA23EBBE955"
+    },
+    {
+      "path": "ajans-finans/docs/research/F0.5_News_Integration_Plan_V1.0.md",
+      "bytes": 2411,
+      "sha256": "B5F93F9D127394C1EE4FAB42445A45C46514E57C9395E69DF8FAAD4980BC9471"
+    },
+    {
+      "path": "ajans-finans/docs/research/F0.5_News_Source_Catalog_V1.0.md",
+      "bytes": 3240,
+      "sha256": "C65DC99BE151F69D682D2ECB308ABB2A3067C84FA9CC98611FDB5DDCE6FC7C12"
+    },
+    {
+      "path": "ajans-finans/docs/research/F0.5_News_Technical_Report_V1.0.md",
+      "bytes": 3706,
+      "sha256": "2533AD475DAAB0B8EDCDAA2F084C0A90437861A66BE485A24494177F1ACB5F3A"
+    },
+    {
+      "path": "ajans-finans/docs/research/F0.6_Cost_Report_V1.0.md",
+      "bytes": 2309,
+      "sha256": "BCB5187F4799AC1194D6987792692F8F6BCCB3E5CC9DD47E983F1723EC8FFA62"
+    },
+    {
+      "path": "ajans-finans/docs/research/F0.6_Rights_Matrix_V1.0.md",
+      "bytes": 9958,
+      "sha256": "D6E3F28F047512EF1830154D84A04C8221E979B8BF1E6D2B311EA177B5C0EB93"
+    },
+    {
+      "path": "ajans-finans/docs/research/F0.6_Technical_License_Audit_V1.0.md",
+      "bytes": 2896,
+      "sha256": "44B5B59911878EB6C5AFE891296C860C6ECA41E1B654F3B95D81D9C4E40AF4E8"
+    },
+    {
+      "path": "ajans-finans/docs/research/F0.6_Unified_Source_Register_V1.0.md",
+      "bytes": 11374,
+      "sha256": "7ABCB02DC75F4848362FF879E98D9296A2B92796075FBB4DA4134C847B795FFB"
+    },
+    {
+      "path": "ajans-finans/docs/research/F0.7_Live_Access_Evidence_V1.0.md",
+      "bytes": 1374,
+      "sha256": "F5042C343A9B3B3A8A686D280855F231E0A5CF2B270C3FA2E8ACA819E4B869B8"
+    },
+    {
+      "path": "ajans-finans/docs/research/F0.7_Secure_Local_Test_Guide_V1.0.md",
+      "bytes": 1520,
+      "sha256": "1E1820DDC6127302AA8649DCA520DAE2D230B88D5F1EE39F0761A9495E66CE72"
+    },
+    {
+      "path": "ajans-finans/docs/research/F0.7_Source_Test_Matrix_V1.0.md",
+      "bytes": 6956,
+      "sha256": "734046465B517E25C2E93B0A0ACFBD553C3CF69B8D861E5D16E6E5A726717BB5"
+    },
+    {
+      "path": "ajans-finans/docs/research/F0.7_Technical_Validation_Report_V1.0.md",
+      "bytes": 1444,
+      "sha256": "F55E1BEECAE28FE92AF60ED6F9F941A0D2A7AEB045C5C3AA68A3677293054AA1"
+    },
+    {
+      "path": "ajans-finans/docs/roadmap/.gitkeep",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "ajans-finans/fixtures/.gitkeep",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "ajans-finans/migrations/.gitkeep",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "ajans-finans/packages/contracts/.gitkeep",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "ajans-finans/scripts/.gitkeep",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "ajans-finans/tests/.gitkeep",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "ajans-finans/tools/data-validation-lab/README.md",
+      "bytes": 974,
+      "sha256": "EDEDE0624421D25C11BBA6A7BE7FBA288E5D13818BC4A16B5E69CE77F734B895"
+    },
+    {
+      "path": "ajans-finans/tools/data-validation-lab/index.html",
+      "bytes": 3404,
+      "sha256": "EDB4227A25A8415023954191A2E8AD083C109311B188619A0D04642E712D4F59"
+    },
+    {
+      "path": "ajans-finans/tools/data-validation-lab/lab.py",
+      "bytes": 7010,
+      "sha256": "9DE7EF06413646E16BA9DEBFBC569AC00D085881A86DF4C887D2EB42D2F70C1C"
+    },
+    {
+      "path": "ajans-finans/tools/data-validation-lab/test_lab.py",
+      "bytes": 1301,
+      "sha256": "B44C93555B88679BF2E2AAA1A866225BCF60E474FDC2F9787554049DF7FE2619"
+    }
+  ]
+}

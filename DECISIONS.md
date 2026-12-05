@@ -40,6 +40,6 @@
 - Kaynak ZIP SHA256 doğrulandı; 66 ID üç matriste eşleşti; 9/9 mevcut sentetik test geçti.
 - Lime Edition #D3F36A onaylı. Eski temel tasarım paleti güncel referans değildir; özgün PDF henüz devir paketine alınamadı, ikincil nötr renk farkları açık.
 - Devir paketi KOŞULLU; özgün tasarım PDF'i eksik olduğu için nihai kabul tamamlanmadı.
-- 15 devir belgesi ve birleşik test kanıtları yerel koşullu teslim paketinde hazırlandı; bu commit bunları depoya eklemez.
+- Kullanıcının açık yayın onayıyla 15 devir belgesi docs/handover/ ve test kanıtları docs/handover/evidence/ altında depoya eklendi. Özgün tasarım PDF’i hâlâ eksik; devir koşullu.
 
 F0.7.4 regresyon kabul kapısı öneri olarak kalır. Önceki öneri kararlar bu devirle onaylıya dönüştürülmez.

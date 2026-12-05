@@ -1,0 +1,15 @@
+Python 3.12.10; 2026-12-05; isolated extracted source; no live API calls
+test_atom (test_lab.Tests.test_atom) ... ok
+test_dtd (test_lab.Tests.test_dtd) ... ok
+test_errors (test_lab.Tests.test_errors) ... ok
+test_evds (test_lab.Tests.test_evds) ... ok
+test_gate (test_lab.Tests.test_gate) ... ok
+test_malformed (test_lab.Tests.test_malformed) ... ok
+test_rss (test_lab.Tests.test_rss) ... ok
+test_wb (test_lab.Tests.test_wb) ... ok
+test_xml (test_lab.Tests.test_xml) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.008s
+
+OK
