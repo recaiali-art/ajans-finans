@@ -1,5 +1,7 @@
-import unittest
-from lab import schema,run,classify,local_route
+import unittest, socket, ssl, urllib.error as e
+from unittest.mock import patch
+from email.message import Message
+from lab import schema,run,classify,local_route,network_error
 class Tests(unittest.TestCase):
  def test_local_routes(self):
   self.assertEqual(local_route("/"), "/")
@@ -8,6 +10,24 @@ class Tests(unittest.TestCase):
   self.assertEqual(local_route("/test?x=1"), "/test")
   for invalid in ("http://example.com/", "//example.com/", "/other", "/\\\\other", "/#fragment"):
    self.assertNotEqual(local_route(invalid), "/")
+ def test_network_classes(self):
+  for ex,expected in [(socket.gaierror(-2,"private"),"DNS"),(ssl.SSLError("private"),"TLS"),(TimeoutError("private"),"TIMEOUT"),(ConnectionResetError("private"),"CONNECTION"),(OSError("private"),"NETWORK")]:
+   with self.subTest(expected=expected):
+    self.assertEqual(network_error(ex)[0],expected)
+    with patch("lab.OPENER.open",side_effect=e.URLError(ex)):
+     result=run("N13",True)
+    self.assertEqual(result["error_class"],expected)
+    self.assertEqual(result["status"],"BAŞARISIZ")
+    self.assertNotIn("private",str(result))
+ def test_http_failure(self):
+  headers=Message()
+  headers["Retry-After"]="12"
+  with patch("lab.OPENER.open",side_effect=e.HTTPError("https://example.org",429,"private",headers,None)):
+   result=run("N13",True)
+  self.assertEqual(result["error_class"],"HTTP")
+  self.assertEqual(result["http"],429)
+  self.assertEqual(result["retry_after_seconds"],12)
+  self.assertNotIn("private",str(result))
  def test_gate(self): self.assertEqual(run("TR05",False)["status"],"BLOKE")
  def test_evds(self): self.assertEqual(run("TR04",True)["status"],"BLOKE")
  def test_xml(self): self.assertTrue(schema(b'<Tarih_Date Tarih="04.12.2026"><Currency CurrencyCode="USD"><Unit>1</Unit></Currency></Tarih_Date>',"xml")["schema_ok"])
