@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 
+import '../../state/kur_denetleyici.dart';
 import '../theme.dart';
 import 'ozet_tab.dart';
 
 /// Alt menülü ana kabuk: Özet · Piyasalar · Haberler · Arşiv · Daha.
 class HomeShell extends StatefulWidget {
-  const HomeShell({super.key, this.now});
+  const HomeShell({super.key, required this.kurlar, this.now});
 
+  final KurDenetleyici kurlar;
   final DateTime? now;
 
   @override
@@ -39,7 +41,7 @@ class _HomeShellState extends State<HomeShell> {
       body: IndexedStack(
         index: index,
         children: [
-          OzetTab(now: widget.now),
+          OzetTab(kurlar: widget.kurlar, now: widget.now),
           for (final t in _tabs.skip(1)) _SoonTab(tab: t),
         ],
       ),

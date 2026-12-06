@@ -198,3 +198,14 @@ double? _sayi(XmlElement e, String ad) {
 
 String _gun(DateTime d) =>
     '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+/// Özet ekranındaki kur kutuları, gösterim sırasıyla (proje sahibi seçti,
+/// 2026-12-06).
+const ozetKurKodlari = ['USD', 'EUR', 'GBP', 'CHF'];
+
+/// Kutuda büyük yazılan değer: TCMB döviz satış (proje sahibi seçti).
+/// Kaynakta boşsa null döner; ekranda "—" yazılır, sıfır yazılmaz.
+double? kutuDegeri(Kur? kur) => kur?.satis;
+
+/// TCMB kurları 4 ondalık basamakla verir; ekranda da öyle yazılır.
+const kurBasamak = 4;

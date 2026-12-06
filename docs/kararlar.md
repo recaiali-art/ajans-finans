@@ -12,6 +12,10 @@ yolu yeniden önermemek için bu dosyaya bakar. Yeni karar en üste eklenir.
 
 ## Verilmiş kararlar
 
+### Özet ekranında kur kutuları (2026-12-06)
+- **Proje sahibi seçti (kartla):** Kurlar Özet'te 2 sütunlu kutucuklar halinde durur. Kutular USD, EUR, GBP, CHF (bu sırayla). Kutuda büyük yazılan değer TCMB **döviz satış**; altında alış ve bülten tarihi.
+- **Proje sahibi onayladı (tuvalde):** Sayılar TCMB gibi 4 ondalık basamakla yazılır. Kutuda durum yazar: "güncel", "bugünkü bekleniyor", "eski bülten" (kırmızı çerçeve) ya da "veri yok" ("—"). Günlük değişim (yüzde) şimdilik gösterilmez; TCMB vermez ve önceki bülten saklanmaz.
+
 ### Minik Sofra düzenine geçiş (2026-12-06)
 - **Proje sahibi seçti (kartla):** Proje, Minik Sofra'nın çalışma düzeniyle yürür. Kökte `PROJE_KAYDI.md`, `AGENTS.md`, `CLAUDE.md` ve `CHANGELOG.md`; `docs/` altında kararlar, yol haritası, tasarım ve CI belgeleri; `proje-hafizasi` becerisi. Tek kısa ad: `ajans-finans`.
 - **Gerekçe:** Önceki düzen (F0.x fazları, onay kapıları, hash mühürleri, 66 kaynaklık matrisler, Antigravity kılavuzu) proje sahibine yorucu geldi ve çalışan bir ürüne ulaşmadı.

@@ -15,6 +15,16 @@ abstract final class Af {
   static const up = Color(0xFF15803D);
   static const down = Color(0xFFDC2626);
 
+  /// Beyaz kutuda etiket yazısı.
+  static const label = Color(0xFF3D3D3D);
+
+  /// Koyu gri kutuda ikincil yazı.
+  static const onGraphite = Color(0xFFE6E6E6);
+
+  /// Eski veri uyarısı (çerçeve) ve uyarı yazısı.
+  static const warnLine = Color(0xFFDC2626);
+  static const warnText = Color(0xFFB91C1C);
+
   static const radiusSmall = 18.0;
   static const radiusCard = 22.0;
 

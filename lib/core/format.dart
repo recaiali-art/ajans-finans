@@ -17,6 +17,9 @@ String uzunTarih(DateTime d) =>
 String kisaZaman(DateTime d) =>
     '${_iki(d.day)}.${_iki(d.month)} ${_iki(d.hour)}:${_iki(d.minute)}';
 
+/// Saatsiz gün: "05.12". TCMB bülteninde saat yoktur.
+String bultenGunuYazi(DateTime d) => '${_iki(d.day)}.${_iki(d.month)}';
+
 /// Türkçe ondalık sayı: 10021.456 → "10.021,46".
 String sayi(num? x, {int basamak = 2}) {
   if (x == null) return '—';

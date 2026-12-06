@@ -29,4 +29,9 @@ void main() {
     expect(yuzde(-0.8), '−%0,80');
     expect(yuzde(0), '%0,00');
   });
+
+  test('kur 4 basamak ve bülten günü saatsiz yazılır', () {
+    expect(sayi(44.2029, basamak: 4), '44,2029');
+    expect(bultenGunuYazi(DateTime(2026, 12, 5)), '05.12');
+  });
 }
