@@ -1,6 +1,7 @@
 import os, json, time, secrets, datetime as dt, urllib.request as u, urllib.error as e, xml.etree.ElementTree as ET
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
+from urllib.parse import urlsplit
 from email.utils import parsedate_to_datetime
 TOKEN=secrets.token_urlsafe(32)
 SOURCES={
@@ -76,12 +77,17 @@ def run(sid,allowed):
  except (ValueError,KeyError,TypeError,ET.ParseError): r.update(status="BAŞARISIZ",reason="Şema / boyut hatası")
  r["elapsed_ms"]=round((time.monotonic()-start)*1000)
  return r
+def local_route(target):
+ if not target.startswith("/") or target.startswith("//") or "\\" in target or "#" in target:
+  return None
+ return urlsplit(target).path
+
 class Handler(BaseHTTPRequestHandler):
  def log_message(self,*args): pass
  def send(self,body,kind,status=200):
   self.send_response(status); self.send_header("Content-Type",kind); self.send_header("Cache-Control","no-store"); self.send_header("X-Content-Type-Options","nosniff"); self.send_header("Content-Security-Policy","default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'"); self.end_headers(); self.wfile.write(body)
  def do_GET(self):
-  if self.headers.get("Host")!="127.0.0.1:8765" or self.path!="/": self.send(b"", "text/plain",403);return
+  if self.headers.get("Host")!="127.0.0.1:8765" or local_route(self.path)!="/": self.send(b"", "text/plain",403);return
   self.send(Path(__file__).with_name("index.html").read_text(encoding="utf-8").replace("__TOKEN__",TOKEN).encode(),"text/html; charset=utf-8")
  def do_POST(self):
   if self.path!="/test" or self.headers.get("Host")!="127.0.0.1:8765" or self.headers.get("Origin")!="http://127.0.0.1:8765" or self.headers.get("X-Lab-Token")!=TOKEN: self.send(b"{}", "application/json",403);return
