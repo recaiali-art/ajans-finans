@@ -1,6 +1,6 @@
 # Lisans, güvenlik ve maliyet kuralları
 
-5 Aralık 2026 · Kaynak kontrol noktası: `23f9d685f7abefe3dea287116d4bdd358fcc57b4`
+6 Aralık 2026 · Kaynak kontrol noktası: `23f9d685f7abefe3dea287116d4bdd358fcc57b4`
 
 Aşağıdaki metinler mevcut araştırma kayıtlarıdır, yeni hukuki teyit değildir. Kod lisansı veri kullanım hakkı sağlamaz. Ücretli API alınmadı; sıfır API bütçesi korunur. Fetch/display/cache/archive/redistribution/inference/training izinleri ayrı değerlendirilir; bilinmeyen hak açık sayılmaz. Paywall veya WAF aşılmaz. Gerçek anahtarlar rapora ve depoya girmez.
 

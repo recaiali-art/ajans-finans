@@ -1,12 +1,10 @@
 {
   "status": "published_in_containing_commit",
   "repository": "recaiali-art/ajans-finans",
-  "path": "docs/handover",
-  "authorization": "Kullanıcı, GitHub deposuna yüklenmesini onaylıyorum mesajıyla belge ve test kanıtlarının herkese açık yayınına açık onay verdi.",
   "documents": 15,
-  "source_code_changed": false,
-  "missing": [
-    "Ajans_Finans_Lime_Edition_V1.0.pdf"
-  ],
-  "handover_acceptance": "conditional"
+  "handover_delivery": "complete",
+  "product_acceptance": "F0.7.2 partial; F0.7.3 not implemented",
+  "missing": [],
+  "pdf_sha256": "2F2910D863787958E30991AB9110E6E908EDE86DB8C77BFD5206F54557DA1995",
+  "source_code_changed": false
 }

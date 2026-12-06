@@ -1,6 +1,6 @@
 # 66 veri kaynağı
 
-5 Aralık 2026 · Kaynak kontrol noktası: `23f9d685f7abefe3dea287116d4bdd358fcc57b4`
+6 Aralık 2026 · Kaynak kontrol noktası: `23f9d685f7abefe3dea287116d4bdd358fcc57b4`
 
 66/66 benzersiz kayıt üç matriste eşleşti. TR=17, G=22, N=27. Aşağıdaki katalog tarihsel kaynak metnidir; kaynak başına canlı doğrulama değildir. Tarihsel canlı başarı kanıtı bulunanlar TR05, G01, N12, N13; G13 anahtar/izin koşullu, TR04 ve N14 uç nokta/izin eksikliğiyle bloke.
 

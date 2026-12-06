@@ -1,6 +1,6 @@
 # Bilinen sorunlar
 
-5 Aralık 2026 · Kaynak kontrol noktası: `23f9d685f7abefe3dea287116d4bdd358fcc57b4`
+6 Aralık 2026 · Kaynak kontrol noktası: `23f9d685f7abefe3dea287116d4bdd358fcc57b4`
 
 | Kod | Açık iş |
 |---|---|
@@ -18,4 +18,4 @@
 | UI-001 | Lime Edition tasarımı |
 | UI-002 | Responsive ve erişilebilir arayüz |
 
-Ek açık işler: bağımsız doğruluk, kota, lisans/yeniden yayın hakları; EVDS3 ve SEC uç noktaları; CoinGecko anahtarlı test; repo/bağımlılık/lisans denetimleri. Devir engeli: özgün onaylı PDF eksik; ikincil tasarım renk farkı çözülmeli. Hata nedenleri kanıt olmadan kesinleştirilmez.
+Ek açık işler: bağımsız doğruluk, kota, lisans/yeniden yayın hakları; EVDS3 ve SEC uç noktaları; CoinGecko anahtarlı test; repo/bağımlılık/lisans denetimleri. 6 Aralık: PDF eksikliği kapandı; ikincil renkler PDF ile doğrulandı. Tasarım takibi: PDF sayfa 7 takvim sağ sütun kırpılması F1 aşamasında giderilmeli; özgün PDF değiştirilmedi. Hata nedenleri kanıt olmadan kesinleştirilmez.

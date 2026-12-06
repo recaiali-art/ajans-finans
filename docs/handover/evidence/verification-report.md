@@ -1,3 +1,9 @@
+# Güncel devir sonucu — 6 Aralık 2026
+
+Özgün PDF eklendi, 12 sayfa incelendi ve renk belirsizliği çözüldü. Devir paketi tamamlandı. PDF kontrolü: pdf-review.md ve pdf-check.json. Aşağıdaki 5 Aralık raporu tarihsel denetim kaydıdır; içindeki PDF eksikliği ve koşullu teslim ifadeleri bu güncellemeyle kapanmıştır. Güncel GitHub kaydı: ../GITHUB_DELIVERY.json.
+
+## 5 Aralık tarihsel raporu
+
 # Ajans Finans — Arşiv doğrulama raporu
 
 ## Arşiv ve SHA256 doğrulaması

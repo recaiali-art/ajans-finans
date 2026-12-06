@@ -1,6 +1,6 @@
 # Geliştirme yol haritası
 
-5 Aralık 2026 · Kaynak kontrol noktası: `23f9d685f7abefe3dea287116d4bdd358fcc57b4`
+6 Aralık 2026 · Kaynak kontrol noktası: `23f9d685f7abefe3dea287116d4bdd358fcc57b4`
 
 Sırada F0.7.3 V1.1 var; uygulanmadı. F0.7.4 yerel kabul/regresyon kontrol noktası öneridir. Ardından F0.8 mimari ve F0.9 fizibilite kapanışı. F1 görsel referans, tasarım sistemi, eksik ekranlar, responsive/koyu tema, prototip ve kullanıcı kabulü olarak ilerler.
 

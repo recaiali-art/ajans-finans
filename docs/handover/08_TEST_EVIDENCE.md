@@ -1,6 +1,6 @@
 # Test kanıtları
 
-5 Aralık 2026 · Kaynak kontrol noktası: `23f9d685f7abefe3dea287116d4bdd358fcc57b4`
+6 Aralık 2026 · Kaynak kontrol noktası: `23f9d685f7abefe3dea287116d4bdd358fcc57b4`
 
 Tarihsel yerel raporlar evidence klasörüne özgün içerikleriyle alındı. İki JSON/Markdown çifti yapısal olarak eşleşiyor; toplam altı kayıt var. Eski ECB hatası ve izin engeli silinmedi.
 

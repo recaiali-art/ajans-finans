@@ -1,3 +1,13 @@
+## Devir paketi tamamlandı — 2026-12-06
+- Özgün Ajans_Finans_Lime_Edition_V1.0.pdf docs/handover/design/ altında eklendi; 12 sayfa incelendi.
+- Palet doğrulandı: #D3F36A, Ink #111111, Mist #F5F6F2. Önceki PDF eksikliği ve renk belirsizliği kapandı.
+- 15 devir belgesi, 66 kaynak kaydı, eski/yeni test kanıtları, kaynak ZIP yedeği ve başlangıç promptu yerel nihai pakette mevcut.
+- Kaynak kodu değişmedi. F0.7.2 kısmi kabul; F0.7.3 kapsamı onaylı ancak uygulanmadı. Üretim uygulaması geliştirilmedi.
+- PDF'deki örnek finansal/lisans verileri gerçek doğrulama değildir. Takvim sağ sütun kırpılması F1 takip maddesidir.
+- Önceki kayıtlar tarihsel durumdur; güncel devir sonucu bu bölümde ve docs/handover/GITHUB_DELIVERY.json içindedir.
+
+## Önceki kayıtlar (tarihsel)
+
 # Proje durumu
 
 ## Devir kontrol noktası — 2026-12-05

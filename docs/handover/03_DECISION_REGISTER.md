@@ -1,6 +1,6 @@
 # Karar kaydı
 
-5 Aralık 2026 · Kaynak kontrol noktası: `23f9d685f7abefe3dea287116d4bdd358fcc57b4`
+6 Aralık 2026 · Kaynak kontrol noktası: `23f9d685f7abefe3dea287116d4bdd358fcc57b4`
 
 # Karar kaydı
 - D001: Ajans Finans adı; public depo, kişisel veri ve sırlar hariç.
@@ -44,3 +44,6 @@
 - F0.7.4 kabul/regresyon kapısı öneridir; ayrıca onaylanmış sayılmaz.
 
 Kaynak sohbet: 6b127e5a-2510-83ed-bfaf-379ab3dbe46d. Kısmi kabul kullanıcı mesajı: ae155224-f8ec-4283-82aa-c6415e80cbd6; tasarım kabulü: bbb21ba8-d37d-475e-aab9-0f908a546ce9. D005–D020 ve D022–D024 gibi eski öneriler bu aktarım nedeniyle onaylıya çevrilmedi.
+
+## 6 Aralık 2026 devir kapanışı
+Kullanıcı özgün PDF dosyasını sağladı. PDF değiştirilmeden pakete eklendi; önceki renk özeti farkı PDF sayfa 1–2 ile çözüldü. Devir tamamlandı; F0.7.2 kısmi kabul ve F0.7.3 uygulanmadı durumu korundu.

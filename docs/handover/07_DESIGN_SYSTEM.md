@@ -1,11 +1,28 @@
 # Lime Edition tasarım sistemi
 
-5 Aralık 2026 · Kaynak kontrol noktası: `23f9d685f7abefe3dea287116d4bdd358fcc57b4`
+6 Aralık 2026 · Kullanıcının sağladığı özgün PDF esas alınmıştır.
 
-Onaylı ortak karar: #FFE600 sarı yerine #D3F36A lime; Inter ve Inter Tight; modern, minimalist, editoryal karakter; finansal artış/azalış rengi marka renginden ayrı. Rahat/kompakt görünüm, açık/koyu/sistem teması, masaüstü/tablet yatay/tablet dikey/mobil hedefleri onaylıdır. Bunlar uygulanmış özellikler değildir.
+Referans: ../design/Ajans_Finans_Lime_Edition_V1.0.pdf. PDF 4 Aralık 2026 tarihli, 12 sayfadır; kapak, tasarım kararları, 8 ekran ve 2 ortak bileşen içerir. Dosya değiştirilmedi; tüm sayfaları render edilerek incelendi.
 
-İlk tasarım kabul mesajı: Ink #111111, Mist #F5F6F2, Hover #B9DA4D, Soft lime #EAF7C4, Surface #FFFFFF. Son F0.7.3 özetinde koyu #161616 ve zemin #F4F5F0 geçer. Ana lime ve beyaz yüzey ortak; ikincil nötr tonlar özgün PDF ile kesinleştirilmeli. Arşivdeki eski teal palet onaylı Lime Edition yerine kullanılamaz.
+| Rol | Renk |
+|---|---|
+| Ana marka | #D3F36A |
+| Ink | #111111 |
+| Mist | #F5F6F2 |
+| Hover | #B9DA4D |
+| Soft lime | #EAF7C4 |
+| Surface | #FFFFFF |
+| Yükseliş | #15803D |
+| Düşüş | #DC2626 |
+| Uyarı | #D97706 |
+| Nötr | #64748B |
 
-Ajans_Finans_Lime_Edition_V1.0.pdf önceki sohbetin 18ed94e8-1115-43c5-bf6a-5cac1456be4e mesajında 12 sayfa olarak teslim edilmiş. Dosya bu pakette yok; görsel içerik incelenemedi. Koyu tema, tablet ve eksik modüller önceki kayıtta henüz üretilmemiş.
+PDF sayfa 1–2, önceki sohbet özetindeki #161616/#F4F5F0 yerine #111111/#F5F6F2 değerlerini doğruluyor. Eski temel belgelerdeki teal palet tarihsel kayıttır, güncel tasarım referansı değildir.
 
-Kabul hedefi: metin/odak kontrastı, klavye erişimi, okunur kartlar, renk dışı durum göstergeleri, 360–1440 px görev akışları. Gerçek tarayıcı kabul testi bu devirde yapılmadı.
+Inter ve Inter Tight hedef tipografidir; PDF yerel font/yedek font kullanılabileceğini belirtir. Modern, minimalist ve editoryal karakter korunur. Marka rengi yükseliş anlamına gelmez; lime yüzeyde koyu metin kullanılır.
+
+Ekranlar: masaüstü kontrol merkezi, mobil kontrol merkezi, piyasalar, haber merkezi, ekonomik takvim, günlük bülten, arşiv, ayarlar/yedek. Bileşenler: üst bar ve yan menü. PDF statik görsel referanstır; finansal veriler, lisans doğrulandı etiketleri ve kaynak sağlığı durumları örnektir. Canlı entegrasyon veya hak onayı kanıtı sayılmaz.
+
+Rahat/kompakt yoğunluk; açık/koyu/sistem teması; masaüstü/tablet/mobil destek F1 hedefleridir. Koyu tema, tablet ve eksik modüller PDF'de henüz üretilmemiştir. Sayfa 7 ekonomik takvimde sağ uç sütun kırpılması görülür; özgün referans aynen korunmuş, düzeltme F1 UI çalışmasına bırakılmıştır.
+
+Klavye, odak, kontrast ve 360–1440 px görev akışı kabul testleri geliştirme sırasında yapılmalıdır; statik PDF incelemesi bunların yerini tutmaz.

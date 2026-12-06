@@ -1,6 +1,6 @@
 # Antigravity IDE çalışma kılavuzu
 
-5 Aralık 2026 · Kaynak kontrol noktası: `23f9d685f7abefe3dea287116d4bdd358fcc57b4`
+6 Aralık 2026 · Kaynak kontrol noktası: `23f9d685f7abefe3dea287116d4bdd358fcc57b4`
 
 1. Mevcut ajans-finans proje klasörünü açın; yeniden kurulum veya yeniden klonlama gerekli değildir.
 2. Terminalde git status --short ve git log -1 --oneline ile değişiklikleri kontrol edin. Yerel değişiklik varsa silmeyin.
