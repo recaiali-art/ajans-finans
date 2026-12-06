@@ -1,3 +1,9 @@
+## F0.7.3 V1.1 kapanış adayı — 2026-12-06 (kısmi)
+- SEC-001, FUNC-001–004, UX-001–002 ve UI-001–002 kodları ayrı dalda eklendi; BUG-001–004 önceki değişiklikleri korunuyor. Tüm 13 madde için uygulama veya teşhis hazırlığı var; kabul yok.
+- Yerel geçmiş: tarayıcı başına son 500 temiz metadata kaydı; retry varsayılan kapalı, izinli geçici hatada 2 sn sonra bir ek deneme. Bu teknik tercihler kullanıcı değerlendirmesine açık.
+- GitHub doğrudan DNS erişimi başarısız; kaynaklar bağlayıcı üzerinden güncellendi. Python regresyonu ve tarayıcı testleri çalıştırılmadı. ECB canlı kararlılığı, bağımsız doğruluk, kota ve haklar açık. Ana dal değişmedi.
+- Kapanış için yerel test çıktısı, gerçek tarayıcı görevleri ve kullanıcı kabulü gerekli. F0.8 başlamadı.
+
 ## F0.7.3 teknik düzeltmeler — 2026-12-06
 - BUG-003: DNS/TLS/timeout/connection/HTTP/schema ayrımı ve temiz hata kodları eklendi; sentetik testler yazıldı, henüz çalıştırılmadı.
 - BUG-002: ECB için simüle hata senaryoları eklendi; gerçek bağlantı kararlılığı ve geçmiş hatanın nedeni açık.
