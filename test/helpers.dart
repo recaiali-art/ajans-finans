@@ -1,5 +1,9 @@
 import 'dart:io';
 
+import 'package:ajans_finans/data/depo.dart';
+import 'package:ajans_finans/domain/kur.dart';
+import 'package:ajans_finans/sources/tcmb.dart';
+import 'package:ajans_finans/state/kur_denetleyici.dart';
 import 'package:flutter/services.dart';
 
 /// Gerçek yazı tiplerini yükler. Yüklenmezse test yazı tipi her harfi geniş
@@ -26,4 +30,18 @@ Future<void> loadFonts() async {
       await icons.load();
     }
   }
+}
+
+/// Hiç bülteni olmayan kur denetleyicisi. Ağa çıkmaz.
+KurDenetleyici bosKurlar() =>
+    KurDenetleyici(depo: BellekDepo(), kaynak: TcmbKaynagi());
+
+/// Örnek TCMB dosyasıyla (04.12.2026; CHF yok) dolu kur denetleyicisi.
+KurDenetleyici doluKurlar() {
+  final k = bosKurlar();
+  k.bulten = tcmbBulteniOku(
+    File('test/fixtures/tcmb_today.xml').readAsStringSync(),
+    alindi: DateTime(2026, 12, 4, 16),
+  );
+  return k;
 }

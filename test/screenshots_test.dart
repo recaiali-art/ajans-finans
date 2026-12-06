@@ -35,7 +35,10 @@ void main() {
     await t.pumpWidget(
       RepaintBoundary(
         key: key,
-        child: AjansFinansApp(now: DateTime(2026, 12, 7, 8)),
+        child: AjansFinansApp(
+          kurlar: doluKurlar(),
+          now: DateTime(2026, 12, 7, 8),
+        ),
       ),
     );
     await shoot(t, '01-ozet');

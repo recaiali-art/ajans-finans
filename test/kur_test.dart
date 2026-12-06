@@ -87,4 +87,17 @@ void main() {
       expect(kurDurumu(DateTime(2026, 11, 30), simdi), KurDurumu.eski);
     });
   });
+
+  group('özet kutuları', () {
+    test('sıra USD, EUR, GBP, CHF', () {
+      expect(ozetKurKodlari, ['USD', 'EUR', 'GBP', 'CHF']);
+    });
+
+    test('büyük değer döviz satış; yoksa null', () {
+      final b = tcmbBulteniOku(_ornek, alindi: _an);
+      expect(kutuDegeri(b.kur('USD')), b.kur('USD')!.satis);
+      expect(kutuDegeri(null), isNull);
+      expect(kutuDegeri(const Kur(kod: 'XXX', ad: 'X', birim: 1)), isNull);
+    });
+  });
 }

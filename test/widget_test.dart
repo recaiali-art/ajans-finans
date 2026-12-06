@@ -1,4 +1,5 @@
 import 'package:ajans_finans/app.dart';
+import 'package:ajans_finans/state/kur_denetleyici.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -7,11 +8,21 @@ import 'helpers.dart';
 void main() {
   setUpAll(loadFonts);
 
-  Future<void> open(WidgetTester t, {Size size = const Size(390, 844)}) async {
+  Future<void> open(
+    WidgetTester t, {
+    Size size = const Size(390, 844),
+    KurDenetleyici? kurlar,
+    DateTime? now,
+  }) async {
     t.view.physicalSize = size * 2;
     t.view.devicePixelRatio = 2;
     addTearDown(t.view.reset);
-    await t.pumpWidget(AjansFinansApp(now: DateTime(2026, 12, 7, 8)));
+    await t.pumpWidget(
+      AjansFinansApp(
+        kurlar: kurlar ?? bosKurlar(),
+        now: now ?? DateTime(2026, 12, 7, 8),
+      ),
+    );
     await t.pumpAndSettle();
   }
 
@@ -61,6 +72,46 @@ void main() {
       await t.tap(find.byKey(ValueKey('nav-$ad')));
       await t.pumpAndSettle();
     }
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('kur yoksa sıfır değil açıklama görünür', (t) async {
+    await open(t);
+    expect(
+      find.text('Henüz kur alınmadı. Yenilemek için ekranı aşağı çek.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('dört kur kutusu TCMB satışı ve bülten tarihiyle görünür', (t) async {
+    await open(t, kurlar: doluKurlar());
+    for (final kod in ['USD', 'EUR', 'GBP', 'CHF']) {
+      expect(find.byKey(ValueKey('kur-$kod')), findsOneWidget, reason: kod);
+    }
+    expect(find.text('TCMB satış · bülten 04.12'), findsOneWidget);
+    expect(find.text('USD · güncel'), findsOneWidget);
+    expect(find.text('44,2029'), findsOneWidget);
+    expect(find.text('Alış 44,1234 · TCMB 04.12'), findsOneWidget);
+    // Örnek dosyada CHF yok: sıfır değil tire yazılır.
+    expect(find.text('CHF · veri yok'), findsOneWidget);
+    expect(find.text('—'), findsOneWidget);
+    expect(find.text('0,0000'), findsNothing);
+  });
+
+  testWidgets('bülten gecikince ve eskiyince durum değişir', (t) async {
+    // Pazartesi 16:00: bugünün bülteni bekleniyor.
+    await open(t, kurlar: doluKurlar(), now: DateTime(2026, 12, 7, 16));
+    expect(find.text('USD · bugünkü bekleniyor'), findsOneWidget);
+    // Bir hafta sonra: eski bülten.
+    await open(t, kurlar: doluKurlar(), now: DateTime(2026, 12, 11, 16));
+    expect(find.text('USD · eski bülten'), findsOneWidget);
+  });
+
+  testWidgets('kur kutuları küçük ekranda ve büyük yazıda taşmaz', (t) async {
+    t.platformDispatcher.textScaleFactorTestValue = 1.4;
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    await open(t, size: const Size(320, 640), kurlar: doluKurlar());
+    expect(find.byKey(const ValueKey('kur-USD')), findsOneWidget);
     expect(t.takeException(), isNull);
   });
 }

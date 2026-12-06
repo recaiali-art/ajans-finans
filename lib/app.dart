@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
+import 'state/kur_denetleyici.dart';
 import 'ui/screens/home_shell.dart';
 import 'ui/theme.dart';
 
 class AjansFinansApp extends StatelessWidget {
-  const AjansFinansApp({super.key, this.now});
+  const AjansFinansApp({super.key, required this.kurlar, this.now});
+
+  final KurDenetleyici kurlar;
 
   /// Testlerde ekranda görünen tarih sabitlenebilir.
   final DateTime? now;
@@ -19,7 +22,7 @@ class AjansFinansApp extends StatelessWidget {
       locale: const Locale('tr', 'TR'),
       supportedLocales: const [Locale('tr', 'TR')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      home: HomeShell(now: now),
+      home: HomeShell(kurlar: kurlar, now: now),
     );
   }
 }
