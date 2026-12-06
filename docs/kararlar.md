@@ -12,6 +12,10 @@ yolu yeniden önermemek için bu dosyaya bakar. Yeni karar en üste eklenir.
 
 ## Verilmiş kararlar
 
+### Yol haritası sırası (2026-12-06)
+- **Proje sahibi onayladı:** İlk sürüm sırası şöyle: İskelet ve CI → yerel depolama ve veri modeli (yeni) → Kurlar → Takip listem → erken sürüm 0.0.x → Duyurular → Günlük bülten ve arşiv → Yedek → Sürüm 0.1.0.
+- **Gerekçe:** Çevrimdışı gösterim, arşiv ve yedek ortak bir kayıt katmanına dayanır; baştan kurulursa sonradan yamanmaz. Takip listesi uygulamayı kişisel yapan kısım olduğu için öne alındı. Erken sürümle telefonda gerçek kullanım başlar. Duyurularda TCMB kaynağı bulunamadığından önce kaynak doğrulaması yapılır.
+
 ### Özet ekranında kur kutuları (2026-12-06)
 - **Proje sahibi seçti (kartla):** Kurlar Özet'te 2 sütunlu kutucuklar halinde durur. Kutular USD, EUR, GBP, CHF (bu sırayla). Kutuda büyük yazılan değer TCMB **döviz satış**; altında alış ve bülten tarihi.
 - **Proje sahibi onayladı (tuvalde):** Sayılar TCMB gibi 4 ondalık basamakla yazılır. Kutuda durum yazar: "güncel", "bugünkü bekleniyor", "eski bülten" (kırmızı çerçeve) ya da "veri yok" ("—"). Günlük değişim (yüzde) şimdilik gösterilmez; TCMB vermez ve önceki bülten saklanmaz.
