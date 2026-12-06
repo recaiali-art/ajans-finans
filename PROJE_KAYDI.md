@@ -1,0 +1,41 @@
+# ajans-finans · proje kartı
+
+Son güncelleme: 2026-12-06
+
+Kişisel finans gündemini her sabah tek ekranda takip etmek için çevrimdışı çalışabilen
+Android uygulaması (Flutter). Ekranda döviz kurları, merkez bankası duyuruları, kişisel
+takip listesi ve günlük bülten arşivi yer alır. Bu kart proje sahibinin giriş kapısıdır;
+ayrıntılar `docs/` altındadır.
+
+## Linkler
+
+| Yer | Durum | Adres |
+| --- | --- | --- |
+| GitHub reposu | Var (açık) | https://github.com/recaiali-art/ajans-finans |
+| Bilgisayar klasörü | Kurulacak | `Desktop\claude\Projeler\ajans-finans` (bu reponun klonu) |
+| Drive klasörü | Açılacak | `ajans-finans` (logo, APK'lar, ekran görüntüleri) |
+| Claude Projesi | Açılacak | `ajans-finans` (bilgi bankası: PROJE_KAYDI, AGENTS, kararlar, tasarim, yol-haritasi) |
+| Tasarım tuvali | Var | "Ajans Finans — Arayüz Tasarımı": https://claude.ai/artifact/J8pytz4yKjzpEqzPVtxHTZ |
+
+Eski düzen (F0 fazları, araştırma belgeleri, Python laboratuvarı, Lime Edition PDF)
+`eski-duzen` dalında olduğu gibi duruyor. Referans değildir; gerekirse oradan bakılır.
+
+## Şu an neredeyiz
+
+- 2026-12-06: Proje, Minik Sofra'nın çalışma düzenine taşındı (proje sahibi kartlarla seçti). Flutter, yalnızca Android. Eski düzen `eski-duzen` dalına alındı ve ana daldan kaldırıldı.
+- Kod yok. Sıradaki iş: Flutter iskeleti + CI (`docs/yol-haritasi.md` → 1. madde).
+
+## Ayrıntılar nerede
+
+| Konu | Dosya |
+| --- | --- |
+| Kararlar ve bekleyen işler | `docs/kararlar.md` |
+| Yol haritası | `docs/yol-haritasi.md` |
+| Renkler, yazı tipi, tuval | `docs/tasarim.md` |
+| Derleme ve sürüm çıkarma | `docs/ci-ve-surum.md` |
+| Sürüm notları | `CHANGELOG.md` |
+
+## Güvenlik notu
+
+İmza anahtarı (keystore) ve olası API anahtarları **GitHub'a asla konmaz.** Repo açık
+(public) olduğu için buna ayrıca dikkat et.
