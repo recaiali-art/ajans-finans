@@ -27,6 +27,7 @@ Eski düzen (F0 fazları, araştırma belgeleri, Python laboratuvarı, Lime Edit
 - 2026-12-06: Kurlar maddesinin arka tarafı yazıldı ve birleşti (PR #4).
 - 2026-12-06: Kur kutuları tuvalde onaylandı ve koda aktarıldı (USD, EUR, GBP, CHF; büyük değer TCMB satış). Sıradaki madde: duyurular.
 - 2026-12-06: Yol haritası yeniden sıralandı: önce yerel depolama ve veri modeli, sonra takip listesi ve erken sürüm 0.0.x; duyurular sonra. Sıradaki madde: yerel depolama ve veri modeli.
+- 2026-12-06: Yerel depolama ve veri modeli yazıldı (PR #7): veriler telefonda tek JSON dosyasında (proje sahibi kartla seçti). Kur kaydı bu düzene taşındı. Sıradaki madde: takip listem.
 
 ## Ayrıntılar nerede
 
