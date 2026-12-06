@@ -1,4 +1,5 @@
 import os, json, time, secrets, datetime as dt, urllib.request as u, urllib.error as e, xml.etree.ElementTree as ET
+import socket, ssl
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -55,6 +56,14 @@ def schema(body,kind):
  latest=max(parsed) if parsed else None
  return {"count":len(rows),"missing":missing,"duplicates":len(ids)-len(set(ids)),"date_errors":len(dates)-len(parsed),"source_date":latest.isoformat() if latest else None,"age_seconds":round((now()-latest).total_seconds()) if latest else None,"schema_ok":bool(rows) and missing==0 and len(ids)==len(set(ids)) and len(parsed)==len(dates)}
 def classify(code): return {401:"Kimlik doğrulama",403:"Yetki",429:"Kota",500:"Sunucu"}.get(code,"HTTP hatası")
+def network_error(ex):
+ cause=ex.reason if isinstance(ex,e.URLError) else ex
+ if isinstance(cause,socket.gaierror): return "DNS", "DNS çözümleme hatası"
+ if isinstance(cause,ssl.SSLError): return "TLS", "TLS/SSL bağlantı veya sertifika hatası"
+ if isinstance(cause,TimeoutError): return "TIMEOUT", "Bağlantı veya okuma zaman aşımı"
+ if isinstance(cause,ConnectionError): return "CONNECTION", "Bağlantı hatası"
+ return "NETWORK", "Sınıflandırılamayan ağ hatası"
+
 def run(sid,allowed):
  name,url,kind,key=SOURCES[sid]; r={"id":sid,"at":now().isoformat(),"status":"BLOKE","reason":"İzin veya uç nokta eksik","accuracy":"Bağımsız doğrulama bekliyor","market_delay":"Ölçülmedi"}
  if not allowed or not url: return r
@@ -68,13 +77,15 @@ def run(sid,allowed):
    r["quota"]={k:int(v) for k in ("X-RateLimit-Remaining","X-RateLimit-Limit","Retry-After") if (v:=res.headers.get(k,"")).isdigit() and len(v)<12}
    body=res.read(2_000_001)
    if len(body)>2_000_000: raise ValueError("size")
-   r.update(schema(body,kind)); r["status"]="KISMİ" if r["schema_ok"] else "BAŞARISIZ"; r["reason"]="Şema kontrolü; doğruluk ve haklar ayrıca teyit"
+   r.update(schema(body,kind)); r["status"]="KISMİ" if r["schema_ok"] else "BAŞARISIZ"; r["error_class"]=None if r["schema_ok"] else "SCHEMA"; r["reason"]="Şema kontrolü; doğruluk ve haklar ayrıca teyit"
  except e.HTTPError as ex:
-  r.update(status="BAŞARISIZ",http=ex.code,reason=classify(ex.code))
+  r.update(status="BAŞARISIZ",http=ex.code,error_class="HTTP",reason=classify(ex.code))
   v=ex.headers.get("Retry-After","")
   if v.isdigit() and len(v)<12:r["retry_after_seconds"]=int(v)
- except (TimeoutError,e.URLError): r.update(status="BAŞARISIZ",reason="Ağ / zaman aşımı")
- except (ValueError,KeyError,TypeError,ET.ParseError): r.update(status="BAŞARISIZ",reason="Şema / boyut hatası")
+ except (OSError,e.URLError) as ex:
+  category,reason=network_error(ex)
+  r.update(status="BAŞARISIZ",error_class=category,reason=reason)
+ except (ValueError,KeyError,TypeError,ET.ParseError): r.update(status="BAŞARISIZ",error_class="SCHEMA",reason="Şema / boyut hatası")
  r["elapsed_ms"]=round((time.monotonic()-start)*1000)
  return r
 def local_route(target):
