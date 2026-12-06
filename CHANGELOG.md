@@ -1,3 +1,8 @@
+## V1.1.1 — F0.7.3 kapanış iyileştirmesi, 2026-12-06
+- Türkçe TSİ zaman gösterimi, okunabilir yaş, kompakt Lime Edition metrikleri, içerik yüksekliğine göre kartlar, kompakt bloke kaynaklar, mobil kontrol alanları.
+- Dört gerçek loopback HTTP entegrasyon testi eklendi (toplam 23); V1.1.1 testleri henüz çalıştırılmadı. V1.1 için kullanıcı 19/19 başarı, 200/200 yerel GET, dört canlı deneme ve kalıcı geçmiş doğrulaması bildirdi.
+- Rapor şeması ve geçmiş anahtarı değişmedi; G01 DNS ve ECB kararlılığı açık. Kullanıcı kabulü bekliyor.
+
 ## F0.7.3 V1.1 kapanış adayı (kısmi) — 2026-12-06
 - İzin kapısı sıkılaştırıldı, kontrollü retry ve regresyon senaryoları eklendi.
 - Lime Edition responsive kartlar, pasif bloke kaynaklar, temiz yerel geçmiş, kaynak istatistikleri ve V1.1 raporları eklendi.
