@@ -28,6 +28,20 @@ class Tests(unittest.TestCase):
   self.assertEqual(result["http"],429)
   self.assertEqual(result["retry_after_seconds"],12)
   self.assertNotIn("private",str(result))
+ def test_reference_period_is_not_publication(self):
+  result=schema(b'[{},[{"date":"2024","value":1,"countryiso3code":"TUR","indicator":{"id":"FP.CPI.TOTL.ZG"}}]]',"wb")
+  self.assertEqual(result["reference_date"],"2024")
+  self.assertIsNone(result["published_at"])
+  self.assertIsNone(result["age_seconds"])
+ def test_tcmb_reference_date(self):
+  result=schema(b'<Tarih_Date Tarih="04.12.2026"><Currency CurrencyCode="USD"><Unit>1</Unit></Currency></Tarih_Date>',"xml")
+  self.assertEqual(result["reference_date"],"2026-12-04")
+  self.assertIsNone(result["age_seconds"])
+ def test_rss_publication_basis(self):
+  result=schema(b'<rss><channel><item><title>x</title><link>https://example.org</link><pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate></item></channel></rss>',"rss")
+  self.assertEqual(result["age_basis"],"publication")
+  self.assertIsNone(result["reference_date"])
+  self.assertIsNotNone(result["age_seconds"])
  def test_gate(self): self.assertEqual(run("TR05",False)["status"],"BLOKE")
  def test_evds(self): self.assertEqual(run("TR04",True)["status"],"BLOKE")
  def test_xml(self): self.assertTrue(schema(b'<Tarih_Date Tarih="04.12.2026"><Currency CurrencyCode="USD"><Unit>1</Unit></Currency></Tarih_Date>',"xml")["schema_ok"])
