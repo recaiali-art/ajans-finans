@@ -1,0 +1,180 @@
+import 'package:flutter/material.dart';
+
+import '../theme.dart';
+import 'ozet_tab.dart';
+
+/// Alt menülü ana kabuk: Özet · Piyasalar · Haberler · Arşiv · Daha.
+class HomeShell extends StatefulWidget {
+  const HomeShell({super.key, this.now});
+
+  final DateTime? now;
+
+  @override
+  State<HomeShell> createState() => _HomeShellState();
+}
+
+class _Tab {
+  const _Tab(this.label, this.icon, this.soon);
+  final String label;
+  final IconData icon;
+
+  /// İskelette henüz içeriği olmayan sekmenin açıklaması.
+  final String soon;
+}
+
+const _tabs = [
+  _Tab('Özet', Icons.home_outlined, ''),
+  _Tab('Piyasalar', Icons.show_chart, 'Kurlar ve piyasa tabloları burada olacak.'),
+  _Tab('Haberler', Icons.article_outlined, 'Merkez bankası duyuruları burada listelenecek.'),
+  _Tab('Arşiv', Icons.inventory_2_outlined, 'Kaydettiğin günlük bültenler burada duracak.'),
+  _Tab('Daha', Icons.more_horiz, 'Ayarlar ve yedek burada olacak.'),
+];
+
+class _HomeShellState extends State<HomeShell> {
+  int index = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: IndexedStack(
+        index: index,
+        children: [
+          OzetTab(now: widget.now),
+          for (final t in _tabs.skip(1)) _SoonTab(tab: t),
+        ],
+      ),
+      bottomNavigationBar: _BottomBar(
+        index: index,
+        onTap: (i) => setState(() => index = i),
+      ),
+    );
+  }
+}
+
+class _BottomBar extends StatelessWidget {
+  const _BottomBar({required this.index, required this.onTap});
+
+  final int index;
+  final ValueChanged<int> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        color: Af.card,
+        border: Border(top: BorderSide(color: Af.navLine)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(8, 6, 8, 6),
+          child: Row(
+            children: [
+              for (var i = 0; i < _tabs.length; i++)
+                Expanded(
+                  child: _NavItem(
+                    key: ValueKey('nav-${_tabs[i].label}'),
+                    tab: _tabs[i],
+                    selected: i == index,
+                    onTap: () => onTap(i),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _NavItem extends StatelessWidget {
+  const _NavItem({
+    super.key,
+    required this.tab,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final _Tab tab;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = selected ? Af.ink : Af.text2;
+    return Semantics(
+      selected: selected,
+      button: true,
+      label: tab.label,
+      excludeSemantics: true,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 56),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(tab.icon, color: color, size: 22),
+              const SizedBox(height: 4),
+              Text(
+                tab.label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                  color: color,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SoonTab extends StatelessWidget {
+  const _SoonTab({required this.tab});
+
+  final _Tab tab;
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      bottom: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 20, 16, 24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(tab.label, style: Theme.of(context).textTheme.headlineSmall),
+            const SizedBox(height: 24),
+            Expanded(
+              child: Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(tab.icon, size: 40, color: Af.text2),
+                    const SizedBox(height: 12),
+                    Text(
+                      'Yakında',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      tab.soon,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

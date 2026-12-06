@@ -23,7 +23,8 @@ Eski düzen (F0 fazları, araştırma belgeleri, Python laboratuvarı, Lime Edit
 ## Şu an neredeyiz
 
 - 2026-12-06: Proje, Minik Sofra'nın çalışma düzenine taşındı (proje sahibi kartlarla seçti). Flutter, yalnızca Android. Eski düzen `eski-duzen` dalına alındı ve ana daldan kaldırıldı.
-- Kod yok. Sıradaki iş: Flutter iskeleti + CI (`docs/yol-haritasi.md` → 1. madde).
+- 2026-12-06: Flutter iskeleti ve CI kuruldu (yol haritası 1. madde): tema, Inter/Inter Tight yazı tipleri, alt menü, boş durumlu Özet ekranı, testler, APK.
+- Sıradaki iş: Kurlar (`docs/yol-haritasi.md` → 2. madde).
 
 ## Ayrıntılar nerede
 

@@ -31,6 +31,8 @@ https://claude.ai/artifact/J8pytz4yKjzpEqzPVtxHTZ
 
 ## Yazı tipi
 
+- Dosyalar `assets/fonts/` içinde (OFL lisansı yanında). Google Fonts'un değişken yazı tiplerinden sabit kalınlıklara çevrildi.
+
 - Başlıklar ve büyük sayılar: **Inter Tight** (600–700).
 - Metin: **Inter** (400–600).
 - Sayılar her yerde eşit genişlikli rakamlarla yazılır (tabular).
