@@ -54,8 +54,11 @@ def schema(body,kind):
    if x.tzinfo is not None: parsed.append(x.astimezone(dt.timezone.utc))
   except (ValueError,TypeError,AttributeError,OverflowError): pass
  latest=max(parsed) if parsed else None
- return {"count":len(rows),"missing":missing,"duplicates":len(ids)-len(set(ids)),"date_errors":len(dates)-len(parsed),"source_date":latest.isoformat() if latest else None,"age_seconds":round((now()-latest).total_seconds()) if latest else None,"schema_ok":bool(rows) and missing==0 and len(ids)==len(set(ids)) and len(parsed)==len(dates)}
-def classify(code): return {401:"Kimlik doğrulama",403:"Yetki",429:"Kota",500:"Sunucu"}.get(code,"HTTP hatası")
+ reference_date=(str(latest.year) if kind=="wb" else latest.astimezone(dt.timezone(dt.timedelta(hours=3))).date().isoformat()) if latest and kind in ("wb","xml") else None
+ published_at=latest.isoformat() if latest and kind=="rss" else None
+ provider_updated_at=latest.isoformat() if latest and kind in ("cg","atom") else None
+ return {"reference_date":reference_date,"published_at":published_at,"provider_updated_at":provider_updated_at,"age_basis":"publication" if published_at else "provider_update" if provider_updated_at else None,"count":len(rows),"missing":missing,"duplicates":len(ids)-len(set(ids)),"date_errors":len(dates)-len(parsed),"source_date":published_at or provider_updated_at or reference_date,"age_seconds":round((now()-latest).total_seconds()) if published_at or provider_updated_at else None,"schema_ok":bool(rows) and missing==0 and len(ids)==len(set(ids)) and len(parsed)==len(dates)}
+def classify(code): return {401:"Kimlik doğrulama",403:"Yetki",429:"Kota"}.get(code,"Sunucu" if 500<=code<=599 else "HTTP hatası")
 def network_error(ex):
  cause=ex.reason if isinstance(ex,e.URLError) else ex
  if isinstance(cause,socket.gaierror): return "DNS", "DNS çözümleme hatası"
@@ -77,7 +80,7 @@ def run(sid,allowed):
    r["quota"]={k:int(v) for k in ("X-RateLimit-Remaining","X-RateLimit-Limit","Retry-After") if (v:=res.headers.get(k,"")).isdigit() and len(v)<12}
    body=res.read(2_000_001)
    if len(body)>2_000_000: raise ValueError("size")
-   r.update(schema(body,kind)); r["status"]="KISMİ" if r["schema_ok"] else "BAŞARISIZ"; r["error_class"]=None if r["schema_ok"] else "SCHEMA"; r["reason"]="Şema kontrolü; doğruluk ve haklar ayrıca teyit"
+   r["retrieved_at"]=now().isoformat(); r.update(schema(body,kind)); r["status"]="KISMİ" if r["schema_ok"] else "BAŞARISIZ"; r["error_class"]=None if r["schema_ok"] else "SCHEMA"; r["reason"]="Şema kontrolü; doğruluk ve haklar ayrıca teyit"
  except e.HTTPError as ex:
   r.update(status="BAŞARISIZ",http=ex.code,error_class="HTTP",reason=classify(ex.code))
   v=ex.headers.get("Retry-After","")
