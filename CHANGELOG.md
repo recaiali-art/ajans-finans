@@ -1,3 +1,8 @@
+## F0.7.3 V1.1 kapanış adayı (kısmi) — 2026-12-06
+- İzin kapısı sıkılaştırıldı, kontrollü retry ve regresyon senaryoları eklendi.
+- Lime Edition responsive kartlar, pasif bloke kaynaklar, temiz yerel geçmiş, kaynak istatistikleri ve V1.1 raporları eklendi.
+- Testler henüz çalıştırılmadı; gerçek ECB kararlılığı açık. Önceki kanıtlar korunur.
+
 ## F0.7.3 — ağ teşhisi ve tarih ayrımı (kısmi)
 - DNS, TLS, timeout, connection, HTTP ve schema hata sınıfları; ECB simüle hatalar; referans/yayın/güncelleme/alınma tarihleri ayrımı.
 - Yeni testler yazıldı; çalıştırılmadı. Canlı ECB testi yapılmadı. Önceki test kanıtları korunur.
