@@ -1,3 +1,7 @@
+## F0.7.3 — ağ teşhisi ve tarih ayrımı (kısmi)
+- DNS, TLS, timeout, connection, HTTP ve schema hata sınıfları; ECB simüle hatalar; referans/yayın/güncelleme/alınma tarihleri ayrımı.
+- Yeni testler yazıldı; çalıştırılmadı. Canlı ECB testi yapılmadı. Önceki test kanıtları korunur.
+
 
 ## F0.7.3 BUG-001 — 2026-12-06 (geliştirme, kısmi)
 - Ayrı dalda GET `/` için takip sorgu parametreleri güvenli yol çözümlemesiyle kabul ediliyor; Host denetimi ve POST `/test` token/Origin kapısı korunuyor.
