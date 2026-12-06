@@ -1,0 +1,30 @@
+# Yol haritası
+
+Her madde ayrı bir PR'dır. Ekran maddelerinde önce tuvalde mobil hali onaylanır,
+sonra kodlanır.
+
+## İlk sürüm 0.1.0 (sıradaki iş)
+
+1. **İskelet ve CI:** Flutter projesi (yalnız Android), tema (renk ve yazı tipleri `tasarim.md`'den), alt menü (Özet · Piyasalar · Haberler · Arşiv · Daha; ilk sürümde boş sekmeler "yakında" der), GitHub Actions ile analiz, test ve APK. CI çıktıları `ci-logs` dalına yazılır.
+2. **Kurlar:** TCMB XML okuyucu ve testleri. Özet ekranında kur kartları; her kartta kaynak ve bülten tarihi. İnternet yoksa son kayıtlı kur, tarihiyle birlikte gösterilir.
+3. **Duyurular:** FED ve ECB RSS okuyucu (TCMB kaynağı bulununca o da). Özet ekranında son duyurular; dokununca tarayıcıda açılır.
+4. **Takip listem:** Kalem ekleme/silme/sıralama ve kısa not. Kur kalemlerinde fiyat görünür; diğer kalemler için karar `kararlar.md` → Bekleyen işler.
+5. **Günlük bülten ve arşiv:** "Bugünün gündemini kaydet" ile o günün kurları, duyuruları ve notun tek kayıtta saklanır. Arşiv sekmesinde geçmiş günler açılır. Aynı gün ikinci kez kaydedilirse kayıt güncellenir, çoğalmaz.
+6. **Yedek:** Ayarlar'da yedeği dışa aktarma ve geri yükleme (tek JSON dosyası).
+7. **Sürüm 0.1.0:** CHANGELOG, APK, telefonda deneme.
+
+## Sonra (fikirler, olgunlaşmamış)
+
+- Sabah bildirimi ("Bugünün gündemi hazır")
+- Ekonomik takvim
+- Gram altın ve diğer referans fiyatlar (ücretsiz, izinli kaynak bulunursa)
+- Küçük grafikler (haftalık kur değişimi)
+- Logo ve uygulama ikonu
+
+Olgunlaşmamış fikirler Fikir Defteri projesine de yazılabilir.
+
+## Durum
+
+Tamamlanan maddeleri burada işaretle; ayrıntılı geçmiş `CHANGELOG.md` ve `kararlar.md`'de durur.
+
+- [x] Minik Sofra düzenine geçiş (2026-12-06)

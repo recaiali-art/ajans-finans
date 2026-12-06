@@ -1,15 +1,13 @@
 # Ajans Finans
 
-Finans ve Piyasa İstihbarat Merkezi — kişisel, Türkçe, masaüstü/tablet/mobil uyumlu araştırma terminali.
+Kişisel finans gündemini her sabah tek ekranda gösteren Android uygulaması.
 
-## Durum
-V1.0 başlangıç şartnamesi; çalışan ürün değildir. F0 veri ve lisans fizibilitesi tamamlanmadan üretim kodu yazılmaz.
+- Döviz kurları (TCMB)
+- Merkez bankası duyuruları (FED, ECB, TCMB)
+- Kendi takip listen ve notların
+- Günlük bülten ve arşivi
 
-## Belgeler
-- [Başlangıç paketi](docs/foundation/00_README.md)
-- [Proje durumu](PROJECT_STATUS.md)
-- [Kararlar](DECISIONS.md)
-- [Güvenlik](SECURITY.md)
-- [Değişiklikler](CHANGELOG.md)
+Durum: geliştirme başlıyor, henüz kurulabilir bir sürüm yok.
+Proje kartı: [`PROJE_KAYDI.md`](PROJE_KAYDI.md).
 
-Otomatik emir ve kişiselleştirilmiş al/sat tavsiyesi kapsam dışıdır. Veri kaynaklarının kullanım hakları F0 aşamasında doğrulanacaktır.
+Ajans Finans yalnızca bilgi gösterir; al/sat tavsiyesi vermez.

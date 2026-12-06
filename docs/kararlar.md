@@ -1,0 +1,40 @@
+# Kararlar
+
+Verilmiş kararlar ve gerekçeleri burada tutulur. Ajanlar, daha önce vazgeçilmiş bir
+yolu yeniden önermemek için bu dosyaya bakar. Yeni karar en üste eklenir.
+
+## Bekleyen işler
+
+- **Takip listesinde fiyat:** Takip listesine hangi kalemler eklenebilecek? Hisse fiyatları (BIST) için ücretsiz ve izinli bir kaynak yok. Tuvaldeki THYAO/ASELS örnektir. İlk sürümde kurlar fiyatlı, diğer kalemler fiyatsız (not + bağlantı) olabilir. Proje sahibi karar verecek.
+- **TCMB duyuruları için kaynak:** FED ve ECB'nin resmi RSS beslemesi var. TCMB duyuruları için resmi besleme bulunup denenecek.
+- **Logo:** Tuvaldeki geçici işaret mi kalacak, yeni logo mu çizilecek?
+- **Uygulama kimliği:** Android paket adı önerisi `app.ajansfinans` (iskelet kurulurken onaylanacak).
+
+## Verilmiş kararlar
+
+### Minik Sofra düzenine geçiş (2026-12-06)
+- **Proje sahibi seçti (kartla):** Proje, Minik Sofra'nın çalışma düzeniyle yürür. Kökte `PROJE_KAYDI.md`, `AGENTS.md`, `CLAUDE.md` ve `CHANGELOG.md`; `docs/` altında kararlar, yol haritası, tasarım ve CI belgeleri; `proje-hafizasi` becerisi. Tek kısa ad: `ajans-finans`.
+- **Gerekçe:** Önceki düzen (F0.x fazları, onay kapıları, hash mühürleri, 66 kaynaklık matrisler, Antigravity kılavuzu) proje sahibine yorucu geldi ve çalışan bir ürüne ulaşmadı.
+- **Eski düzen:** Ana daldan kaldırıldı, `eski-duzen` dalında olduğu gibi saklanıyor. Etiket oluşturma bu ortamda engelli olduğu için etiket yerine dal kullanıldı. Bu düzene ait açık PR #1 kapatıldı. Antigravity kullanılmaz.
+
+### Platform: Flutter, yalnızca Android (2026-12-06)
+- **Proje sahibi seçti (kartla):** Minik Sofra gibi Flutter ile, yalnızca Android.
+- **Gerekçe:** Minik Sofra'daki akış (tuval onayı → her iş ayrı PR → sürüm ve APK) aynen kullanılır. Uygulama telefonda doğrudan kaynaklara bağlandığı için tarayıcının veri okuma kısıtı (CORS) ortaya çıkmaz ve araya sunucu gerekmez.
+- **Vazgeçilen yollar:** Kese gibi React + Capacitor; web/PWA (araya sunucu gerekirdi).
+
+### İlk sürümün (0.1.0) içeriği (2026-12-06)
+- **Proje sahibi seçti (kartla):** Özet ekranında dört bölüm: döviz kurları (TCMB), merkez bankası duyuruları, takip listem, günlük not / bülten arşivi.
+- **Kapsam dışı (şimdilik):** BIST ve hisse fiyatları, fonlar, ekonomik takvim, grafikler, yapay zekâ özeti, bildirim.
+
+### Tasarım referansı tuvaldir (2026-12-06)
+- **Proje sahibi belirtti:** Arayüz tasarımı daha önce tuvalde çizildi; referans o tuvaldir (bağlantı `tasarim.md`). Eski Lime Edition PDF'i ayrıca referans değildir; renkleri tuvalle aynıdır.
+
+## Veri kaynakları (ücretsiz, herkese açık)
+
+| Bölüm | Kaynak | Not |
+|---|---|---|
+| Döviz kurları | TCMB gösterge kurları XML (`tcmb.gov.tr/kurlar/today.xml`) | İş günlerinde öğleden sonra yayınlanır; hafta sonu son iş gününün kuru gösterilir |
+| Duyurular | FED basın RSS, ECB basın RSS | Yalnız başlık, tarih, bağlantı |
+| Duyurular | TCMB | Kaynak bulunacak (Bekleyen işler) |
+
+Bu kaynaklar eski düzende denenmiş ve yanıt vermiştir. Yeni kaynak eklemek proje sahibinin onayına bağlıdır.
