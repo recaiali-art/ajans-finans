@@ -26,7 +26,9 @@ class DosyaDepo implements Depo {
       final v = jsonDecode(await f.readAsString());
       return v is Map<String, Object?> ? v : {};
     } on FormatException {
-      return {}; // Bozuk dosya: boş başla, dosyayı silme.
+      // Bozuk dosya silinmez: yanına kopyası alınır, uygulama boş başlar.
+      await f.copy('${f.path}.bozuk');
+      return {};
     }
   }
 

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:ajans_finans/data/depo.dart';
+import 'package:ajans_finans/data/kayit_deposu.dart';
 import 'package:ajans_finans/sources/kaynak_hatasi.dart';
 import 'package:ajans_finans/sources/tcmb.dart';
 import 'package:ajans_finans/state/kur_denetleyici.dart';
@@ -65,7 +66,7 @@ void main() {
     test('yenileme bülteni kaydeder, yeniden açılışta kayıttan okunur', () async {
       final depo = BellekDepo();
       final d = KurDenetleyici(
-        depo: depo,
+        kayitlar: KayitDeposu(depo),
         kaynak: _kaynak((_) async => _xml(_ornek)),
       );
       await d.yenile();
@@ -73,7 +74,7 @@ void main() {
       expect(d.sonHata, isNull);
 
       final yeni = KurDenetleyici(
-        depo: depo,
+        kayitlar: KayitDeposu(depo),
         kaynak: _kaynak((_) async => throw const SocketException('yok')),
       );
       await yeni.yukle();
@@ -83,12 +84,12 @@ void main() {
     test('internet yoksa eski bülten tarihiyle kalır ve hata görünür', () async {
       final depo = BellekDepo();
       await KurDenetleyici(
-        depo: depo,
+        kayitlar: KayitDeposu(depo),
         kaynak: _kaynak((_) async => _xml(_ornek)),
       ).yenile();
 
       final d = KurDenetleyici(
-        depo: depo,
+        kayitlar: KayitDeposu(depo),
         kaynak: _kaynak((_) async => throw const SocketException('yok')),
       );
       await d.yukle();
@@ -100,7 +101,7 @@ void main() {
 
     test('hiç kayıt yokken hata olursa bülten boş kalır', () async {
       final d = KurDenetleyici(
-        depo: BellekDepo(),
+        kayitlar: KayitDeposu(BellekDepo()),
         kaynak: _kaynak((_) async => _xml('', 500)),
       );
       await d.yukle();
@@ -111,7 +112,7 @@ void main() {
 
     test('bozuk kayıt uygulamayı düşürmez', () async {
       final d = KurDenetleyici(
-        depo: BellekDepo({'kurBulteni': {'tarih': 'bozuk'}}),
+        kayitlar: KayitDeposu(BellekDepo({'kurBulteni': {'tarih': 'bozuk'}})),
         kaynak: _kaynak((_) async => _xml('', 500)),
       );
       await d.yukle();
