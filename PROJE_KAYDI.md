@@ -26,6 +26,7 @@ Eski düzen (F0 fazları, araştırma belgeleri, Python laboratuvarı, Lime Edit
 - 2026-12-06: Flutter iskeleti ve CI kuruldu (yol haritası 1. madde): tema, Inter/Inter Tight yazı tipleri, alt menü, boş durumlu Özet ekranı, testler, APK.
 - 2026-12-06: Kurlar maddesinin arka tarafı yazıldı ve birleşti (PR #4).
 - 2026-12-06: Kur kutuları tuvalde onaylandı ve koda aktarıldı (USD, EUR, GBP, CHF; büyük değer TCMB satış). Sıradaki madde: duyurular.
+- 2026-12-06: Yol haritası yeniden sıralandı: önce yerel depolama ve veri modeli, sonra takip listesi ve erken sürüm 0.0.x; duyurular sonra. Sıradaki madde: yerel depolama ve veri modeli.
 
 ## Ayrıntılar nerede
 
