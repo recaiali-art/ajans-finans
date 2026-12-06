@@ -1,7 +1,7 @@
 import unittest, socket, ssl, urllib.error as e
 from unittest.mock import patch
 from email.message import Message
-from lab import schema,run,classify,local_route,network_error
+from lab import schema,run,classify,local_route,network_error,run_attempts
 class Tests(unittest.TestCase):
  def test_local_routes(self):
   self.assertEqual(local_route("/"), "/")
@@ -42,6 +42,28 @@ class Tests(unittest.TestCase):
   self.assertEqual(result["age_basis"],"publication")
   self.assertIsNone(result["reference_date"])
   self.assertIsNotNone(result["age_seconds"])
+ def test_retry_opt_in(self):
+  failure={"status":"BAŞARISIZ","error_class":"TIMEOUT"}
+  success={"status":"KISMİ"}
+  with patch("lab.run",side_effect=[failure,success]) as mocked, patch("lab.time.sleep") as wait:
+   self.assertEqual(run_attempts("N13",True,True),[failure,success])
+   self.assertEqual(mocked.call_count,2)
+   wait.assert_called_once_with(2)
+ def test_retry_stops(self):
+  for failure in [{"status":"BAŞARISIZ","http":401},{"status":"BAŞARISIZ","http":403},{"status":"BAŞARISIZ","http":429},{"status":"BAŞARISIZ","http":503,"retry_after_seconds":30},{"status":"BAŞARISIZ","error_class":"TLS"},{"status":"BLOKE"}]:
+   with patch("lab.run",return_value=failure) as mocked,patch("lab.time.sleep") as wait:
+    self.assertEqual(len(run_attempts("N13",True,True)),1)
+    mocked.assert_called_once()
+    wait.assert_not_called()
+ def test_no_retry_default(self):
+  with patch("lab.run",return_value={"status":"BAŞARISIZ","error_class":"TIMEOUT"}) as mocked:
+   self.assertEqual(len(run_attempts("N13",True)),1)
+   mocked.assert_called_once()
+ def test_strict_permission(self):
+  with patch("lab.OPENER.open") as opener:
+   self.assertEqual(run("TR05","true")["status"],"BLOKE")
+   self.assertEqual(run("N14",True)["status"],"BLOKE")
+   opener.assert_not_called()
  def test_gate(self): self.assertEqual(run("TR05",False)["status"],"BLOKE")
  def test_evds(self): self.assertEqual(run("TR04",True)["status"],"BLOKE")
  def test_xml(self): self.assertTrue(schema(b'<Tarih_Date Tarih="04.12.2026"><Currency CurrencyCode="USD"><Unit>1</Unit></Currency></Tarih_Date>',"xml")["schema_ok"])
