@@ -1,5 +1,6 @@
 import os, json, time, secrets, datetime as dt, urllib.request as u, urllib.error as e, xml.etree.ElementTree as ET
 import socket, ssl
+from http.client import HTTPException
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -69,7 +70,7 @@ def network_error(ex):
 
 def run(sid,allowed):
  name,url,kind,key=SOURCES[sid]; r={"id":sid,"at":now().isoformat(),"status":"BLOKE","reason":"İzin veya uç nokta eksik","accuracy":"Bağımsız doğrulama bekliyor","market_delay":"Ölçülmedi"}
- if not allowed or not url: return r
+ if allowed is not True or not url: return r
  if key and not os.getenv(key): r["reason"]="Yerel anahtar eksik"; return r
  headers={"User-Agent":"AjansFinansValidationLab/1.0","Accept":"application/json, application/xml, text/xml, application/rss+xml"}
  if key: headers["x-cg-demo-api-key"]=os.environ[key]
@@ -85,16 +86,25 @@ def run(sid,allowed):
   r.update(status="BAŞARISIZ",http=ex.code,error_class="HTTP",reason=classify(ex.code))
   v=ex.headers.get("Retry-After","")
   if v.isdigit() and len(v)<12:r["retry_after_seconds"]=int(v)
- except (OSError,e.URLError) as ex:
+ except (OSError,e.URLError,HTTPException) as ex:
   category,reason=network_error(ex)
   r.update(status="BAŞARISIZ",error_class=category,reason=reason)
- except (ValueError,KeyError,TypeError,ET.ParseError): r.update(status="BAŞARISIZ",error_class="SCHEMA",reason="Şema / boyut hatası")
+ except (ValueError,KeyError,TypeError,AttributeError,ET.ParseError): r.update(status="BAŞARISIZ",error_class="SCHEMA",reason="Şema / boyut hatası")
  r["elapsed_ms"]=round((time.monotonic()-start)*1000)
  return r
 def local_route(target):
  if not target.startswith("/") or target.startswith("//") or "\\" in target or "#" in target:
   return None
  return urlsplit(target).path
+
+def run_attempts(sid,allowed,retry=False):
+ attempts=[run(sid,allowed)]
+ first=attempts[0]
+ # No automatic retry on quota, authorization, TLS or ambiguous errors.
+ if retry is True and first.get("status")=="BAŞARISIZ" and not first.get("retry_after_seconds") and (first.get("error_class") in ("TIMEOUT","CONNECTION") or first.get("http") in (502,503,504)):
+  time.sleep(2)
+  attempts.append(run(sid,allowed))
+ return attempts
 
 class Handler(BaseHTTPRequestHandler):
  def log_message(self,*args): pass
@@ -110,7 +120,8 @@ class Handler(BaseHTTPRequestHandler):
    if not 0<n<=2048: raise ValueError()
    data=json.loads(self.rfile.read(n)); sid=data["id"]
    if sid not in SOURCES: raise ValueError()
-   result=run(sid,data.get("allowed") is True)
+   attempts=run_attempts(sid,data.get("allowed") is True,data.get("retry") is True)
+   result=dict(attempts[-1], attempts=attempts)
    self.send(json.dumps(result,ensure_ascii=False).encode(),"application/json")
   except (ValueError,KeyError,TypeError): self.send(b"{}", "application/json",400)
 if __name__=="__main__":
