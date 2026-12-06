@@ -1,0 +1,13 @@
+analyzer:
+  language:
+    strict-casts: false
+  errors:
+    todo: ignore
+
+linter:
+  rules:
+    - avoid_print
+    - prefer_const_constructors
+    - prefer_final_fields
+    - use_build_context_synchronously
+    - unawaited_futures

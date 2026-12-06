@@ -1,0 +1,161 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Aynı PR'a yeni commit gelince yarım kalan eski derleme iptal edilir.
+# main ve etiket derlemeleri iptal edilmez (sürüm yayını yarıda kalmasın).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Hazırlık
+        run: |
+          mkdir -p ci-logs
+          flutter --version | tee ci-logs/00-flutter-version.txt
+
+      # Android klasörü yoksa güncel Flutter şablonundan üretilir ve repoya işlenir.
+      - name: Android şablonunu oluştur (ilk kurulum)
+        if: hashFiles('android/app/build.gradle.kts', 'android/app/build.gradle') == ''
+        run: |
+          flutter create --platforms=android --org app.ajansfinans --project-name ajans_finans .
+          sed -i 's/android:label="ajans_finans"/android:label="Ajans Finans"/' android/app/src/main/AndroidManifest.xml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add android .metadata
+          git commit -m "Android şablonunu oluştur (CI)" || true
+          git push || true
+
+      - name: Bağımlılıklar
+        run: flutter pub get 2>&1 | tee ci-logs/01-pub-get.txt; exit ${PIPESTATUS[0]}
+
+      - name: Kod analizi
+        id: analyze
+        continue-on-error: true
+        run: flutter analyze --no-fatal-infos 2>&1 | tee ci-logs/02-analyze.txt; exit ${PIPESTATUS[0]}
+
+      - name: Testler
+        id: test
+        continue-on-error: true
+        run: flutter test --reporter expanded 2>&1 | tee ci-logs/03-test.txt; exit ${PIPESTATUS[0]}
+
+      - name: Ekran görüntüleri
+        continue-on-error: true
+        run: SCREENSHOT_DIR=ci-logs/screens flutter test test/screenshots_test.dart 2>&1 | tail -20 | tee ci-logs/03b-screens.txt
+
+      - name: İmza anahtarını hazırla
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > android/app/upload-keystore.jks
+            {
+              echo "storeFile=upload-keystore.jks"
+              echo "storePassword=$KEYSTORE_PASSWORD"
+              echo "keyAlias=$KEY_ALIAS"
+              echo "keyPassword=$KEY_PASSWORD"
+            } > android/key.properties
+            echo "imza: yayın anahtarı" | tee ci-logs/04-signing.txt
+          else
+            echo "::warning::İmza anahtarı tanımlı değil; APK hata ayıklama anahtarıyla imzalanacak."
+            echo "imza: hata ayıklama anahtarı" | tee ci-logs/04-signing.txt
+          fi
+
+      - name: Release APK
+        id: build
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          flutter build apk --release --split-per-abi 2>&1 | tee ci-logs/05-build-split.txt
+          flutter build apk --release 2>&1 | tee ci-logs/06-build-universal.txt
+          ls -la build/app/outputs/flutter-apk/ | tee ci-logs/07-apk-files.txt
+          unzip -l build/app/outputs/flutter-apk/app-arm64-v8a-release.apk > ci-logs/08-apk-contents.txt
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk ci-logs/ajans-finans-arm64.apk
+
+      # GitHub log sunucusuna erişemeyen ortamlar için çıktılar ci-logs dalına yazılır.
+      - name: Günlükleri ci-logs dalına yaz
+        if: always()
+        run: |
+          cd ci-logs
+          {
+            echo "run: ${{ github.run_id }}  commit: ${{ github.sha }}"
+            echo "analyze: ${{ steps.analyze.outcome }}"
+            echo "test: ${{ steps.test.outcome }}"
+            echo "build: ${{ steps.build.outcome }}"
+          } > SUMMARY.txt
+          git init -q -b ci-logs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "CI ${{ github.run_id }} (${{ github.sha }})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-logs
+
+      # Actions depolama kotası 0,5 GB olduğu için yalnızca telefon APK'sı (arm64)
+      # kısa süreli saklanır. Üç APK birden sürümlerle Releases'a kalıcı yüklenir;
+      # en son arm64 APK ayrıca ci-logs dalında da bulunur.
+      # Kota dolduğunda yükleme başarısız olur; bu, sürüm adımını engellemesin.
+      - uses: actions/upload-artifact@v5
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        with:
+          name: ajans-finans-apk
+          path: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+          retention-days: 3
+
+      # Etiket gönderildiğinde ya da main'e giden commit mesajında [release] geçtiğinde
+      # pubspec.yaml'daki sürümle GitHub Release oluşturulur.
+      - name: Sürüm bilgisi
+        id: ver
+        run: |
+          v=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+      - name: GitHub sürümü
+        if: >-
+          steps.build.outcome == 'success' &&
+          (startsWith(github.ref, 'refs/tags/v') ||
+           (github.event_name == 'push' && contains(github.event.head_commit.message, '[release]')))
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: Ajans Finans ${{ steps.ver.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          body_path: CHANGELOG.md
+          files: |
+            build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+            build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
+            build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Sonuç
+        if: always()
+        run: |
+          [ "${{ steps.analyze.outcome }}" = success ] && \
+          [ "${{ steps.test.outcome }}" = success ] && \
+          [ "${{ steps.build.outcome }}" = success ]

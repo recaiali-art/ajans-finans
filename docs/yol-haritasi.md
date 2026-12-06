@@ -28,3 +28,4 @@ Olgunlaşmamış fikirler Fikir Defteri projesine de yazılabilir.
 Tamamlanan maddeleri burada işaretle; ayrıntılı geçmiş `CHANGELOG.md` ve `kararlar.md`'de durur.
 
 - [x] Minik Sofra düzenine geçiş (2026-12-06)
+- [x] 1. İskelet ve CI (2026-12-06): Özet ekranı tuvaldeki başlık, kart ve alt menü düzeniyle; bölümler veri gelene kadar "Yakında" açıklamasıyla durur, sahte sayı yok.

@@ -8,7 +8,7 @@ yolu yeniden önermemek için bu dosyaya bakar. Yeni karar en üste eklenir.
 - **Takip listesinde fiyat:** Takip listesine hangi kalemler eklenebilecek? Hisse fiyatları (BIST) için ücretsiz ve izinli bir kaynak yok. Tuvaldeki THYAO/ASELS örnektir. İlk sürümde kurlar fiyatlı, diğer kalemler fiyatsız (not + bağlantı) olabilir. Proje sahibi karar verecek.
 - **TCMB duyuruları için kaynak:** FED ve ECB'nin resmi RSS beslemesi var. TCMB duyuruları için resmi besleme bulunup denenecek.
 - **Logo:** Tuvaldeki geçici işaret mi kalacak, yeni logo mu çizilecek?
-- **Uygulama kimliği:** Android paket adı önerisi `app.ajansfinans` (iskelet kurulurken onaylanacak).
+- **Uygulama kimliği:** CI şimdilik `app.ajansfinans` paket adını kullanıyor. Mağaza yayınından önce proje sahibi onaylayacak; o zamana kadar değiştirmek kolay.
 
 ## Verilmiş kararlar
 

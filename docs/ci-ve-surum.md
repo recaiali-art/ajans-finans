@@ -1,6 +1,6 @@
 # CI ve sürüm çıkarma
 
-Durum: CI henüz kurulmadı; yol haritasının 1. maddesiyle gelecek. Düzen Minik Sofra ile aynı olacak.
+Durum: CI kuruldu (2026-12-06). Düzen Minik Sofra ile aynı. `android/` klasörü ilk main derlemesinde Flutter şablonundan üretilip repoya işlenir.
 
 ## Derleme ortamı
 
