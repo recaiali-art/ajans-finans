@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:ajans_finans/data/depo.dart';
+import 'package:ajans_finans/data/kayit_deposu.dart';
 import 'package:ajans_finans/domain/kur.dart';
 import 'package:ajans_finans/sources/tcmb.dart';
 import 'package:ajans_finans/state/kur_denetleyici.dart';
@@ -34,7 +35,7 @@ Future<void> loadFonts() async {
 
 /// Hiç bülteni olmayan kur denetleyicisi. Ağa çıkmaz.
 KurDenetleyici bosKurlar() =>
-    KurDenetleyici(depo: BellekDepo(), kaynak: TcmbKaynagi());
+    KurDenetleyici(kayitlar: KayitDeposu(BellekDepo()), kaynak: TcmbKaynagi());
 
 /// Örnek TCMB dosyasıyla (04.12.2026; CHF yok) dolu kur denetleyicisi.
 KurDenetleyici doluKurlar() {
