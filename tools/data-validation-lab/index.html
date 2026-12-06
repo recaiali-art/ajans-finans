@@ -1,1 +1,282 @@
-<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ajans Finans | Veri Laboratuvarı</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#172b3c;font:16px system-ui}header{background:#172b3c;color:white;padding:24px}main{max-width:1100px;margin:auto;padding:24px}h1{font-size:26px;margin:0}p{line-height:1.6}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}article{background:white;border:1px solid #d8e2e8;border-radius:14px;padding:18px}button{background:#24627b;color:white;border:0;border-radius:8px;padding:12px;cursor:pointer;margin:5px 0}button:disabled{opacity:.5}label{display:block;margin:12px 0;font-size:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}button:focus-visible,input:focus-visible{outline:3px solid #cf9a40}small{color:#567}@media(prefers-color-scheme:dark){body{background:#101d29;color:#e5edf2}article{background:#1d3040;border-color:#40566a}small{color:#b5c8d4}}</style><header><small style="color:#88d2c5">AJANS FİNANS / F0.7.1</small><h1>Veri doğrulama laboratuvarı</h1></header><main><p>Yerel test · 0 $ API hedefi · Üretim izni değildir. Her sorgudan önce kaynak koşullarını kontrol edin. Ham veri saklanmaz.</p><p id="summary" aria-live="polite">Henüz test yok.</p><section id="cards"></section><h2>Temizlenmiş rapor</h2><button id="json">JSON indir</button> <button id="md">Markdown indir</button><p>Güncellik yaşı piyasa gecikmesi değildir. Kota başlığı yoksa kota bilinmiyor. Bağımsız doğruluk kontrolü manuel yapılmalıdır.</p></main><script>const sources=[["TR05","TCMB XML"],["G01","Dünya Bankası"],["N12","FED RSS"],["N13","ECB RSS"],["G13","CoinGecko Demo"],["TR04","EVDS3 (bloke)"],["N14","SEC Atom (bloke)"]],results=[];let busy=false;for(const [id,name] of sources){const a=document.createElement("article");a.innerHTML='<small>'+id+'</small><h2>'+name+'</h2><label><input type="checkbox"> Bu tekil test için kaynak erişim iznini kontrol ettim.</label><button>Bağlantıyı test et</button><pre aria-live="polite">Bekliyor</pre>';const b=a.querySelector("button");b.onclick=async()=>{if(busy)return;busy=true;b.disabled=true;try{const r=await fetch("/test",{method:"POST",headers:{"Content-Type":"application/json","X-Lab-Token":"__TOKEN__"},body:JSON.stringify({id,allowed:a.querySelector("input").checked})});if(!r.ok)throw Error();const v=await r.json();results.push(v);a.querySelector("pre").textContent=JSON.stringify(v,null,2);document.getElementById("summary").textContent=results.length+" test kaydı · "+results.filter(x=>x.status==="KISMİ").length+" kısmi";}catch{a.querySelector("pre").textContent="Yerel sunucu bağlantısı başarısız."}finally{busy=false;b.disabled=false}};document.getElementById("cards").append(a)}function save(name,body,type){const url=URL.createObjectURL(new Blob([body],{type}));const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}document.getElementById("json").onclick=()=>save("lab-report.json",JSON.stringify(results,null,2),"application/json");document.getElementById("md").onclick=()=>save("lab-report.md","# Veri laboratuvarı\n\n"+results.map(r=>"## "+r.id+"\n\n```json\n"+JSON.stringify(r,null,2)+"\n```").join("\n\n"),"text/markdown");</script></html>
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ajans Finans | Veri Laboratuvarı V1.1</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --lime:#D3F36A;--lime-hover:#B9DA4D;--lime-soft:#EAF7C4;
+  --ink:#111111;--mist:#F5F6F2;--surface:#FFFFFF;
+  --up:#15803D;--down:#DC2626;--warn:#D97706;--neutral:#64748B;
+  --line:#E4E6DF;--text:#111111;--muted:#5B6270;
+  --radius:16px;--font:"Inter","Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--mist:#0B0B0B;--surface:#1A1A1A;--line:#2E2E2E;--text:#F5F6F2;--muted:#A3A8B3;--lime-soft:#2A3214}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--mist);color:var(--text);font:15px/1.5 var(--font)}
+header{background:var(--ink);color:#F5F6F2;padding:20px clamp(16px,4vw,40px);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:15px}
+h1{font-size:clamp(18px,2.4vw,24px);margin:0;letter-spacing:-.01em}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);margin:0}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+header .pill{background:#222;color:#F5F6F2;border:1px solid #333}
+main{max-width:1240px;margin:auto;padding:24px clamp(16px,4vw,40px) 64px}
+.notice{background:var(--lime-soft);border:1px solid var(--lime-hover);border-radius:12px;padding:12px 16px;margin:0 0 20px;color:var(--text)}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:24px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.kpi b{display:block;font-size:26px;letter-spacing:-.02em}
+.kpi span{color:var(--muted);font-size:13px}
+h2{font-size:18px;margin:32px 0 12px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:12px}
+.card.passive{background:transparent;border-style:dashed;opacity:.75}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.card h3{margin:2px 0 0;font-size:16px}
+.sid{font:600 12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted)}
+.st-wait{background:var(--mist);color:var(--muted);border:1px solid var(--line)}
+.st-ok{background:var(--lime);color:var(--ink)}
+.st-fail{background:#FDE8E8;color:#9B1C1C}
+.st-block{background:#EEF0F3;color:#475569}
+.st-run{background:#FEF3C7;color:#92400E}
+@media (prefers-color-scheme:dark){.st-fail{background:#3B1212;color:#FCA5A5}.st-block{background:#24272C;color:#A3A8B3}.st-run{background:#3A2A0A;color:#FCD34D}}
+label.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}
+label.chk input{width:18px;height:18px;margin-top:2px;accent-color:var(--ink);flex:none}
+button,.btn{font:600 14px var(--font);border-radius:10px;border:1px solid transparent;padding:10px 16px;cursor:pointer;min-height:44px}
+.primary{background:var(--lime);color:var(--ink)}
+.primary:hover{background:var(--lime-hover)}
+.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.ghost:hover{background:var(--lime-soft)}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+dl.metrics{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:13px}
+dl.metrics dt{color:var(--muted)}
+dl.metrics dd{margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.reason{font-size:13px;color:var(--muted);margin:0}
+details summary{cursor:pointer;font-size:13px;color:var(--muted)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:var(--mist);padding:10px;border-radius:8px;margin:8px 0 0}
+.table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--muted);background:var(--surface);position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+.empty{padding:20px;color:var(--muted);text-align:center}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.foot{color:var(--muted);font-size:13px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:no-preference){button{transition:background .15s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo" aria-hidden="true">AF</div>
+    <div><p class="eyebrow">Ajans Finans · F0.7.3</p><h1>Veri doğrulama laboratuvarı</h1></div></div>
+  <span class="pill">V1.1 · Yerel · 0 $ API</span>
+</header>
+<main>
+  <p class="notice">Bu yerel bir testtir, üretim izni değildir. Her sorgudan önce kaynağın kullanım koşullarını kontrol edin. Ham veri saklanmaz; geçmişe yalnız temizlenmiş metadata yazılır.</p>
+
+  <section class="summary" aria-label="Özet">
+    <div class="kpi"><b id="k-total">0</b><span>Toplam test kaydı</span></div>
+    <div class="kpi"><b id="k-ok">0</b><span>Kısmi başarı (şema geçti)</span></div>
+    <div class="kpi"><b id="k-fail">0</b><span>Başarısız</span></div>
+    <div class="kpi"><b id="k-block">0</b><span>Bloke / pasif</span></div>
+  </section>
+  <p id="live" class="sr" aria-live="polite"></p>
+
+  <h2>Kaynaklar</h2>
+  <section class="grid" id="cards" aria-label="Kaynak kartları"></section>
+
+  <h2>Kaynak istatistikleri</h2>
+  <div class="table-wrap"><table aria-describedby="stats-note">
+    <thead><tr><th scope="col">Kaynak</th><th scope="col">Örnek</th><th scope="col">Başarı oranı</th><th scope="col">Medyan ms</th><th scope="col">p95 ms</th><th scope="col">Ort. kayıt</th><th scope="col">Hata sınıfları</th><th scope="col">Son başarı</th></tr></thead>
+    <tbody id="stats"></tbody></table></div>
+  <p class="foot" id="stats-note">Bloke kayıtlar istatistiğe katılmaz. 5'ten az örnekte oranlar güvenilir değildir.</p>
+
+  <h2>Test geçmişi <span class="foot">(son 25)</span></h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Zaman</th><th scope="col">Kaynak</th><th scope="col">Durum</th><th scope="col">HTTP</th><th scope="col">Hata sınıfı</th><th scope="col">Deneme</th><th scope="col">ms</th><th scope="col">Referans dönemi</th><th scope="col">Yayın zamanı</th></tr></thead>
+    <tbody id="history"></tbody></table></div>
+
+  <h2>Temizlenmiş rapor</h2>
+  <div class="actions">
+    <button class="primary" id="dl-json" type="button">JSON raporu indir</button>
+    <button class="ghost" id="dl-md" type="button">Markdown raporu indir</button>
+  </div>
+  <p class="foot">Rapor şeması: <code>ajans-finans/lab-report@1.1</code>. Güncellik yaşı piyasa gecikmesi değildir. Kota başlığı yoksa kota bilinmiyor. Bağımsız doğruluk kontrolü manuel yapılmalıdır.</p>
+</main>
+<script>
+"use strict";
+const TOKEN = "__TOKEN__";
+const H = {"X-Lab-Token": TOKEN};
+let busy = false;
+let history = [];
+
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") n.className = v; else if (k === "text") n.textContent = v; else n.setAttribute(k, v);
+  }
+  for (const c of kids) if (c != null) n.append(c);
+  return n;
+}
+const fmtTime = iso => iso ? new Date(iso).toLocaleString("tr-TR", {timeZone: "Europe/Istanbul", dateStyle: "short", timeStyle: "short"}) : "—";
+function fmtAge(s) {
+  if (s == null) return "—";
+  if (s < 0) return "Gelecek tarih!";
+  if (s < 3600) return Math.round(s / 60) + " dk";
+  if (s < 172800) return Math.round(s / 3600) + " sa";
+  return Math.round(s / 86400) + " gün";
+}
+function badge(status) {
+  const map = {"KISMİ": ["st-ok", "Kısmi · şema geçti"], "BAŞARISIZ": ["st-fail", "Başarısız"], "BLOKE": ["st-block", "Bloke"], "RUN": ["st-run", "Test ediliyor…"]};
+  const [cls, txt] = map[status] || ["st-wait", "Henüz test yok"];
+  return el("span", {class: "pill " + cls, text: txt});
+}
+async function api(path, opts = {}) {
+  const r = await fetch(path, {...opts, headers: {...H, ...(opts.headers || {})}});
+  if (!r.ok) throw new Error(String(r.status));
+  return r;
+}
+
+function renderResult(box, r) {
+  box.replaceChildren();
+  if (!r) { box.append(el("p", {class: "reason", text: "Henüz test edilmedi."})); return; }
+  box.append(el("p", {class: "reason", text: r.reason || ""}));
+  if (r.status !== "BLOKE") {
+    const rows = [
+      ["HTTP", r.http ?? "—"],
+      ["Hata sınıfı", r.error_class || "—"],
+      ["Süre", r.elapsed_ms != null ? r.elapsed_ms + " ms" : "—"],
+      ["Deneme", (r.attempts || []).length + (r.retry_enabled ? " (tekrar açık)" : "")],
+      ["Kayıt", r.count ?? "—"],
+      ["Eksik / Tekrar", (r.missing ?? "—") + " / " + (r.duplicates ?? "—")],
+      ["Referans dönemi", r.reference_period || "—"],
+      ["Yayın zamanı", fmtTime(r.published_at)],
+      ["Güncellik yaşı", fmtAge(r.age_seconds)],
+      ["Kota", r.quota && Object.keys(r.quota).length ? JSON.stringify(r.quota) : "Bilinmiyor"],
+    ];
+    const dl = el("dl", {class: "metrics"});
+    for (const [k, v] of rows) dl.append(el("dt", {text: k}), el("dd", {text: String(v)}));
+    box.append(dl);
+  }
+  box.append(el("details", {}, el("summary", {text: "Teknik ayrıntı (JSON)"}), el("pre", {text: JSON.stringify(r, null, 2)})));
+}
+
+function makeCard(src) {
+  const last = [...history].reverse().find(r => r.id === src.id);
+  const head = el("div", {class: "card-head"},
+    el("div", {}, el("span", {class: "sid", text: src.id}), el("h3", {text: src.name})));
+  const card = el("article", {class: "card", "aria-labelledby": "h-" + src.id});
+  head.querySelector("h3").id = "h-" + src.id;
+  if (!src.available) {
+    card.classList.add("passive");
+    card.setAttribute("aria-disabled", "true");
+    head.append(el("span", {class: "pill st-block", text: "Pasif"}));
+    card.append(head, el("p", {class: "reason", text: src.blocked_reason + ". Bu kaynak test edilemez."}));
+    return card;
+  }
+  const status = el("span", {}, badge(last && last.status));
+  head.append(status);
+  const allow = el("input", {type: "checkbox", id: "allow-" + src.id});
+  const retry = el("input", {type: "checkbox", id: "retry-" + src.id});
+  const btn = el("button", {class: "primary", type: "button", text: "Bağlantıyı test et"});
+  const box = el("div", {"aria-live": "polite"});
+  renderResult(box, last);
+  card.append(...[head,
+    el("label", {class: "chk", for: "allow-" + src.id}, allow, el("span", {text: "Bu tekil test için kaynak erişim iznini kontrol ettim."})),
+    el("label", {class: "chk", for: "retry-" + src.id}, retry, el("span", {text: "Kontrollü yeniden deneme (en fazla 3 deneme; 401/403 tekrar edilmez)"})),
+    src.needs_key ? el("p", {class: "reason", text: "Yerel ortam değişkeninde API anahtarı gerekir."}) : null,
+    btn, box].filter(Boolean));
+  btn.onclick = async () => {
+    if (busy) return;
+    busy = true;
+    document.querySelectorAll("button").forEach(b => b.disabled = true);
+    status.replaceChildren(badge("RUN"));
+    announce(src.name + " test ediliyor");
+    try {
+      const r = await (await api("/api/test", {method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({id: src.id, allowed: allow.checked, retry: retry.checked})})).json();
+      history.push(r);
+      status.replaceChildren(badge(r.status));
+      renderResult(box, r);
+      announce(src.name + ": " + r.status);
+      await refreshTables();
+    } catch {
+      status.replaceChildren(badge("BAŞARISIZ"));
+      box.replaceChildren(el("p", {class: "reason", text: "Yerel sunucu bağlantısı başarısız. Sunucunun çalıştığını kontrol edin."}));
+    } finally {
+      busy = false;
+      document.querySelectorAll("button").forEach(b => b.disabled = false);
+    }
+  };
+  return card;
+}
+
+function announce(t) { document.getElementById("live").textContent = t; }
+
+function renderSummary() {
+  const c = s => history.filter(r => r.status === s).length;
+  document.getElementById("k-total").textContent = history.length;
+  document.getElementById("k-ok").textContent = c("KISMİ");
+  document.getElementById("k-fail").textContent = c("BAŞARISIZ");
+  document.getElementById("k-block").textContent = c("BLOKE");
+}
+
+async function refreshTables() {
+  renderSummary();
+  const stats = await (await api("/api/stats")).json();
+  const sb = document.getElementById("stats");
+  sb.replaceChildren();
+  const ids = Object.keys(stats).sort();
+  if (!ids.length) sb.append(el("tr", {}, el("td", {class: "empty", colspan: "8", text: "Henüz ağ testi yok."})));
+  for (const id of ids) {
+    const s = stats[id];
+    const rate = s.success_rate == null ? "—" : "%" + Math.round(s.success_rate * 100) + (s.low_sample ? " (az örnek)" : "");
+    const fails = Object.entries(s.failures_by_class).map(([k, v]) => k + "×" + v).join(", ") || "—";
+    sb.append(el("tr", {}, ...[id, s.samples, rate, s.median_ms ?? "—", s.p95_ms ?? "—", s.avg_records ?? "—", fails, fmtTime(s.last_success_at)]
+      .map((v, i) => el(i ? "td" : "th", i ? {text: String(v)} : {scope: "row", text: String(v)}))));
+  }
+  const hb = document.getElementById("history");
+  hb.replaceChildren();
+  const recent = history.slice(-25).reverse();
+  if (!recent.length) hb.append(el("tr", {}, el("td", {class: "empty", colspan: "9", text: "Geçmiş boş."})));
+  for (const r of recent) {
+    hb.append(el("tr", {}, el("td", {text: fmtTime(r.at)}), el("td", {text: r.id}), el("td", {}, badge(r.status)),
+      el("td", {text: String(r.http ?? "—")}), el("td", {text: r.error_class || "—"}), el("td", {text: String((r.attempts || []).length)}),
+      el("td", {text: String(r.elapsed_ms ?? "—")}), el("td", {text: r.reference_period || "—"}), el("td", {text: fmtTime(r.published_at)})));
+  }
+}
+
+async function download(path) {
+  try {
+    const r = await api(path);
+    const name = (r.headers.get("Content-Disposition") || "").match(/filename="([^"]+)"/)?.[1] || "lab-report";
+    const url = URL.createObjectURL(await r.blob());
+    const a = el("a", {href: url, download: name});
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch { announce("Rapor indirilemedi."); }
+}
+document.getElementById("dl-json").onclick = () => download("/api/report.json");
+document.getElementById("dl-md").onclick = () => download("/api/report.md");
+
+(async function init() {
+  try {
+    const [sources, hist] = await Promise.all([api("/api/sources").then(r => r.json()), api("/api/history").then(r => r.json())]);
+    history = hist;
+    const cards = document.getElementById("cards");
+    for (const s of sources.filter(s => s.available)) cards.append(makeCard(s));
+    for (const s of sources.filter(s => !s.available)) cards.append(makeCard(s));
+    await refreshTables();
+  } catch {
+    document.getElementById("cards").append(el("p", {class: "notice", text: "Yerel sunucuya bağlanılamadı. Sayfayı http://127.0.0.1:8765 adresinden açın."}));
+  }
+})();
+</script>
+</body>
+</html>
