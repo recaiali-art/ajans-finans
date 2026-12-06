@@ -1,5 +1,3 @@
-import 'dart:ui' show FontFeature;
-
 import 'package:flutter/material.dart';
 
 /// Tasarım tuvalindeki renkler (bkz. docs/tasarim.md). Ekranlara hex gömme;
