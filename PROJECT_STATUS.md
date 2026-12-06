@@ -1,3 +1,10 @@
+## F0.7.3 — V1.1.1 kapanış iyileştirmesi (kısmi), 2026-12-06
+- Kullanıcı yerel ortamında 4ac7bd0 için 19/19 Python testi iki kez başarılı (0.030 ve 0.280 sn). Temiz başlangıç sonrası proxy dışı GET / ve takip parametreli GET 200; Chrome parametreli adres açıldı. Önceki 403 nedeni kesinleşmedi.
+- V1.1 canlı raporları: TR05 HTTP 200/22 kayıt/9140 ms; G01 DNS/11078 ms; N12 HTTP 200/20 kayıt/63 ms; N13 HTTP 200/15 kayıt/250 ms. Üç temel şema başarısı, bir başarısızlık; bağımsız doğruluk, kota, haklar ve ECB uzun vadeli kararlılığı açık.
+- Kullanıcı F5 ve tarayıcı yeniden açılışında dört kaydın korunduğunu bildirdi. JSON/Markdown çıktıları incelendi. 360/768/1440 px ekran görüntülerinde 1/2/3 sütun yerleşimi görüldü; görsel iyileştirme ihtiyacı belirlendi.
+- V1.1.1: okunabilir TSİ tarihleri, veri yaşı, kompakt özet ve kaynak metrikleri, bloke kartlar, mobil kontrol alanları, dört HTTP entegrasyon testi eklendi. Rapor şeması 1.1 ve localStorage anahtarı korunuyor. Yeni 23 test ve tarayıcı kabulü henüz çalıştırılmadı.
+- Kanıt özeti kullanıcı raporları ve ekran görüntülerinden; özgün yeni dosyalar bu committe arşivlenmedi. Ana dal birleştirilmedi. Nihai kabul bekliyor.
+
 ## F0.7.3 V1.1 kapanış adayı — 2026-12-06 (kısmi)
 - SEC-001, FUNC-001–004, UX-001–002 ve UI-001–002 kodları ayrı dalda eklendi; BUG-001–004 önceki değişiklikleri korunuyor. Tüm 13 madde için uygulama veya teşhis hazırlığı var; kabul yok.
 - Yerel geçmiş: tarayıcı başına son 500 temiz metadata kaydı; retry varsayılan kapalı, izinli geçici hatada 2 sn sonra bir ek deneme. Bu teknik tercihler kullanıcı değerlendirmesine açık.
