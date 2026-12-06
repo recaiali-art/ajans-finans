@@ -1,3 +1,9 @@
+
+## F0.7.3 geliştirme dalı — 2026-12-06 (kısmi)
+- Dal: `f0.7.3/bug-001-local-route`; BUG-001 için yerel `/` yoluna takip sorgusu eklenmesini güvenli ayrıştıran değişiklik ve sentetik test eklendi.
+- Değişiklik ana dala birleştirilmedi; yerel Python testleri, tarayıcı testleri ve kullanıcı kabulü henüz çalıştırılmadı/alınmadı.
+- F0.7.3 kalan 12 madde bekliyor; önceki 9 sentetik testin tarihsel kanıtları korunur.
+
 ## Devir paketi tamamlandı — 2026-12-06
 - Özgün Ajans_Finans_Lime_Edition_V1.0.pdf docs/handover/design/ altında eklendi; 12 sayfa incelendi.
 - Palet doğrulandı: #D3F36A, Ink #111111, Mist #F5F6F2. Önceki PDF eksikliği ve renk belirsizliği kapandı.
