@@ -1,3 +1,8 @@
+
+## F0.7.3 BUG-001 — 2026-12-06 (geliştirme, kısmi)
+- Ayrı dalda GET `/` için takip sorgu parametreleri güvenli yol çözümlemesiyle kabul ediliyor; Host denetimi ve POST `/test` token/Origin kapısı korunuyor.
+- Birim test senaryosu eklendi; testler henüz çalıştırılmadı. Ana dala birleştirilmedi.
+
 ## Devir paketi tamamlandı — 2026-12-06
 - Özgün Ajans_Finans_Lime_Edition_V1.0.pdf docs/handover/design/ altında eklendi; 12 sayfa incelendi.
 - Palet doğrulandı: #D3F36A, Ink #111111, Mist #F5F6F2. Önceki PDF eksikliği ve renk belirsizliği kapandı.
