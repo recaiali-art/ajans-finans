@@ -76,4 +76,57 @@ class Tests(unittest.TestCase):
   for code in (401,403,429,500): self.assertNotEqual(classify(code),"HTTP hatası")
  def test_malformed(self):
   with self.assertRaises(ValueError): schema(b'not json',"cg")
+
+class HTTPTests(unittest.TestCase):
+ def setUp(self):
+  import threading
+  from http.server import HTTPServer
+  from lab import Handler
+  self.server=HTTPServer(("127.0.0.1",0),Handler)
+  self.thread=threading.Thread(target=self.server.serve_forever,daemon=True)
+  self.thread.start()
+  self.addCleanup(self.server.server_close)
+  self.addCleanup(self.thread.join,2)
+  self.addCleanup(self.server.shutdown)
+ def request(self,method,path,body=None,headers=None):
+  from http.client import HTTPConnection
+  conn=HTTPConnection("127.0.0.1",self.server.server_port,timeout=3)
+  try:
+   conn.request(method,path,body=body,headers=headers if headers is not None else {"Host":"127.0.0.1:8765"})
+   res=conn.getresponse()
+   return res.status,res.read(),dict(res.getheaders())
+  finally: conn.close()
+ def test_get_root_and_query(self):
+  for path in ("/","/?utm_source=chatgpt.com"):
+   status,body,headers=self.request("GET",path)
+   self.assertEqual(status,200)
+   self.assertIn(b"V1.1.1",body)
+   self.assertEqual(headers["Cache-Control"],"no-store")
+   self.assertEqual(headers["X-Content-Type-Options"],"nosniff")
+ def test_get_rejects_other_route_and_host(self):
+  self.assertEqual(self.request("GET","/other")[0],403)
+  self.assertEqual(self.request("GET","/",headers={"Host":"example.invalid"})[0],403)
+ def test_post_gate(self):
+  from lab import TOKEN
+  good={"Host":"127.0.0.1:8765","Origin":"http://127.0.0.1:8765","X-Lab-Token":TOKEN,"Content-Type":"application/json"}
+  body=b'{"id":"TR05","allowed":false}'
+  with patch("lab.OPENER.open") as opener:
+   for key in ("Host","Origin","X-Lab-Token"):
+    bad=dict(good);bad[key]="invalid"
+    self.assertEqual(self.request("POST","/test",body,bad)[0],403)
+   self.assertEqual(self.request("POST","/test?x=1",body,good)[0],403)
+   opener.assert_not_called()
+ def test_post_blocked_and_invalid(self):
+  import json
+  from lab import TOKEN
+  headers={"Host":"127.0.0.1:8765","Origin":"http://127.0.0.1:8765","X-Lab-Token":TOKEN,"Content-Type":"application/json"}
+  with patch("lab.OPENER.open") as opener:
+   for body in (b'{"id":"TR05","allowed":false}',b'{"id":"TR04","allowed":true}',b'{"id":"N14","allowed":true}'):
+    status,raw,_=self.request("POST","/test",body,headers)
+    self.assertEqual(status,200)
+    self.assertEqual(json.loads(raw)["status"],"BLOKE")
+   for body in (b'not json',b'{"id":"unknown"}',b'x'*2049):
+    self.assertEqual(self.request("POST","/test",body,headers)[0],400)
+   opener.assert_not_called()
+
 if __name__=="__main__": unittest.main()
