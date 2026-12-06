@@ -1,3 +1,9 @@
+## F0.7.3 teknik düzeltmeler — 2026-12-06
+- BUG-003: DNS/TLS/timeout/connection/HTTP/schema ayrımı ve temiz hata kodları eklendi; sentetik testler yazıldı, henüz çalıştırılmadı.
+- BUG-002: ECB için simüle hata senaryoları eklendi; gerçek bağlantı kararlılığı ve geçmiş hatanın nedeni açık.
+- BUG-004: referans dönemi, yayın zamanı, sağlayıcı güncelleme zamanı ve alınma zamanı ayrıldı; yaş yalnız zaman damgasına dayanır. Testler yazıldı, henüz çalıştırılmadı.
+- BUG-001 dahil dört madde kısmi; diğer dokuz madde bekliyor. Yerel çalışma ortamından GitHub DNS çözümlemesi başarısız; GitHub bağlayıcısı ile ayrı dalda değişiklik yapıldı. Ana dal değişmedi.
+
 
 ## F0.7.3 geliştirme dalı — 2026-12-06 (kısmi)
 - Dal: `f0.7.3/bug-001-local-route`; BUG-001 için yerel `/` yoluna takip sorgusu eklenmesini güvenli ayrıştıran değişiklik ve sentetik test eklendi.
