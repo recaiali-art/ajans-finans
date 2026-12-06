@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Kurlar ve duyurular için internet erişimi. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:label="Ajans Finans"
         android:name="${applicationName}"
