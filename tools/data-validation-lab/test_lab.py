@@ -1,6 +1,13 @@
 import unittest
-from lab import schema,run,classify
+from lab import schema,run,classify,local_route
 class Tests(unittest.TestCase):
+ def test_local_routes(self):
+  self.assertEqual(local_route("/"), "/")
+  self.assertEqual(local_route("/?utm_source=local&ref=test"), "/")
+  self.assertEqual(local_route("/test"), "/test")
+  self.assertEqual(local_route("/test?x=1"), "/test")
+  for invalid in ("http://example.com/", "//example.com/", "/other", "/\\\\other", "/#fragment"):
+   self.assertNotEqual(local_route(invalid), "/")
  def test_gate(self): self.assertEqual(run("TR05",False)["status"],"BLOKE")
  def test_evds(self): self.assertEqual(run("TR04",True)["status"],"BLOKE")
  def test_xml(self): self.assertTrue(schema(b'<Tarih_Date Tarih="04.12.2026"><Currency CurrencyCode="USD"><Unit>1</Unit></Currency></Tarih_Date>',"xml")["schema_ok"])
