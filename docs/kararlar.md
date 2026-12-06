@@ -12,6 +12,12 @@ yolu yeniden önermemek için bu dosyaya bakar. Yeni karar en üste eklenir.
 
 ## Verilmiş kararlar
 
+### Veriler telefonda tek JSON dosyasında (2026-12-06)
+- **Proje sahibi seçti (kartla):** Bütün veri (kurlar, duyurular, takip listesi, günlük arşiv) cihazda tek bir JSON dosyasında saklanır. Yeni paket eklenmez; yedek dosyası da aynı biçimdedir.
+- **Gerekçe:** Veri az (günde bir bülten, birkaç not). Yedek ve geri yükleme en kolay bu biçimle olur.
+- **Vazgeçilen yollar:** SQLite (drift) ve Hive. Arşiv yıllar içinde çok büyürse yeniden düşünülebilir.
+- **Kurallar:** Belgede sürüm numarası vardır; eski sürümler (eski yedekler) okunmaya devam eder. Bozuk tek kayıt atlanır, bozuk dosya silinmez (`.bozuk` kopyası alınır). Uygulamanın daha yeni sürümüyle yazılmış dosyanın üzerine eski sürüm yazmaz.
+
 ### Yol haritası sırası (2026-12-06)
 - **Proje sahibi onayladı:** İlk sürüm sırası şöyle: İskelet ve CI → yerel depolama ve veri modeli (yeni) → Kurlar → Takip listem → erken sürüm 0.0.x → Duyurular → Günlük bülten ve arşiv → Yedek → Sürüm 0.1.0.
 - **Gerekçe:** Çevrimdışı gösterim, arşiv ve yedek ortak bir kayıt katmanına dayanır; baştan kurulursa sonradan yamanmaz. Takip listesi uygulamayı kişisel yapan kısım olduğu için öne alındı. Erken sürümle telefonda gerçek kullanım başlar. Duyurularda TCMB kaynağı bulunamadığından önce kaynak doğrulaması yapılır.

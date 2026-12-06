@@ -33,6 +33,7 @@ Olgunlaşmamış fikirler Fikir Defteri projesine de yazılabilir.
 Tamamlanan maddeleri burada işaretle; ayrıntılı geçmiş `CHANGELOG.md` ve `kararlar.md`'de durur.
 
 - [x] Minik Sofra düzenine geçiş (2026-12-06)
+- [x] 2. Yerel depolama ve veri modeli (2026-12-06): tek JSON belgesi (sürüm 1) ve tek yazma kapısı; kurlar, duyurular, takip listesi, günlük arşiv. Kur önbelleği taşındı.
 - [x] 3. Kurlar (2026-12-06): TCMB okuyucu, kayıt, güncellik kuralı; Özet'te USD, EUR, GBP, CHF kutuları (TCMB satış, alış, bülten tarihi, durum). Aşağı çekince yenilenir.
 - [x] 1. İskelet ve CI (2026-12-06): Özet ekranı tuvaldeki başlık, kart ve alt menü düzeniyle; bölümler veri gelene kadar "Yakında" açıklamasıyla durur, sahte sayı yok. İmzalı APK ve telefona kurulum eki henüz yapılmadı.
-- [ ] Sıradaki: 2. Yerel depolama ve veri modeli
+- [ ] Sıradaki: 4. Takip listem
