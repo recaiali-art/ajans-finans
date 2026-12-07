@@ -35,6 +35,7 @@ Tamamlanan maddeleri burada işaretle; ayrıntılı geçmiş `CHANGELOG.md` ve `
 - [x] Minik Sofra düzenine geçiş (2026-12-06)
 - [x] 2. Yerel depolama ve veri modeli (2026-12-06): tek JSON belgesi (sürüm 1) ve tek yazma kapısı; kurlar, duyurular, takip listesi, günlük arşiv. Kur önbelleği taşındı.
 - [x] 3. Kurlar (2026-12-06): TCMB okuyucu, kayıt, güncellik kuralı; Özet'te USD, EUR, GBP, CHF kutuları (TCMB satış, alış, bülten tarihi, durum). Aşağı çekince yenilenir.
-- [x] 1. İskelet ve CI (2026-12-06): Özet ekranı tuvaldeki başlık, kart ve alt menü düzeniyle; bölümler veri gelene kadar "Yakında" açıklamasıyla durur, sahte sayı yok. İmzalı APK ve telefona kurulum eki henüz yapılmadı.
+- [x] 1. İskelet ve CI (2026-12-06): Özet ekranı tuvaldeki başlık, kart ve alt menü düzeniyle; bölümler veri gelene kadar "Yakında" açıklamasıyla durur, sahte sayı yok. İmzalı APK ve telefona kurulum eki 5. maddede yapıldı.
 - [x] 4. Takip listem (2026-12-07): kur kalemleri TCMB satışla, kendi kalemleri fiyatsız (ad, not, bağlantı); ekleme, silme (Geri al), sürükleyerek sıralama; Özet'te ilk 3 kalem.
-- [ ] Sıradaki: 5. Sürüm 0.0.x
+- [x] 5. Sürüm 0.0.x (2026-12-07): v0.0.2 GitHub Releases'ta, kalıcı yayın anahtarıyla imzalı; kurulum adımları `telefona-kurulum.md`. (v0.0.1 geçici anahtarla çıktı, kurulmamalı.)
+- [ ] Sıradaki: 6. Duyurular (önce kaynak doğrulama)

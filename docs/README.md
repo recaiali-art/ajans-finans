@@ -10,6 +10,7 @@ dosyaları oku. Her görevde her dosyayı okumana gerek yok.
 | `yol-haritasi.md` | İlk sürüm maddeleri, sonraki fikirler, durum | Yeni iş planlarken, "sırada ne var" sorulduğunda |
 | `tasarim.md` | Tuval bağlantısı, renkler, yazı tipi, biçim, dil | Arayüz, ekran veya görsel işlerde |
 | `ci-ve-surum.md` | CI çıktılarının okunması, sürüm çıkarma, imza | Derleme/test sonucuna bakarken, sürüm çıkarırken |
+| `telefona-kurulum.md` | APK'yı telefona kurma ve güncelleme adımları (sade) | Kurulum sorulduğunda, yeni sürüm çıkınca |
 
 ## Bakım
 

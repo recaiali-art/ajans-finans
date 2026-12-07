@@ -29,6 +29,7 @@ Eski düzen (F0 fazları, araştırma belgeleri, Python laboratuvarı, Lime Edit
 - 2026-12-06: Yol haritası yeniden sıralandı: önce yerel depolama ve veri modeli, sonra takip listesi ve erken sürüm 0.0.x; duyurular sonra. Sıradaki madde: yerel depolama ve veri modeli.
 - 2026-12-06: Yerel depolama ve veri modeli yazıldı (PR #7): veriler telefonda tek JSON dosyasında (proje sahibi kartla seçti). Kur kaydı bu düzene taşındı. Sıradaki madde: takip listem.
 - 2026-12-07: Takip listem tuvalde onaylandı ve kodlandı: kurlar TCMB satışla, kendi kalemlerin fiyatsız (not + bağlantı); Özet'te ilk 3 kalem. Sıradaki madde: sürüm 0.0.x.
+- 2026-12-07: İlk deneme sürümü 0.0.2 çıktı (GitHub Releases); kalıcı yayın anahtarıyla imzalı, telefona kurulum adımları `docs/telefona-kurulum.md`. Sıradaki madde: duyurular.
 
 ## Ayrıntılar nerede
 

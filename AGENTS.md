@@ -10,7 +10,7 @@ veriler cihazda. Arayüz ve bütün metinler **Türkçe**. Proje sahibiyle Türk
 kod içi yorumlar da Türkçe olsun. Proje sahibi bir öğretmendir, yazılımcı değildir.
 Açıklamaları sade ve kısa tut, seçimleri seçenekli kartlarla sun.
 
-Güncel sürüm: henüz yok (ilk sürüm 0.1.0 olacak).
+Güncel sürüm: 0.0.2 (deneme; ilk tam sürüm 0.1.0 olacak).
 
 ## Bağlam dosyaları
 
