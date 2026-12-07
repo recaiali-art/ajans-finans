@@ -1,6 +1,6 @@
 # ajans-finans · proje kartı
 
-Son güncelleme: 2026-12-06
+Son güncelleme: 2026-12-07
 
 Kişisel finans gündemini her sabah tek ekranda takip etmek için çevrimdışı çalışabilen
 Android uygulaması (Flutter). Ekranda döviz kurları, merkez bankası duyuruları, kişisel
@@ -28,6 +28,7 @@ Eski düzen (F0 fazları, araştırma belgeleri, Python laboratuvarı, Lime Edit
 - 2026-12-06: Kur kutuları tuvalde onaylandı ve koda aktarıldı (USD, EUR, GBP, CHF; büyük değer TCMB satış). Sıradaki madde: duyurular.
 - 2026-12-06: Yol haritası yeniden sıralandı: önce yerel depolama ve veri modeli, sonra takip listesi ve erken sürüm 0.0.x; duyurular sonra. Sıradaki madde: yerel depolama ve veri modeli.
 - 2026-12-06: Yerel depolama ve veri modeli yazıldı (PR #7): veriler telefonda tek JSON dosyasında (proje sahibi kartla seçti). Kur kaydı bu düzene taşındı. Sıradaki madde: takip listem.
+- 2026-12-07: Takip listem tuvalde onaylandı ve kodlandı: kurlar TCMB satışla, kendi kalemlerin fiyatsız (not + bağlantı); Özet'te ilk 3 kalem. Sıradaki madde: sürüm 0.0.x.
 
 ## Ayrıntılar nerede
 

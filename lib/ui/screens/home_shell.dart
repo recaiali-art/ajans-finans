@@ -1,14 +1,22 @@
 import 'package:flutter/material.dart';
 
 import '../../state/kur_denetleyici.dart';
+import '../../state/takip_denetleyici.dart';
 import '../theme.dart';
 import 'ozet_tab.dart';
+import 'takip_listem_ekrani.dart';
 
 /// Alt menülü ana kabuk: Özet · Piyasalar · Haberler · Arşiv · Daha.
 class HomeShell extends StatefulWidget {
-  const HomeShell({super.key, required this.kurlar, this.now});
+  const HomeShell({
+    super.key,
+    required this.kurlar,
+    required this.takip,
+    this.now,
+  });
 
   final KurDenetleyici kurlar;
+  final TakipDenetleyici takip;
   final DateTime? now;
 
   @override
@@ -26,14 +34,47 @@ class _Tab {
 
 const _tabs = [
   _Tab('Özet', Icons.home_outlined, ''),
-  _Tab('Piyasalar', Icons.show_chart, 'Kurlar ve piyasa tabloları burada olacak.'),
-  _Tab('Haberler', Icons.article_outlined, 'Merkez bankası duyuruları burada listelenecek.'),
-  _Tab('Arşiv', Icons.inventory_2_outlined, 'Kaydettiğin günlük bültenler burada duracak.'),
+  _Tab(
+    'Piyasalar',
+    Icons.show_chart,
+    'Kurlar ve piyasa tabloları burada olacak.',
+  ),
+  _Tab(
+    'Haberler',
+    Icons.article_outlined,
+    'Merkez bankası duyuruları burada listelenecek.',
+  ),
+  _Tab(
+    'Arşiv',
+    Icons.inventory_2_outlined,
+    'Kaydettiğin günlük bültenler burada duracak.',
+  ),
   _Tab('Daha', Icons.more_horiz, 'Ayarlar ve yedek burada olacak.'),
 ];
 
 class _HomeShellState extends State<HomeShell> {
   int index = 0;
+
+  /// Takip listesi ekranı Özet'ten açılır; alt menü onda da görünür.
+  /// Başka bir sekmeye dokunulunca ekran kapanır ve o sekme açılır.
+  void _takipAc() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (routeContext) => TakipListemEkrani(
+          takip: widget.takip,
+          kurlar: widget.kurlar,
+          now: widget.now,
+          altMenu: _BottomBar(
+            index: 0,
+            onTap: (i) {
+              Navigator.of(routeContext).pop();
+              setState(() => index = i);
+            },
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +82,12 @@ class _HomeShellState extends State<HomeShell> {
       body: IndexedStack(
         index: index,
         children: [
-          OzetTab(kurlar: widget.kurlar, now: widget.now),
+          OzetTab(
+            kurlar: widget.kurlar,
+            takip: widget.takip,
+            onTakipAc: _takipAc,
+            now: widget.now,
+          ),
           for (final t in _tabs.skip(1)) _SoonTab(tab: t),
         ],
       ),

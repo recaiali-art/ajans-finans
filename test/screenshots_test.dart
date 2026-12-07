@@ -29,6 +29,7 @@ void main() {
   }
 
   testWidgets('ekran görüntüleri', (t) async {
+    final takip = await doluTakip();
     t.view.physicalSize = const Size(780, 1688);
     t.view.devicePixelRatio = 2;
     addTearDown(t.view.reset);
@@ -37,6 +38,7 @@ void main() {
         key: key,
         child: AjansFinansApp(
           kurlar: doluKurlar(),
+          takip: takip,
           now: DateTime(2026, 12, 7, 8),
         ),
       ),
@@ -44,6 +46,16 @@ void main() {
     await shoot(t, '01-ozet');
     await t.drag(find.byType(Scrollable).first, const Offset(0, -600));
     await shoot(t, '01b-ozet-alt');
+    await t.tap(find.byKey(const ValueKey('takip-tumu')));
+    await shoot(t, '01c-takip-listem');
+    await t.tap(find.byKey(const ValueKey('duzenle')));
+    await shoot(t, '01d-takip-duzenle');
+    await t.tap(find.byKey(const ValueKey('takip-ekle')));
+    await shoot(t, '01e-takip-ekle');
+    await t.tap(find.text('Vazgeç'));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('nav-Özet')).last);
+    await t.pumpAndSettle();
     var i = 2;
     for (final ad in ['Piyasalar', 'Haberler', 'Arşiv', 'Daha']) {
       await t.tap(find.byKey(ValueKey('nav-$ad')));

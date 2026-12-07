@@ -4,7 +4,9 @@ import 'package:ajans_finans/data/depo.dart';
 import 'package:ajans_finans/data/kayit_deposu.dart';
 import 'package:ajans_finans/domain/kur.dart';
 import 'package:ajans_finans/sources/tcmb.dart';
+import 'package:ajans_finans/domain/kayit.dart';
 import 'package:ajans_finans/state/kur_denetleyici.dart';
+import 'package:ajans_finans/state/takip_denetleyici.dart';
 import 'package:flutter/services.dart';
 
 /// Gerçek yazı tiplerini yükler. Yüklenmezse test yazı tipi her harfi geniş
@@ -46,3 +48,30 @@ KurDenetleyici doluKurlar() {
   );
   return k;
 }
+
+/// Boş takip listesi. Bellekte durur.
+TakipDenetleyici bosTakip() => TakipDenetleyici(
+  kayitlar: KayitDeposu(BellekDepo()),
+  saat: () => DateTime(2026, 12, 7, 8),
+);
+
+/// İki kur ve iki kendi kalemi olan takip listesi (tuvaldeki örnekler).
+Future<TakipDenetleyici> doluTakip() async {
+  final t = bosTakip();
+  await t.kurEkle('USD', not: "Kira ödemesi ayın 5'inde");
+  await t.kurEkle('EUR', not: 'Tatil bütçesi');
+  await t.serbestEkle(
+    ad: 'Konut kredisi faizi',
+    not: 'Bankanın sayfasından bakıyorum',
+    baglanti: 'https://example.com',
+  );
+  await t.serbestEkle(
+    ad: 'Enflasyon (TÜİK)',
+    not: "Her ayın 3'ünde açıklanıyor",
+  );
+  return t;
+}
+
+/// Kayıt dosyasındaki takip listesi (yazmanın gerçekten yapıldığını görmek için).
+List<TakipKalemi> kayitliListe(TakipDenetleyici t) =>
+    t.kayitlar.kayitlar.takipListesi;
