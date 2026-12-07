@@ -47,6 +47,9 @@ yolu yeniden önermemek için bu dosyaya bakar. Yeni karar en üste eklenir.
 ### Tasarım referansı tuvaldir (2026-12-06)
 - **Proje sahibi belirtti:** Arayüz tasarımı daha önce tuvalde çizildi; referans o tuvaldir (bağlantı `tasarim.md`). Eski Lime Edition PDF'i ayrıca referans değildir; renkleri tuvalle aynıdır.
 
+### APK kalıcı yayın anahtarıyla imzalanır (2026-12-07)
+- **Proje sahibi seçti (kartla):** Yeni sürümler eskinin üstüne kurulsun, telefondaki veri silinmesin diye APK kalıcı bir anahtarla imzalanır. Anahtar proje sahibinde saklanır, GitHub'a yalnız repo sırrı olarak girer (`docs/ci-ve-surum.md`).
+
 ## Veri kaynakları (ücretsiz, herkese açık)
 
 | Bölüm | Kaynak | Not |
