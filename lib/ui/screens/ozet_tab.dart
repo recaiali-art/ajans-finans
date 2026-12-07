@@ -3,28 +3,37 @@ import 'package:flutter/material.dart';
 import '../../core/format.dart';
 import '../../domain/kur.dart';
 import '../../domain/takip.dart';
+import '../../state/duyuru_denetleyici.dart';
 import '../../state/kur_denetleyici.dart';
 import '../../state/takip_denetleyici.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/duyuru_karti.dart';
 import '../widgets/kur_kutusu.dart';
 import '../widgets/takip_satiri.dart';
 import 'takip_ekle.dart';
 import 'takip_listem_ekrani.dart';
 
-/// Özet sekmesi (tuval: "Kontrol merkezi — mobil"). Kurlar TCMB'den gelir;
-/// diğer bölümler sonraki maddelerde bağlanır. Aşağı çekince kurlar yenilenir.
+/// Özet sekmesi (tuval: "Kontrol merkezi — mobil"). Kurlar TCMB'den,
+/// duyurular TCMB, FED ve ECB beslemelerinden gelir. Aşağı çekince ikisi de
+/// yenilenir.
 class OzetTab extends StatelessWidget {
   const OzetTab({
     super.key,
     required this.kurlar,
     required this.takip,
+    required this.duyurular,
     required this.onTakipAc,
+    required this.onDuyurularAc,
     this.now,
   });
 
   final KurDenetleyici kurlar;
   final TakipDenetleyici takip;
+  final DuyuruDenetleyici duyurular;
+
+  /// Duyurular kartındaki "Tümü": duyurular ekranını açar.
+  final VoidCallback onDuyurularAc;
 
   /// "Tümü": takip listesi ekranını açar.
   final VoidCallback onTakipAc;
@@ -39,7 +48,7 @@ class OzetTab extends StatelessWidget {
       bottom: false,
       child: RefreshIndicator(
         color: Af.ink,
-        onRefresh: kurlar.yenile,
+        onRefresh: () => Future.wait([kurlar.yenile(), duyurular.yenile()]),
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.fromLTRB(16, 20, 16, 24),
@@ -51,14 +60,11 @@ class OzetTab extends StatelessWidget {
               builder: (context, _) => KurBolumu(kurlar: kurlar, simdi: today),
             ),
             const SizedBox(height: 12),
-            const SectionCard(
-              title: 'Merkez bankaları',
-              trailing: Pill('Yakında'),
-              child: EmptyNote(
-                icon: Icons.account_balance_outlined,
-                text:
-                    'FED, ECB ve TCMB\'nin son duyuruları burada olacak. '
-                    'Dokununca duyurunun kendisi açılacak.',
+            ListenableBuilder(
+              listenable: duyurular,
+              builder: (context, _) => DuyuruOzetKarti(
+                duyurular: duyurular,
+                onTumu: onDuyurularAc,
               ),
             ),
             const SizedBox(height: 12),

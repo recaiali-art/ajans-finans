@@ -5,11 +5,15 @@ yolu yeniden önermemek için bu dosyaya bakar. Yeni karar en üste eklenir.
 
 ## Bekleyen işler
 
-- **TCMB duyuruları için kaynak:** FED ve ECB'nin resmi RSS beslemesi var. TCMB duyuruları için resmi besleme bulunup denenecek.
 - **Logo:** Tuvaldeki geçici işaret mi kalacak, yeni logo mu çizilecek?
 - **Uygulama kimliği:** CI şimdilik `app.ajansfinans` paket adını kullanıyor. Mağaza yayınından önce proje sahibi onaylayacak; o zamana kadar değiştirmek kolay.
 
 ## Verilmiş kararlar
+
+### Duyuru kaynakları ve görünüşü (2026-12-07)
+- **Proje sahibi seçti (kartla):** Duyurular üç resmi beslemeden gelir: TCMB basın duyuruları, FED'in yalnız para politikası duyuruları, ECB basın akışı (konuşmalar da içinde). Tuvaldeki "Duyurular — mobil" ve "Duyurular — durumlar" çizimleri onaylandı.
+- **Gerekçe:** TCMB'nin resmi beslemesi bulundu ve 2026-12-07'de denendi. FED'in tüm duyurular akışı banka onayları gibi ilgisiz kalemlerle dolu. TCMB'nin ayrı "PPK Kararları" beslemesi Aralık 2025'ten beri güncellenmiyor; faiz kararları basın duyurularında da çıktığı için kullanılmaz.
+- **Kurallar:** Başlıklar kaynağın kendi dilinde durur (çeviri yok), İngilizce olanlarda "İngilizce" yazar. Saatler İstanbul saatiyle gösterilir; TCMB saat vermezse yalnız gün yazılır. Bağlantı yalnız kaynağın kendi alan adına gidiyorsa kabul edilir. Bir kaynak indirilemezse onun eski duyuruları tarihleriyle kalır.
 
 ### Takip listem (2026-12-07)
 - **Proje sahibi onayladı (tuvalde, kartla):** Takip listesine iki tür kalem eklenir: kur (USD, EUR, GBP, CHF; TCMB satış ve bülten tarihiyle) ve "kendi kalemim" (fiyatsız: ad, en çok 80 harflik not, isteğe bağlı http/https bağlantısı). Aynı kur iki kez eklenmez. "Düzenle" ile sürükleyerek sıralanır ve silinir; silince "Geri al" çıkar. Özet'te listenin ilk 3 kalemi görünür, "Tümü" listeyi açar.
@@ -55,7 +59,8 @@ yolu yeniden önermemek için bu dosyaya bakar. Yeni karar en üste eklenir.
 | Bölüm | Kaynak | Not |
 |---|---|---|
 | Döviz kurları | TCMB gösterge kurları XML (`tcmb.gov.tr/kurlar/today.xml`) | İş günlerinde öğleden sonra yayınlanır; hafta sonu son iş gününün kuru gösterilir |
-| Duyurular | FED basın RSS, ECB basın RSS | Yalnız başlık, tarih, bağlantı |
-| Duyurular | TCMB | Kaynak bulunacak (Bekleyen işler) |
+| Duyurular | TCMB basın duyuruları (Atom, `tcmb.gov.tr/.../RSS/Basin+Duyurulari`) | Yalnız başlık, tarih, bağlantı; zaman İstanbul saati |
+| Duyurular | FED para politikası RSS (`federalreserve.gov/feeds/press_monetary.xml`) | İngilizce |
+| Duyurular | ECB basın RSS (`ecb.europa.eu/rss/press.html`) | İngilizce; konuşmalar da içinde |
 
 Bu kaynaklar eski düzende denenmiş ve yanıt vermiştir. Yeni kaynak eklemek proje sahibinin onayına bağlıdır.

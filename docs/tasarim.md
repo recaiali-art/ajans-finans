@@ -48,6 +48,7 @@ https://claude.ai/artifact/J8pytz4yKjzpEqzPVtxHTZ
 - Üst kısım: solda koyu kare logo (lime grafik çizgisi), başlık ve "Son güncelleme 12:35 · İstanbul", sağda bildirim düğmesi.
 - Özet ızgarası: 2 sütun, 8 px boşluk. Her kutuda ad + durum ("güncel", "kapalı", "15 dk"), büyük sayı, değişim ve zaman.
 - Kur kutuları (tuval: "Kur kutusu — durumlar"): ilk kutu lime, ikincisi koyu gri, diğerleri beyaz; renk anlam taşımaz. Eski ya da eksik veride kutu beyaz olur, büyük sayı griye döner.
+- Duyurular (tuval: "Duyurular — mobil", "Duyurular — durumlar"): satırda solda 36 px kaynak rozeti (TCMB koyu zemin + lime yazı, FED/ECB gri), iki satıra kadar başlık, altında "kaynak · zaman · İngilizce"; tam listede sağda 32 px dış bağlantı işareti. Süzgeç düğmeleri 44 px hap (seçili koyu). Hata satırları kırmızı yazı ve simgeyle kartın içinde.
 - Takip listesi (tuval: "Takip listem — mobil", "Takip listesine ekle — mobil", "Takip listesi — durumlar"): beyaz kartta 56 px satırlar; solda 36 px yuvarlak kısaltma (ilki koyu zemin + lime yazı, diğerleri gri), sağda kurda TCMB satış + bülten günü, kendi kaleminde 44 px bağlantı düğmesi. Ekleme alt sayfası: Kur / Kendi kalemim şeridi, kur seçimi lime hap. Silme düğmesi kırmızı çerçeveli; "Geri al" koyu şerit.
 - Alt menü: beyaz şerit, üstte ince çizgi. Sekmeler: **Özet · Piyasalar · Haberler · Arşiv · Daha**. Seçili sekme koyu, diğerleri gri.
 - Örnek veri gösterilen yerde koyu "Örnek veri" hapı bulunur. Uygulamada sahte veri gösterilmez.

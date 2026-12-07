@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
+import 'state/duyuru_denetleyici.dart';
 import 'state/kur_denetleyici.dart';
 import 'state/takip_denetleyici.dart';
 import 'ui/screens/home_shell.dart';
@@ -11,11 +12,13 @@ class AjansFinansApp extends StatelessWidget {
     super.key,
     required this.kurlar,
     required this.takip,
+    required this.duyurular,
     this.now,
   });
 
   final KurDenetleyici kurlar;
   final TakipDenetleyici takip;
+  final DuyuruDenetleyici duyurular;
 
   /// Testlerde ekranda görünen tarih sabitlenebilir.
   final DateTime? now;
@@ -29,7 +32,12 @@ class AjansFinansApp extends StatelessWidget {
       locale: const Locale('tr', 'TR'),
       supportedLocales: const [Locale('tr', 'TR')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      home: HomeShell(kurlar: kurlar, takip: takip, now: now),
+      home: HomeShell(
+        kurlar: kurlar,
+        takip: takip,
+        duyurular: duyurular,
+        now: now,
+      ),
     );
   }
 }

@@ -2,7 +2,10 @@ import 'dart:io';
 
 import 'package:ajans_finans/data/depo.dart';
 import 'package:ajans_finans/data/kayit_deposu.dart';
+import 'package:ajans_finans/domain/duyuru.dart';
 import 'package:ajans_finans/domain/kur.dart';
+import 'package:ajans_finans/sources/duyuru_besleme.dart';
+import 'package:ajans_finans/state/duyuru_denetleyici.dart';
 import 'package:ajans_finans/sources/tcmb.dart';
 import 'package:ajans_finans/domain/kayit.dart';
 import 'package:ajans_finans/state/kur_denetleyici.dart';
@@ -75,3 +78,29 @@ Future<TakipDenetleyici> doluTakip() async {
 /// Kayıt dosyasındaki takip listesi (yazmanın gerçekten yapıldığını görmek için).
 List<TakipKalemi> kayitliListe(TakipDenetleyici t) =>
     t.kayitlar.kayitlar.takipListesi;
+
+/// Hiç duyurusu olmayan denetleyici. Ağa çıkmaz (yenile çağrılmaz).
+DuyuruDenetleyici bosDuyurular() => DuyuruDenetleyici(
+  kayitlar: KayitDeposu(BellekDepo()),
+  besleme: DuyuruBeslemesi(),
+);
+
+/// Örnek TCMB, FED ve ECB beslemeleriyle dolu denetleyici; hepsi
+/// 07.12.2026 12:35 (İstanbul) kontrol edilmiş.
+DuyuruDenetleyici doluDuyurular() {
+  final d = bosDuyurular();
+  final alindi = DateTime.utc(2026, 12, 7, 9, 35);
+  d.duyurular = duyurulariBirlestir(const [], {
+    for (final (k, dosya) in [
+      (DuyuruKaynagi.tcmb, 'tcmb_basin.xml'),
+      (DuyuruKaynagi.fed, 'fed_monetary.xml'),
+      (DuyuruKaynagi.ecb, 'ecb_press.xml'),
+    ])
+      k: beslemeOku(
+        File('test/fixtures/$dosya').readAsStringSync(),
+        k,
+        alindi: alindi,
+      ),
+  });
+  return d;
+}
