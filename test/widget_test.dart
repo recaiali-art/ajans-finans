@@ -1,4 +1,7 @@
 import 'package:ajans_finans/app.dart';
+import 'package:ajans_finans/domain/duyuru.dart';
+import 'package:ajans_finans/sources/kaynak_hatasi.dart';
+import 'package:ajans_finans/state/duyuru_denetleyici.dart';
 import 'package:ajans_finans/state/kur_denetleyici.dart';
 import 'package:ajans_finans/state/takip_denetleyici.dart';
 import 'package:flutter/material.dart';
@@ -14,6 +17,7 @@ void main() {
     Size size = const Size(390, 844),
     KurDenetleyici? kurlar,
     TakipDenetleyici? takip,
+    DuyuruDenetleyici? duyurular,
     DateTime? now,
   }) async {
     t.view.physicalSize = size * 2;
@@ -23,6 +27,7 @@ void main() {
       AjansFinansApp(
         kurlar: kurlar ?? bosKurlar(),
         takip: takip ?? bosTakip(),
+        duyurular: duyurular ?? bosDuyurular(),
         now: now ?? DateTime(2026, 12, 7, 8),
       ),
     );
@@ -45,7 +50,7 @@ void main() {
     expect(find.text('Piyasa özeti'), findsOneWidget);
     expect(find.text('7 Aralık Pazartesi · İstanbul'), findsOneWidget);
     expect(find.text('Döviz kurları'), findsOneWidget);
-    expect(find.text('Merkez bankaları'), findsOneWidget);
+    expect(find.text('Henüz duyuru yok'), findsOneWidget);
     expect(find.text('Takip listem'), findsOneWidget);
     await t.scrollUntilVisible(find.text('Günlük bülten'), 200);
     expect(find.text('Günlük bülten'), findsOneWidget);
@@ -66,7 +71,7 @@ void main() {
     await open(t);
     const aciklama = {
       'Piyasalar': 'Kurlar ve piyasa tabloları burada olacak.',
-      'Haberler': 'Merkez bankası duyuruları burada listelenecek.',
+      'Haberler': "Merkez bankası duyuruları şimdilik Özet'teki Duyurular kartında.",
       'Arşiv': 'Kaydettiğin günlük bültenler burada duracak.',
       'Daha': 'Ayarlar ve yedek burada olacak.',
     };
@@ -265,6 +270,72 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('tur-serbest')));
     await t.pumpAndSettle();
+    expect(t.takeException(), isNull);
+  });
+
+  /// Özet'teki duyurular kartının "Tümü" düğmesiyle duyurular ekranını açar.
+  Future<void> duyurularAc(WidgetTester t) async {
+    final tumu = find.byKey(const ValueKey('duyuru-tumu'));
+    await t.scrollUntilVisible(tumu, 200);
+    await t.ensureVisible(tumu);
+    await t.pumpAndSettle();
+    await t.tap(tumu);
+    await t.pumpAndSettle();
+  }
+
+  testWidgets('Özet en yeni 3 duyuruyu kaynak ve zamanıyla gösterir', (t) async {
+    await open(t, duyurular: doluDuyurular());
+    expect(find.text('Duyurular'), findsOneWidget);
+    expect(find.text('TCMB · FED · ECB · kontrol 07.12 12:35'), findsOneWidget);
+    expect(find.textContaining('Philip R. Lane'), findsOneWidget);
+    expect(find.text('ECB basın · 04.12 16:00'), findsOneWidget);
+    expect(find.text('ECB basın · 04.12 11:15'), findsOneWidget);
+    expect(find.text('TCMB basın duyuruları · 26.11 18:27'), findsOneWidget);
+    // Dördüncü ve sonrası Özet'te yok.
+    expect(find.textContaining('Makroihtiyati'), findsNothing);
+  });
+
+  testWidgets('Tümü ile duyurular açılır, kaynağa göre süzülür', (t) async {
+    await open(t, duyurular: doluDuyurular());
+    await duyurularAc(t);
+    expect(find.text('Son kontrol 07.12 12:35 · 3 resmi kaynak'), findsOneWidget);
+    expect(find.text('Son duyurular'), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('suzgec-FED')));
+    await t.pumpAndSettle();
+    expect(find.text('FED para politikası'), findsOneWidget);
+    expect(find.textContaining('Philip R. Lane'), findsNothing);
+    expect(
+      find.text('FED para politikası · 24.11 22:00 · İngilizce'),
+      findsOneWidget,
+    );
+    await t.tap(find.byKey(const ValueKey('suzgec-TCMB')));
+    await t.pumpAndSettle();
+    expect(find.textContaining('Makroihtiyati'), findsOneWidget);
+    expect(find.text('TCMB basın duyuruları · 26.11'), findsOneWidget);
+  });
+
+  testWidgets('kaynağa ulaşılamazsa eski kayıt tarihiyle durur', (t) async {
+    final d = doluDuyurular()
+      ..hatalar = {DuyuruKaynagi.fed: HataTuru.baglanti};
+    await open(t, duyurular: d);
+    expect(find.text("FED'e şu an ulaşılamadı"), findsOneWidget);
+    expect(find.text('Listede 07.12 12:35 kaydı duruyor'), findsOneWidget);
+    d.hatalar = {
+      for (final k in DuyuruKaynagi.values) k: HataTuru.baglanti,
+    };
+    d.notifyListeners();
+    await t.pumpAndSettle();
+    expect(find.text('Çevrimdışı · son kayıt gösteriliyor'), findsOneWidget);
+    expect(find.text('Son başarılı kontrol 07.12 12:35'), findsOneWidget);
+  });
+
+  testWidgets('duyurular küçük ekranda ve büyük yazıda taşmaz', (t) async {
+    t.platformDispatcher.textScaleFactorTestValue = 1.4;
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    final d = doluDuyurular()
+      ..hatalar = {DuyuruKaynagi.fed: HataTuru.baglanti};
+    await open(t, size: const Size(320, 640), duyurular: d);
+    await duyurularAc(t);
     expect(t.takeException(), isNull);
   });
 }

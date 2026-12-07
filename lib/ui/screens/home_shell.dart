@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../state/duyuru_denetleyici.dart';
 import '../../state/kur_denetleyici.dart';
 import '../../state/takip_denetleyici.dart';
 import '../theme.dart';
+import 'duyurular_ekrani.dart';
 import 'ozet_tab.dart';
 import 'takip_listem_ekrani.dart';
 
@@ -12,11 +14,13 @@ class HomeShell extends StatefulWidget {
     super.key,
     required this.kurlar,
     required this.takip,
+    required this.duyurular,
     this.now,
   });
 
   final KurDenetleyici kurlar;
   final TakipDenetleyici takip;
+  final DuyuruDenetleyici duyurular;
   final DateTime? now;
 
   @override
@@ -42,7 +46,7 @@ const _tabs = [
   _Tab(
     'Haberler',
     Icons.article_outlined,
-    'Merkez bankası duyuruları burada listelenecek.',
+    "Merkez bankası duyuruları şimdilik Özet'teki Duyurular kartında.",
   ),
   _Tab(
     'Arşiv',
@@ -76,6 +80,24 @@ class _HomeShellState extends State<HomeShell> {
     );
   }
 
+  /// Duyurular ekranı da Özet'ten açılır; alt menü onda da görünür.
+  void _duyurularAc() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (routeContext) => DuyurularEkrani(
+          duyurular: widget.duyurular,
+          altMenu: _BottomBar(
+            index: 0,
+            onTap: (i) {
+              Navigator.of(routeContext).pop();
+              setState(() => index = i);
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -85,7 +107,9 @@ class _HomeShellState extends State<HomeShell> {
           OzetTab(
             kurlar: widget.kurlar,
             takip: widget.takip,
+            duyurular: widget.duyurular,
             onTakipAc: _takipAc,
+            onDuyurularAc: _duyurularAc,
             now: widget.now,
           ),
           for (final t in _tabs.skip(1)) _SoonTab(tab: t),

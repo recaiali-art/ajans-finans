@@ -39,6 +39,7 @@ void main() {
         child: AjansFinansApp(
           kurlar: doluKurlar(),
           takip: takip,
+          duyurular: doluDuyurular(),
           now: DateTime(2026, 12, 7, 8),
         ),
       ),
@@ -46,6 +47,12 @@ void main() {
     await shoot(t, '01-ozet');
     await t.drag(find.byType(Scrollable).first, const Offset(0, -600));
     await shoot(t, '01b-ozet-alt');
+    await t.tap(find.byKey(const ValueKey('duyuru-tumu')));
+    await shoot(t, '01f-duyurular');
+    await t.tap(find.byKey(const ValueKey('suzgec-TCMB')));
+    await shoot(t, '01g-duyurular-tcmb');
+    await t.tap(find.byIcon(Icons.chevron_left));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('takip-tumu')));
     await shoot(t, '01c-takip-listem');
     await t.tap(find.byKey(const ValueKey('duzenle')));

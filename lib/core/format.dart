@@ -43,3 +43,8 @@ String yuzde(num? x) {
 }
 
 String _iki(int n) => n.toString().padLeft(2, '0');
+
+/// Türkiye saati (UTC+3, 2016'dan beri yaz saati yok). Kaynaklardan gelen
+/// zamanlar UTC saklanır; ekranda bu fonksiyonla İstanbul saatine çevrilir.
+/// Dönen değer UTC işaretli kalır ama alanları İstanbul saatini gösterir.
+DateTime istanbulSaati(DateTime d) => d.toUtc().add(const Duration(hours: 3));
