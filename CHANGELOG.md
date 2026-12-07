@@ -4,6 +4,8 @@ Kullanıcıya görünen her değişiklik buraya yazılır. GitHub Release metni 
 
 ## Yayınlanmadı
 
+- Yeni uygulama simgesi: koyu zemin üstünde lime "A".
+
 ## 0.0.2 — 2026-12-07
 
 Kalıcı yayın anahtarıyla imzalanan ilk sürüm. Bundan sonraki sürümler bunun üstüne kurulur, verin silinmez. (0.0.1 geçici anahtarla imzalıydı; onu kurduysan önce sil.)
