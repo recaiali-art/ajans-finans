@@ -38,6 +38,7 @@ Eski düzen (F0 fazları, araştırma belgeleri, Python laboratuvarı, Lime Edit
 | Yol haritası | `docs/yol-haritasi.md` |
 | Renkler, yazı tipi, tuval | `docs/tasarim.md` |
 | Derleme ve sürüm çıkarma | `docs/ci-ve-surum.md` |
+| Telefona kurulum | `docs/telefona-kurulum.md` |
 | Sürüm notları | `CHANGELOG.md` |
 
 ## Güvenlik notu

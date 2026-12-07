@@ -33,5 +33,15 @@ Etiket göndermek bu ortamda engelli. Bunun yerine:
 
 ## İmza
 
-- İlk sürümlerde hata ayıklama (debug) APK yeterli.
-- Yayın anahtarı oluşturulursa repo sırlarına eklenir (`ANDROID_KEYSTORE_BASE64` vb.). Anahtar dosyası proje sahibinde kalır, **asla repoya eklenmez**.
+- `android/app/build.gradle.kts`, `android/key.properties` varsa yayın anahtarıyla, yoksa
+  hata ayıklama anahtarıyla imzalar. CI bu dosyayı repo sırlarından yazar:
+  `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
+- Sırlar GitHub'da: Settings → Secrets and variables → Actions → New repository secret.
+- APK'nın hangi anahtarla imzalandığı `ci-logs` dalında `09-signer.txt` dosyasında görünür.
+  Güncellemelerin eski sürümün üstüne kurulabilmesi için bu parmak izi hep aynı kalmalı.
+- Anahtar dosyası proje sahibinde kalır, **asla repoya eklenmez**. Kaybolursa yeni sürümler
+  eskisinin üstüne kurulamaz (sil-kur gerekir, telefondaki veri gider).
+
+## Telefona kurulum
+
+Sade adımlar: `docs/telefona-kurulum.md`.

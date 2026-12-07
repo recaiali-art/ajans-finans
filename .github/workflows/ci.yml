@@ -98,6 +98,9 @@ jobs:
           ls -la build/app/outputs/flutter-apk/ | tee ci-logs/07-apk-files.txt
           unzip -l build/app/outputs/flutter-apk/app-arm64-v8a-release.apk > ci-logs/08-apk-contents.txt
           cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk ci-logs/ajans-finans-arm64.apk
+          # Hangi anahtarla imzalandığını kaydet (güncellemelerin üstüne kurulabilmesi için hep aynı olmalı).
+          apksigner=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$apksigner" verify --print-certs build/app/outputs/flutter-apk/app-release.apk 2>&1 | tee ci-logs/09-signer.txt || true
 
       # GitHub log sunucusuna erişemeyen ortamlar için çıktılar ci-logs dalına yazılır.
       - name: Günlükleri ci-logs dalına yaz
