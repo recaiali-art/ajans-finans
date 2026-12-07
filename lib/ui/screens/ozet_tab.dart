@@ -2,17 +2,32 @@ import 'package:flutter/material.dart';
 
 import '../../core/format.dart';
 import '../../domain/kur.dart';
+import '../../domain/takip.dart';
 import '../../state/kur_denetleyici.dart';
+import '../../state/takip_denetleyici.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/kur_kutusu.dart';
+import '../widgets/takip_satiri.dart';
+import 'takip_ekle.dart';
+import 'takip_listem_ekrani.dart';
 
 /// Özet sekmesi (tuval: "Kontrol merkezi — mobil"). Kurlar TCMB'den gelir;
 /// diğer bölümler sonraki maddelerde bağlanır. Aşağı çekince kurlar yenilenir.
 class OzetTab extends StatelessWidget {
-  const OzetTab({super.key, required this.kurlar, this.now});
+  const OzetTab({
+    super.key,
+    required this.kurlar,
+    required this.takip,
+    required this.onTakipAc,
+    this.now,
+  });
 
   final KurDenetleyici kurlar;
+  final TakipDenetleyici takip;
+
+  /// "Tümü": takip listesi ekranını açar.
+  final VoidCallback onTakipAc;
 
   /// Testlerde sabit tarih verilebilir.
   final DateTime? now;
@@ -47,13 +62,13 @@ class OzetTab extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 12),
-            const SectionCard(
-              title: 'Takip listem',
-              trailing: Pill('Yakında'),
-              child: EmptyNote(
-                icon: Icons.bookmark_border,
-                text: 'Takip etmek istediğin kalemleri ve kısa notlarını '
-                    'buraya ekleyebileceksin.',
+            ListenableBuilder(
+              listenable: Listenable.merge([takip, kurlar]),
+              builder: (context, _) => TakipOzetKarti(
+                takip: takip,
+                kurlar: kurlar,
+                simdi: today,
+                onTumu: onTakipAc,
               ),
             ),
             const SizedBox(height: 12),
@@ -80,7 +95,8 @@ class KurBolumu extends StatelessWidget {
       if (kurlar.yukleniyor) {
         metin = 'TCMB kurları alınıyor…';
       } else if (kurlar.sonHata != null) {
-        metin = 'Kurlar alınamadı. ${kurlar.sonHata!.aciklama} '
+        metin =
+            'Kurlar alınamadı. ${kurlar.sonHata!.aciklama} '
             'Yenilemek için ekranı aşağı çek.';
       } else {
         metin = 'Henüz kur alınmadı. Yenilemek için ekranı aşağı çek.';
@@ -116,7 +132,10 @@ class KurBolumu extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Döviz kurları', style: Theme.of(context).textTheme.titleMedium),
+              Text(
+                'Döviz kurları',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
               const SizedBox(height: 2),
               Text(
                 'TCMB satış · bülten ${bultenGunuYazi(b.tarih)}',
@@ -143,13 +162,107 @@ class KurBolumu extends StatelessWidget {
                 Expanded(child: kutular[r]),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: r + 1 < kutular.length ? kutular[r + 1] : const SizedBox(),
+                  child: r + 1 < kutular.length
+                      ? kutular[r + 1]
+                      : const SizedBox(),
                 ),
               ],
             ),
           ),
         ],
       ],
+    );
+  }
+}
+
+/// Özet'teki "Takip listem" kartı: listenin en üstteki kalemleri ve "Tümü".
+class TakipOzetKarti extends StatelessWidget {
+  const TakipOzetKarti({
+    super.key,
+    required this.takip,
+    required this.kurlar,
+    required this.simdi,
+    required this.onTumu,
+  });
+
+  final TakipDenetleyici takip;
+  final KurDenetleyici kurlar;
+  final DateTime simdi;
+  final VoidCallback onTumu;
+
+  @override
+  Widget build(BuildContext context) {
+    final liste = takip.liste;
+    final gosterilen = liste.take(ozetteTakipSayisi).toList();
+    return Container(
+      decoration: BoxDecoration(
+        color: Af.card,
+        borderRadius: BorderRadius.circular(Af.radiusCard),
+      ),
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(8, 4, 0, 4),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Takip listem',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+                TextButton(
+                  key: const ValueKey('takip-tumu'),
+                  onPressed: onTumu,
+                  style: TextButton.styleFrom(
+                    foregroundColor: Af.ink,
+                    minimumSize: const Size(Af.touch, Af.touch),
+                    textStyle: const TextStyle(
+                      fontFamily: Af.body,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  child: Text(
+                    liste.length > ozetteTakipSayisi
+                        ? 'Tümü (${liste.length})'
+                        : 'Tümü',
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (liste.isEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8, 0, 8, 12),
+              child: TakipBosKart(
+                baslik: false,
+                onEkle: () => takipEkleAc(context, takip),
+              ),
+            )
+          else
+            for (var i = 0; i < gosterilen.length; i++)
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  border: Border(
+                    bottom: BorderSide(
+                      color: i == gosterilen.length - 1
+                          ? Colors.transparent
+                          : Af.line,
+                    ),
+                  ),
+                ),
+                child: TakipSatiri(
+                  kalem: gosterilen[i],
+                  fiyat: takipFiyati(gosterilen[i], kurlar.bulten, simdi),
+                  ilk: i == 0,
+                  ozet: true,
+                ),
+              ),
+        ],
+      ),
     );
   }
 }

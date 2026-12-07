@@ -5,12 +5,16 @@ yolu yeniden önermemek için bu dosyaya bakar. Yeni karar en üste eklenir.
 
 ## Bekleyen işler
 
-- **Takip listesinde fiyat:** Takip listesine hangi kalemler eklenebilecek? Hisse fiyatları (BIST) için ücretsiz ve izinli bir kaynak yok. Tuvaldeki THYAO/ASELS örnektir. İlk sürümde kurlar fiyatlı, diğer kalemler fiyatsız (not + bağlantı) olabilir. Proje sahibi karar verecek.
 - **TCMB duyuruları için kaynak:** FED ve ECB'nin resmi RSS beslemesi var. TCMB duyuruları için resmi besleme bulunup denenecek.
 - **Logo:** Tuvaldeki geçici işaret mi kalacak, yeni logo mu çizilecek?
 - **Uygulama kimliği:** CI şimdilik `app.ajansfinans` paket adını kullanıyor. Mağaza yayınından önce proje sahibi onaylayacak; o zamana kadar değiştirmek kolay.
 
 ## Verilmiş kararlar
+
+### Takip listem (2026-12-07)
+- **Proje sahibi onayladı (tuvalde, kartla):** Takip listesine iki tür kalem eklenir: kur (USD, EUR, GBP, CHF; TCMB satış ve bülten tarihiyle) ve "kendi kalemim" (fiyatsız: ad, en çok 80 harflik not, isteğe bağlı http/https bağlantısı). Aynı kur iki kez eklenmez. "Düzenle" ile sürükleyerek sıralanır ve silinir; silince "Geri al" çıkar. Özet'te listenin ilk 3 kalemi görünür, "Tümü" listeyi açar.
+- **Gerekçe:** Hisse fiyatı (BIST) için ücretsiz ve izinli kaynak yok; tuvaldeki THYAO/ASELS örnekti. Kendi kalemleri listeyi yine kişisel yapar.
+- **Ek paket:** Bağlantıları tarayıcıda açmak için `url_launcher` eklendi.
 
 ### Veriler telefonda tek JSON dosyasında (2026-12-06)
 - **Proje sahibi seçti (kartla):** Bütün veri (kurlar, duyurular, takip listesi, günlük arşiv) cihazda tek bir JSON dosyasında saklanır. Yeni paket eklenmez; yedek dosyası da aynı biçimdedir.

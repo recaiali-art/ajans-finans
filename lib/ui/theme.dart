@@ -10,6 +10,12 @@ abstract final class Af {
   static const graphite = Color(0xFF5E5E5E);
   static const text2 = Color(0xFF555555);
   static const text3 = Color(0xFFA3A3A3);
+
+  /// Liste satırında ikincil yazı (not, kaynak).
+  static const muted = Color(0xFF616161);
+
+  /// Açık gri düğme ve seçim şeridi zemini.
+  static const soft = Color(0xFFF0F0F0);
   static const line = Color(0xFFEBEBEB);
   static const navLine = Color(0xFFDDDDDD);
   static const up = Color(0xFF15803D);
@@ -27,6 +33,12 @@ abstract final class Af {
 
   static const radiusSmall = 18.0;
   static const radiusCard = 22.0;
+  static const radiusSheet = 24.0;
+  static const radiusField = 14.0;
+
+  /// En küçük dokunma alanı ve liste satırı yüksekliği.
+  static const touch = 44.0;
+  static const row = 56.0;
 
   static const display = 'InterTight';
   static const body = 'Inter';
@@ -50,7 +62,30 @@ ThemeData buildTheme() {
     colorScheme: scheme,
     scaffoldBackgroundColor: Af.page,
     fontFamily: Af.body,
+    bottomSheetTheme: const BottomSheetThemeData(dragHandleColor: Af.navLine),
+    snackBarTheme: SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      backgroundColor: Af.ink,
+      actionTextColor: Af.ink,
+      actionBackgroundColor: Af.card,
+      contentTextStyle: const TextStyle(
+        fontFamily: Af.body,
+        fontSize: 13,
+        fontWeight: FontWeight.w600,
+        color: Colors.white,
+      ),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(Af.radiusSmall),
+      ),
+    ),
     textTheme: const TextTheme(
+      headlineMedium: TextStyle(
+        fontFamily: Af.display,
+        fontSize: 26,
+        fontWeight: FontWeight.w600,
+        letterSpacing: -0.4,
+        color: Af.ink,
+      ),
       headlineSmall: TextStyle(
         fontFamily: Af.display,
         fontSize: 22,
