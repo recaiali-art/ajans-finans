@@ -3,9 +3,6 @@ analyzer:
     strict-casts: false
   errors:
     todo: ignore
-  exclude:
-    - build/**
-    - android/**
 
 linter:
   rules:
