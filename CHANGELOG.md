@@ -5,6 +5,7 @@ Kullanıcıya görünen her değişiklik buraya yazılır. GitHub Release metni 
 ## Yayınlanmadı
 
 - Duyurular: Özet'te TCMB, FED (para politikası) ve ECB'nin en yeni 3 duyurusu, kaynağı ve İstanbul saatiyle. "Tümü" ile bütün liste açılır ve kaynağa göre süzülür; dokununca duyurunun resmi sayfası tarayıcıda açılır. İnternet yoksa ya da bir kaynağa ulaşılamazsa son kayıt tarihiyle durur ve bu yazılır. Ekranı aşağı çekince kurlarla birlikte yenilenir.
+- Yeni uygulama simgesi: koyu zemin üstünde lime "A".
 
 ## 0.0.2 — 2026-12-07
 
