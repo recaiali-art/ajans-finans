@@ -1,7 +1,7 @@
 name: ajans_finans
 description: Kişisel finans gündemini her sabah tek ekranda göster.
 publish_to: 'none'
-version: 0.0.2+2
+version: 0.1.0+3
 
 environment:
   sdk: ^3.9.0

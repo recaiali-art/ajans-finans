@@ -33,6 +33,7 @@ Eski düzen (F0 fazları, araştırma belgeleri, Python laboratuvarı, Lime Edit
 - 2026-12-07: Duyurular tuvalde onaylandı ve kodlandı (PR #15): TCMB basın, FED para politikası, ECB basın; Özet'te son 3 duyuru, "Tümü" ekranında süzme. Sıradaki madde: günlük bülten ve arşiv.
 - 2026-12-08: Günlük bülten ve arşiv tuvalde onaylandı ve kodlandı: "Bugünün gündemi" ekranı (4 kur, son 7 günün duyuruları, not), elle kayıt, aynı gün güncellenir; Arşiv sekmesinde günler. Sıradaki madde: yedek.
 - 2026-12-08: Yedek tuvalde onaylandı ve kodlandı: Daha sekmesinde yedeği dışa aktarma (Android'in Kaydet penceresi) ve geri yükleme (onay, Geri al). Sıradaki madde: sürüm 0.1.0.
+- 2026-12-08: Sürüm 0.1.0 çıktı (GitHub Releases); ilk sürümün tüm maddeleri bitti. Sıradaki iş proje sahibiyle seçilecek.
 
 ## Ayrıntılar nerede
 
