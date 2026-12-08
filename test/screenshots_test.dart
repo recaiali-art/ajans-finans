@@ -30,6 +30,7 @@ void main() {
 
   testWidgets('ekran görüntüleri', (t) async {
     final takip = await doluTakip();
+    final bulten = await doluBulten();
     t.view.physicalSize = const Size(780, 1688);
     t.view.devicePixelRatio = 2;
     addTearDown(t.view.reset);
@@ -40,6 +41,7 @@ void main() {
           kurlar: doluKurlar(),
           takip: takip,
           duyurular: doluDuyurular(),
+          bulten: bulten,
           now: DateTime(2026, 12, 7, 8),
         ),
       ),
@@ -53,6 +55,28 @@ void main() {
     await shoot(t, '01g-duyurular-tcmb');
     await t.tap(find.byIcon(Icons.chevron_left));
     await t.pumpAndSettle();
+    await t.scrollUntilVisible(find.byKey(const ValueKey('bulten-ac')), 200);
+    await t.tap(find.byKey(const ValueKey('bulten-ac')));
+    await shoot(t, '01h-bugunun-gundemi');
+    await t.scrollUntilVisible(
+      find.byKey(const ValueKey('bulten-kaydet')),
+      300,
+      scrollable: bultenKaydirici(),
+    );
+    await shoot(t, '01i-bugunun-gundemi-alt');
+    await t.tap(find.byKey(const ValueKey('bulten-kaydet')));
+    await shoot(t, '01j-bugun-kaydedildi');
+    await t.tap(find.byKey(const ValueKey('nav-Arşiv')).last);
+    await shoot(t, '04a-arsiv');
+    await t.tap(find.byKey(const ValueKey('arsiv-2026-12-04')));
+    await shoot(t, '04b-arsiv-gun');
+    await t.tap(find.byKey(const ValueKey('geri')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('arsiv-2026-12-02')));
+    await shoot(t, '04c-arsiv-gun-kursuz');
+    await t.tap(find.byKey(const ValueKey('nav-Özet')).last);
+    await t.pumpAndSettle();
+    await t.scrollUntilVisible(find.byKey(const ValueKey('takip-tumu')), -200);
     await t.tap(find.byKey(const ValueKey('takip-tumu')));
     await shoot(t, '01c-takip-listem');
     await t.tap(find.byKey(const ValueKey('duzenle')));

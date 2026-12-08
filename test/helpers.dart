@@ -2,15 +2,19 @@ import 'dart:io';
 
 import 'package:ajans_finans/data/depo.dart';
 import 'package:ajans_finans/data/kayit_deposu.dart';
+import 'package:ajans_finans/domain/bulten.dart';
 import 'package:ajans_finans/domain/duyuru.dart';
 import 'package:ajans_finans/domain/kur.dart';
 import 'package:ajans_finans/sources/duyuru_besleme.dart';
+import 'package:ajans_finans/state/bulten_denetleyici.dart';
 import 'package:ajans_finans/state/duyuru_denetleyici.dart';
 import 'package:ajans_finans/sources/tcmb.dart';
 import 'package:ajans_finans/domain/kayit.dart';
 import 'package:ajans_finans/state/kur_denetleyici.dart';
 import 'package:ajans_finans/state/takip_denetleyici.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 /// Gerçek yazı tiplerini yükler. Yüklenmezse test yazı tipi her harfi geniş
 /// bir kare çizer ve satırlar yanlışlıkla taşar.
@@ -104,3 +108,45 @@ DuyuruDenetleyici doluDuyurular() {
   });
   return d;
 }
+
+/// Boş bülten arşivi; saat Pazartesi 7 Aralık 2026, 12:40 (İstanbul).
+BultenDenetleyici bosBulten() => BultenDenetleyici(
+  kayitlar: KayitDeposu(BellekDepo()),
+  saat: () => DateTime.utc(2026, 12, 7, 9, 40),
+);
+
+/// İki günü kayıtlı arşiv: 4 Aralık (kurlu, notlu) ve 2 Aralık (kursuz).
+Future<BultenDenetleyici> doluBulten() async {
+  final b = bosBulten();
+  final kurlar = doluKurlar().bulten;
+  final duyurular = doluDuyurular().duyurular;
+  await b.kayitlar.degistir(
+    (k) => k
+        .bulteniKaydet(
+          bultenHazirla(
+            simdi: DateTime.utc(2026, 12, 4, 15, 5),
+            kurBulteni: kurlar,
+            duyurular: duyurular,
+            not: 'Faiz kararı perşembe. Euro tarafını izle.',
+          ),
+        )
+        .bulteniKaydet(
+          bultenHazirla(
+            simdi: DateTime.utc(2026, 12, 2, 5, 30),
+            kurBulteni: null,
+            duyurular: duyurular,
+            not: '',
+          ),
+        ),
+  );
+  return b;
+}
+
+/// Bugünün gündemi ekranının kaydırılan listesi (not alanının kendi
+/// kaydırıcısıyla karışmasın diye).
+Finder bultenKaydirici() => find
+    .descendant(
+      of: find.byKey(const ValueKey('bulten-liste')),
+      matching: find.byType(Scrollable),
+    )
+    .first;

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/format.dart';
 import '../../domain/kur.dart';
 import '../../domain/takip.dart';
+import '../../state/bulten_denetleyici.dart';
 import '../../state/duyuru_denetleyici.dart';
 import '../../state/kur_denetleyici.dart';
 import '../../state/takip_denetleyici.dart';
@@ -25,12 +26,18 @@ class OzetTab extends StatelessWidget {
     required this.duyurular,
     required this.onTakipAc,
     required this.onDuyurularAc,
+    required this.bulten,
+    required this.onBultenAc,
     this.now,
   });
 
   final KurDenetleyici kurlar;
   final TakipDenetleyici takip;
   final DuyuruDenetleyici duyurular;
+  final BultenDenetleyici bulten;
+
+  /// Koyu bülten kartı: Bugünün gündemi ekranını açar.
+  final VoidCallback onBultenAc;
 
   /// Duyurular kartındaki "Tümü": duyurular ekranını açar.
   final VoidCallback onDuyurularAc;
@@ -62,10 +69,8 @@ class OzetTab extends StatelessWidget {
             const SizedBox(height: 12),
             ListenableBuilder(
               listenable: duyurular,
-              builder: (context, _) => DuyuruOzetKarti(
-                duyurular: duyurular,
-                onTumu: onDuyurularAc,
-              ),
+              builder: (context, _) =>
+                  DuyuruOzetKarti(duyurular: duyurular, onTumu: onDuyurularAc),
             ),
             const SizedBox(height: 12),
             ListenableBuilder(
@@ -78,7 +83,11 @@ class OzetTab extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 12),
-            const _BulletinCard(),
+            ListenableBuilder(
+              listenable: bulten,
+              builder: (context, _) =>
+                  BultenOzetKarti(bulten: bulten, onAc: onBultenAc),
+            ),
           ],
         ),
       ),
@@ -309,45 +318,95 @@ class _Header extends StatelessWidget {
   }
 }
 
-/// Koyu bülten kartı (tuvaldeki "Günlük bülten hazır"). Bülten maddesine
-/// kadar pasif.
-class _BulletinCard extends StatelessWidget {
-  const _BulletinCard();
+/// Özet'teki koyu "Bugünün gündemi" kartı (tuval: "Bülten ve arşiv —
+/// durumlar"). Dokununca Bugünün gündemi ekranı açılır.
+class BultenOzetKarti extends StatelessWidget {
+  const BultenOzetKarti({super.key, required this.bulten, required this.onAc});
+
+  final BultenDenetleyici bulten;
+  final VoidCallback onAc;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      constraints: const BoxConstraints(minHeight: 64),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: BoxDecoration(
+    final bugunku = bulten.bugunku;
+    final onceki = bulten.oncekiKayit;
+    final String baslik;
+    final String alt;
+    if (bugunku != null) {
+      baslik = 'Bugünün gündemi kaydedildi';
+      alt =
+          "${kisaZaman(istanbulSaati(bugunku.kaydedildi))} · Arşiv'de duruyor";
+    } else {
+      baslik = 'Bugünün gündemi';
+      alt = onceki == null
+          ? 'Henüz kaydedilmedi'
+          : 'Henüz kaydedilmedi · son kayıt ${bultenGunuYazi(onceki.gun)}';
+    }
+    return Semantics(
+      button: true,
+      label: '$baslik, $alt',
+      excludeSemantics: true,
+      child: Material(
         color: Af.ink,
         borderRadius: BorderRadius.circular(Af.radiusCard),
-      ),
-      child: const Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+        child: InkWell(
+          key: const ValueKey('bulten-ac'),
+          borderRadius: BorderRadius.circular(Af.radiusCard),
+          onTap: onAc,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 64),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            child: Row(
               children: [
-                Text(
-                  'Günlük bülten',
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.white,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        baslik,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        alt,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Af.text3,
+                          fontFeatures: Af.tabular,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                SizedBox(height: 2),
-                Text(
-                  'Günün gündemini kaydedip arşivden açabileceksin.',
-                  style: TextStyle(fontSize: 12, color: Af.text3),
-                ),
+                const SizedBox(width: 12),
+                if (bugunku != null)
+                  const Icon(Icons.check, color: Af.lime, size: 22)
+                else
+                  Container(
+                    height: 36,
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: Af.lime,
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                    child: const Text(
+                      'Aç',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: Af.ink,
+                      ),
+                    ),
+                  ),
               ],
             ),
           ),
-          SizedBox(width: 12),
-          Pill('Yakında', dark: false),
-        ],
+        ),
       ),
     );
   }

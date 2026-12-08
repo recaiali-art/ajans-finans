@@ -1,6 +1,7 @@
 import 'package:ajans_finans/app.dart';
 import 'package:ajans_finans/domain/duyuru.dart';
 import 'package:ajans_finans/sources/kaynak_hatasi.dart';
+import 'package:ajans_finans/state/bulten_denetleyici.dart';
 import 'package:ajans_finans/state/duyuru_denetleyici.dart';
 import 'package:ajans_finans/state/kur_denetleyici.dart';
 import 'package:ajans_finans/state/takip_denetleyici.dart';
@@ -18,6 +19,7 @@ void main() {
     KurDenetleyici? kurlar,
     TakipDenetleyici? takip,
     DuyuruDenetleyici? duyurular,
+    BultenDenetleyici? bulten,
     DateTime? now,
   }) async {
     t.view.physicalSize = size * 2;
@@ -28,6 +30,7 @@ void main() {
         kurlar: kurlar ?? bosKurlar(),
         takip: takip ?? bosTakip(),
         duyurular: duyurular ?? bosDuyurular(),
+        bulten: bulten ?? bosBulten(),
         now: now ?? DateTime(2026, 12, 7, 8),
       ),
     );
@@ -52,8 +55,8 @@ void main() {
     expect(find.text('Döviz kurları'), findsOneWidget);
     expect(find.text('Henüz duyuru yok'), findsOneWidget);
     expect(find.text('Takip listem'), findsOneWidget);
-    await t.scrollUntilVisible(find.text('Günlük bülten'), 200);
-    expect(find.text('Günlük bülten'), findsOneWidget);
+    await t.scrollUntilVisible(find.text('Bugünün gündemi'), 200);
+    expect(find.text('Bugünün gündemi'), findsOneWidget);
   });
 
   testWidgets('Özette sahte sayı gösterilmez', (t) async {
@@ -71,8 +74,9 @@ void main() {
     await open(t);
     const aciklama = {
       'Piyasalar': 'Kurlar ve piyasa tabloları burada olacak.',
-      'Haberler': "Merkez bankası duyuruları şimdilik Özet'teki Duyurular kartında.",
-      'Arşiv': 'Kaydettiğin günlük bültenler burada duracak.',
+      'Haberler':
+          "Merkez bankası duyuruları şimdilik Özet'teki Duyurular kartında.",
+      'Arşiv': 'Arşivin henüz boş',
       'Daha': 'Ayarlar ve yedek burada olacak.',
     };
     for (final e in aciklama.entries) {
@@ -166,10 +170,7 @@ void main() {
       // Alt menüden başka sekmeye geçilince liste kapanır.
       await t.tap(find.byKey(const ValueKey('nav-Arşiv')).last);
       await t.pumpAndSettle();
-      expect(
-        find.text('Kaydettiğin günlük bültenler burada duracak.'),
-        findsOneWidget,
-      );
+      expect(find.text('Arşivin henüz boş'), findsOneWidget);
     },
   );
 
@@ -283,7 +284,9 @@ void main() {
     await t.pumpAndSettle();
   }
 
-  testWidgets('Özet en yeni 3 duyuruyu kaynak ve zamanıyla gösterir', (t) async {
+  testWidgets('Özet en yeni 3 duyuruyu kaynak ve zamanıyla gösterir', (
+    t,
+  ) async {
     await open(t, duyurular: doluDuyurular());
     expect(find.text('Duyurular'), findsOneWidget);
     expect(find.text('TCMB · FED · ECB · kontrol 07.12 12:35'), findsOneWidget);
@@ -298,7 +301,10 @@ void main() {
   testWidgets('Tümü ile duyurular açılır, kaynağa göre süzülür', (t) async {
     await open(t, duyurular: doluDuyurular());
     await duyurularAc(t);
-    expect(find.text('Son kontrol 07.12 12:35 · 3 resmi kaynak'), findsOneWidget);
+    expect(
+      find.text('Son kontrol 07.12 12:35 · 3 resmi kaynak'),
+      findsOneWidget,
+    );
     expect(find.text('Son duyurular'), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('suzgec-FED')));
     await t.pumpAndSettle();
@@ -315,14 +321,11 @@ void main() {
   });
 
   testWidgets('kaynağa ulaşılamazsa eski kayıt tarihiyle durur', (t) async {
-    final d = doluDuyurular()
-      ..hatalar = {DuyuruKaynagi.fed: HataTuru.baglanti};
+    final d = doluDuyurular()..hatalar = {DuyuruKaynagi.fed: HataTuru.baglanti};
     await open(t, duyurular: d);
     expect(find.text("FED'e şu an ulaşılamadı"), findsOneWidget);
     expect(find.text('Listede 07.12 12:35 kaydı duruyor'), findsOneWidget);
-    d.hatalar = {
-      for (final k in DuyuruKaynagi.values) k: HataTuru.baglanti,
-    };
+    d.hatalar = {for (final k in DuyuruKaynagi.values) k: HataTuru.baglanti};
     d.notifyListeners();
     await t.pumpAndSettle();
     expect(find.text('Çevrimdışı · son kayıt gösteriliyor'), findsOneWidget);
@@ -332,10 +335,163 @@ void main() {
   testWidgets('duyurular küçük ekranda ve büyük yazıda taşmaz', (t) async {
     t.platformDispatcher.textScaleFactorTestValue = 1.4;
     addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
-    final d = doluDuyurular()
-      ..hatalar = {DuyuruKaynagi.fed: HataTuru.baglanti};
+    final d = doluDuyurular()..hatalar = {DuyuruKaynagi.fed: HataTuru.baglanti};
     await open(t, size: const Size(320, 640), duyurular: d);
     await duyurularAc(t);
+    expect(t.takeException(), isNull);
+  });
+
+  /// Özet'teki koyu karttan Bugünün gündemi ekranını açar.
+  Future<void> bultenAc(WidgetTester t) async {
+    final kart = find.byKey(const ValueKey('bulten-ac'));
+    await t.scrollUntilVisible(kart, 200);
+    await t.tap(kart);
+    await t.pumpAndSettle();
+  }
+
+  Future<void> kaydet(WidgetTester t) async {
+    final dugme = find.byKey(const ValueKey('bulten-kaydet'));
+    await t.scrollUntilVisible(
+      dugme,
+      200,
+      scrollable: bultenKaydirici(),
+    );
+    await t.tap(dugme);
+    await t.pumpAndSettle();
+  }
+
+  testWidgets('bugünün gündemi kaydedilir; aynı gün ikinci kayıt güncellenir', (
+    t,
+  ) async {
+    final bulten = bosBulten();
+    await open(
+      t,
+      kurlar: doluKurlar(),
+      duyurular: doluDuyurular(),
+      bulten: bulten,
+    );
+    await t.scrollUntilVisible(find.byKey(const ValueKey('bulten-ac')), 200);
+    expect(find.text('Henüz kaydedilmedi'), findsOneWidget);
+    await bultenAc(t);
+    expect(find.text('7 Aralık 2026, Pazartesi · İstanbul'), findsOneWidget);
+    expect(find.text('Bugün henüz kaydedilmedi'), findsOneWidget);
+    expect(find.text('Arşivin henüz boş'), findsOneWidget);
+    expect(
+      find.text('TCMB gösterge kurları · bülten 04.12 · alındı 04.12 19:00'),
+      findsOneWidget,
+    );
+    await t.enterText(
+      find.byKey(const ValueKey('gunun-notu')),
+      'Euro tarafını izle',
+    );
+    await kaydet(t);
+    expect(find.text("Bugünün gündemi Arşiv'e kaydedildi."), findsOneWidget);
+    expect(bulten.arsiv, hasLength(1));
+    final kayit = bulten.arsiv.single;
+    expect(kayit.not, 'Euro tarafını izle');
+    expect(kayit.kurBulteni!.kurlar.map((k) => k.kod), ['USD', 'EUR', 'GBP']);
+    expect(kayit.duyurular, isNotEmpty);
+    await t.scrollUntilVisible(
+      find.text("Arşiv'e kaydedildi"),
+      -200,
+      scrollable: bultenKaydirici(),
+    );
+    expect(
+      find.text('Kayıt 07.12 12:40 · yeniden kaydedersen güncellenir'),
+      findsOneWidget,
+    );
+    // İkinci kayıt yeni gün açmaz, notu günceller.
+    await t.enterText(find.byKey(const ValueKey('gunun-notu')), 'Güncel not');
+    await kaydet(t);
+    expect(find.text('Kaydı güncelle'), findsOneWidget);
+    expect(bulten.arsiv, hasLength(1));
+    expect(bulten.arsiv.single.not, 'Güncel not');
+    // Özet'teki kart kaydı gösterir.
+    await t.scrollUntilVisible(
+      find.byKey(const ValueKey('geri')),
+      -200,
+      scrollable: bultenKaydirici(),
+    );
+    await t.tap(find.byKey(const ValueKey('geri')));
+    await t.pumpAndSettle();
+    expect(find.text('Bugünün gündemi kaydedildi'), findsOneWidget);
+    expect(find.text("07.12 12:40 · Arşiv'de duruyor"), findsOneWidget);
+  });
+
+  testWidgets('kur ve duyuru yokken sıfır değil açıklama görünür', (t) async {
+    await open(t);
+    await bultenAc(t);
+    expect(
+      find.text("Henüz kur alınmadı. Özet'te ekranı aşağı çekip yenile."),
+      findsOneWidget,
+    );
+    expect(find.text('Son 7 günde kayıtlı duyuru yok.'), findsOneWidget);
+    expect(find.text('—'), findsNWidgets(2));
+    expect(find.textContaining('0,0000'), findsNothing);
+  });
+
+  testWidgets('arşiv günleri listeler ve kaydedilen günü açar', (t) async {
+    await open(t, bulten: await doluBulten());
+    await t.tap(find.byKey(const ValueKey('nav-Arşiv')));
+    await t.pumpAndSettle();
+    expect(find.text('2 gün kayıtlı · telefonda saklanır'), findsOneWidget);
+    expect(find.text('Aralık 2026'), findsOneWidget);
+    expect(find.textContaining('3 kur · '), findsOneWidget);
+    expect(find.textContaining('kur yok · '), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('arsiv-2026-12-04')));
+    await t.pumpAndSettle();
+    expect(find.text('4 Aralık, Cuma'), findsOneWidget);
+    expect(find.text('Arşiv kaydı · kaydedildi 04.12 18:05'), findsOneWidget);
+    expect(
+      find.text('Faiz kararı perşembe. Euro tarafını izle.'),
+      findsOneWidget,
+    );
+    expect(find.text('TCMB gösterge kurları · bülten 04.12'), findsOneWidget);
+    expect(find.text('44,2029'), findsOneWidget);
+    // CHF bu bültende yok: tire yazılır.
+    expect(find.text('—'), findsNWidgets(2));
+    await t.tap(find.byKey(const ValueKey('geri')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('arsiv-2026-12-02')));
+    await t.pumpAndSettle();
+    expect(
+      find.text('Kayıt anında telefonda TCMB bülteni yoktu.'),
+      findsOneWidget,
+    );
+    // Alt menüden Özet'e dönülür.
+    await t.tap(find.byKey(const ValueKey('nav-Özet')).last);
+    await t.pumpAndSettle();
+    expect(find.text('Piyasa özeti'), findsOneWidget);
+  });
+
+  testWidgets('boş arşivden bugünün gündemi açılır', (t) async {
+    await open(t);
+    await t.tap(find.byKey(const ValueKey('nav-Arşiv')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('arsiv-bugunu-kaydet')));
+    await t.pumpAndSettle();
+    expect(find.text('Bugün henüz kaydedilmedi'), findsOneWidget);
+  });
+
+  testWidgets('bülten ve arşiv ekranları küçük ekranda taşmaz', (t) async {
+    t.platformDispatcher.textScaleFactorTestValue = 1.4;
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    await open(
+      t,
+      size: const Size(320, 640),
+      kurlar: doluKurlar(),
+      duyurular: doluDuyurular(),
+      bulten: await doluBulten(),
+    );
+    await bultenAc(t);
+    await t.drag(bultenKaydirici(), const Offset(0, -2000));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('nav-Arşiv')).last);
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('arsiv-2026-12-04')));
+    await t.pumpAndSettle();
+    await t.drag(find.byType(Scrollable).last, const Offset(0, -2000));
+    await t.pumpAndSettle();
     expect(t.takeException(), isNull);
   });
 }

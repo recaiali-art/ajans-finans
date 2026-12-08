@@ -4,6 +4,7 @@ Kullanıcıya görünen her değişiklik buraya yazılır. GitHub Release metni 
 
 ## Yayınlanmadı
 
+- Günlük bülten ve arşiv: Özet'teki koyu "Bugünün gündemi" kartı o anki kurları (USD, EUR, GBP, CHF), son 7 günün duyurularını ve günün notunu tek ekranda gösterir. "Bugünün gündemini kaydet" ile o gün Arşiv'e geçer; aynı gün yeniden kaydedersen kayıt güncellenir, ikinci kayıt açılmaz. Arşiv sekmesinde günler ay ay listelenir; bir güne dokununca kaydedildiği haliyle açılır, internet gerekmez. Kur ya da duyuru yoksa sıfır değil "—" ve açıklama görünür.
 - Duyurular: Özet'te TCMB, FED (para politikası) ve ECB'nin en yeni 3 duyurusu, kaynağı ve İstanbul saatiyle. "Tümü" ile bütün liste açılır ve kaynağa göre süzülür; dokununca duyurunun resmi sayfası tarayıcıda açılır. İnternet yoksa ya da bir kaynağa ulaşılamazsa son kayıt tarihiyle durur ve bu yazılır. Ekranı aşağı çekince kurlarla birlikte yenilenir.
 - Yeni uygulama simgesi: koyu zemin üstünde lime "A".
 

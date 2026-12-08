@@ -10,6 +10,11 @@ yolu yeniden önermemek için bu dosyaya bakar. Yeni karar en üste eklenir.
 
 ## Verilmiş kararlar
 
+### Günlük bülten ve arşiv (2026-12-08)
+- **Proje sahibi onayladı (tuvalde, kartla):** Özet'teki koyu kart "Bugünün gündemi" ekranını açar. Kayıt elle yapılır ("Bugünün gündemini kaydet"); kayda o anki USD, EUR, GBP, CHF kurları (TCMB bülten tarihiyle), son 7 günde yayımlanan duyurular ve en çok 500 harflik not girer. Aynı gün yeniden kaydedilirse kayıt güncellenir. Arşiv sekmesinde günler ay ay listelenir; geçmiş gün kaydedildiği haliyle durur, değiştirilmez.
+- **Gerekçe:** Merkez bankaları her gün duyuru yayımlamıyor; 7 günlük pencereyle her kayıtta güncel duyurular olur. Yayın zamanı bilinmeyen duyuru hangi güne ait olduğu bilinmediği için bültene girmez.
+- **Gün:** Kaydın günü Türkiye takvimiyle belirlenir (UTC+3).
+
 ### Duyuru kaynakları ve görünüşü (2026-12-07)
 - **Proje sahibi seçti (kartla):** Duyurular üç resmi beslemeden gelir: TCMB basın duyuruları, FED'in yalnız para politikası duyuruları, ECB basın akışı (konuşmalar da içinde). Tuvaldeki "Duyurular — mobil" ve "Duyurular — durumlar" çizimleri onaylandı.
 - **Gerekçe:** TCMB'nin resmi beslemesi bulundu ve 2026-12-07'de denendi. FED'in tüm duyurular akışı banka onayları gibi ilgisiz kalemlerle dolu. TCMB'nin ayrı "PPK Kararları" beslemesi Aralık 2025'ten beri güncellenmiyor; faiz kararları basın duyurularında da çıktığı için kullanılmaz.

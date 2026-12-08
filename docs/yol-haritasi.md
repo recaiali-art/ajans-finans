@@ -39,4 +39,5 @@ Tamamlanan maddeleri burada işaretle; ayrıntılı geçmiş `CHANGELOG.md` ve `
 - [x] 4. Takip listem (2026-12-07): kur kalemleri TCMB satışla, kendi kalemleri fiyatsız (ad, not, bağlantı); ekleme, silme (Geri al), sürükleyerek sıralama; Özet'te ilk 3 kalem.
 - [x] 5. Sürüm 0.0.x (2026-12-07): v0.0.2 GitHub Releases'ta, kalıcı yayın anahtarıyla imzalı; kurulum adımları `telefona-kurulum.md`. (v0.0.1 geçici anahtarla çıktı, kurulmamalı.)
 - [x] 6. Duyurular (2026-12-07): TCMB basın, FED para politikası ve ECB basın beslemeleri; Özet'te son 3 duyuru, "Tümü" ekranında kaynağa göre süzme, dokununca tarayıcı. Kaynak başına hata ve çevrimdışı durumu.
-- [ ] Sıradaki: 7. Günlük bülten ve arşiv
+- [x] 7. Günlük bülten ve arşiv (2026-12-08): Özet'teki koyu karttan "Bugünün gündemi" (4 kur, son 7 günün duyuruları, en çok 500 harflik not); elle kayıt, aynı gün güncellenir. Arşiv sekmesinde günler ay ay; geçmiş gün salt okunur.
+- [ ] Sıradaki: 8. Yedek
