@@ -5,10 +5,13 @@ yolu yeniden önermemek için bu dosyaya bakar. Yeni karar en üste eklenir.
 
 ## Bekleyen işler
 
-- **Logo:** Tuvaldeki geçici işaret mi kalacak, yeni logo mu çizilecek?
 - **Uygulama kimliği:** CI şimdilik `app.ajansfinans` paket adını kullanıyor. Mağaza yayınından önce proje sahibi onaylayacak; o zamana kadar değiştirmek kolay.
 
 ## Verilmiş kararlar
+
+### Logo, uygulama simgesi ve açılış ekranı (2026-12-08)
+- **Proje sahibi seçti (kartla):** Kendi yüklediği yeni logo kullanılır. Telefon simgesi yazısız, yalnız kart grafiği; önceki lime "A" simgesinin yerini alır. Açılış ekranında ortada grafik, altta "AJANS FİNANS" yazısı (tuvalde A seçeneği).
+- **Gerekçe:** Bu düzen Android'in kendi açılış ekranıyla yapılabiliyor, uygulamanın açılışına bekleme eklemiyor. Tam logoyu ortada göstermek ayrı bir ekran ve yaklaşık 1 saniye bekleme isterdi.
 
 ### Günlük bülten ve arşiv (2026-12-08)
 - **Proje sahibi onayladı (tuvalde, kartla):** Özet'teki koyu kart "Bugünün gündemi" ekranını açar. Kayıt elle yapılır ("Bugünün gündemini kaydet"); kayda o anki USD, EUR, GBP, CHF kurları (TCMB bülten tarihiyle), son 7 günde yayımlanan duyurular ve en çok 500 harflik not girer. Aynı gün yeniden kaydedilirse kayıt güncellenir. Arşiv sekmesinde günler ay ay listelenir; geçmiş gün kaydedildiği haliyle durur, değiştirilmez.

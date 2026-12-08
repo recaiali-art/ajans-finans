@@ -61,4 +61,7 @@ https://claude.ai/artifact/J8pytz4yKjzpEqzPVtxHTZ
 
 ## Logo
 
-- Tuvaldeki geçici işaret: koyu kare içinde lime kırık çizgi grafik. Kesin logo henüz seçilmedi (bkz. `kararlar.md` → Bekleyen işler).
+- Logo (2026-12-08, proje sahibinin kendi tasarımı): koyu lacivert `#0D151D` zemin, lime-gri üç katmanlı kart, öndeki kartta yükselen yeşil çubuklar, altında "AJANS FİNANS". Asıl dosya: `docs/logo/ajans-finans-logo.png`. Tuval: "Yeni logo — simge ve açılış".
+- Uygulama simgesi yazısızdır: yalnız kart grafiği, aynı zemin rengi üstünde.
+- Açılış ekranı: zemin `#0D151D`, ortada kart grafiği, altta "AJANS FİNANS" yazısı. Android 12 ve sonrası sistemin açılış ekranıyla, öncesi aynı görünüşte arka plan resmiyle gösterilir; ek bekleme yoktur.
+- Uygulama içindeki küçük logo işaretleri (ör. üst kısımdaki koyu kare) bu işte değişmedi.
