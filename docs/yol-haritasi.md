@@ -3,7 +3,7 @@
 Her madde ayrı bir PR'dır. Ekran maddelerinde önce tuvalde mobil hali onaylanır,
 sonra kodlanır.
 
-## İlk sürüm 0.1.0 (sıradaki iş)
+## İlk sürüm 0.1.0 (tamamlandı)
 
 Sıra 2026-12-06'da değişti (`kararlar.md` → Yol haritası sırası): önce kayıt katmanı,
 sonra kişisel liste, ardından erken bir 0.0.x sürümüyle telefonda gerçek kullanım.
@@ -24,7 +24,6 @@ sonra kişisel liste, ardından erken bir 0.0.x sürümüyle telefonda gerçek k
 - Ekonomik takvim
 - Gram altın ve diğer referans fiyatlar (ücretsiz, izinli kaynak bulunursa)
 - Küçük grafikler (haftalık kur değişimi)
-- Logo ve uygulama ikonu
 
 Olgunlaşmamış fikirler Fikir Defteri projesine de yazılabilir.
 
@@ -41,4 +40,5 @@ Tamamlanan maddeleri burada işaretle; ayrıntılı geçmiş `CHANGELOG.md` ve `
 - [x] 6. Duyurular (2026-12-07): TCMB basın, FED para politikası ve ECB basın beslemeleri; Özet'te son 3 duyuru, "Tümü" ekranında kaynağa göre süzme, dokununca tarayıcı. Kaynak başına hata ve çevrimdışı durumu.
 - [x] 7. Günlük bülten ve arşiv (2026-12-08): Özet'teki koyu karttan "Bugünün gündemi" (4 kur, son 7 günün duyuruları, en çok 500 harflik not); elle kayıt, aynı gün güncellenir. Arşiv sekmesinde günler ay ay; geçmiş gün salt okunur.
 - [x] 8. Yedek (2026-12-08): Daha sekmesinde dışa aktarma (Android'in Kaydet penceresi) ve geri yükleme (onay, önceki verinin kopyası, Geri al). Bozuk ya da daha yeni sürümün dosyası yüklenmez.
-- [ ] Sıradaki: 9. Sürüm 0.1.0
+- [x] 9. Sürüm 0.1.0 (2026-12-08): v0.1.0 GitHub Releases'ta, kalıcı yayın anahtarıyla imzalı; 0.0.2'nin üstüne kurulur.
+- [ ] Sıradaki: proje sahibiyle "Sonra" listesinden seçilecek.

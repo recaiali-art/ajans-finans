@@ -4,6 +4,10 @@ Kullanıcıya görünen her değişiklik buraya yazılır. GitHub Release metni 
 
 ## Yayınlanmadı
 
+## 0.1.0 — 2026-12-08
+
+İlk tam sürüm: kurlar, merkez bankası duyuruları, takip listen, günlük bülten ve arşiv, yedek. 0.0.2'nin üstüne kurulur, verin silinmez.
+
 - Yedek: Daha sekmesinde "Yedeği dışa aktar" takip listesini, notları ve arşivi tek bir dosyaya yazar; dosyayı Android'in Kaydet penceresinde istediğin klasöre (İndirilenler, Google Drive) kaydedersin. "Yedekten geri yükle" seçtiğin yedeği, önce yedektekiyle şu anki veriyi yan yana gösterip onay alarak yükler; ardından çıkan "Geri al" ile önceki verine dönebilirsin. Okunamayan ya da daha yeni sürümden gelen dosyada verine dokunulmaz ve bu yazılır. Daha sekmesinde uygulamanın sürümü de görünür.
 - Günlük bülten ve arşiv: Özet'teki koyu "Bugünün gündemi" kartı o anki kurları (USD, EUR, GBP, CHF), son 7 günün duyurularını ve günün notunu tek ekranda gösterir. "Bugünün gündemini kaydet" ile o gün Arşiv'e geçer; aynı gün yeniden kaydedersen kayıt güncellenir, ikinci kayıt açılmaz. Arşiv sekmesinde günler ay ay listelenir; bir güne dokununca kaydedildiği haliyle açılır, internet gerekmez. Kur ya da duyuru yoksa sıfır değil "—" ve açıklama görünür.
 - Duyurular: Özet'te TCMB, FED (para politikası) ve ECB'nin en yeni 3 duyurusu, kaynağı ve İstanbul saatiyle. "Tümü" ile bütün liste açılır ve kaynağa göre süzülür; dokununca duyurunun resmi sayfası tarayıcıda açılır. İnternet yoksa ya da bir kaynağa ulaşılamazsa son kayıt tarihiyle durur ve bu yazılır. Ekranı aşağı çekince kurlarla birlikte yenilenir.
