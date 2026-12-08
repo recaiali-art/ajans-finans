@@ -1,0 +1,118 @@
+00:00 +0: loading /home/runner/work/ajans-finans/ajans-finans/test/format_test.dart
+00:00 +0: /home/runner/work/ajans-finans/ajans-finans/test/format_test.dart: uzun tarih Türkçe yazılır
+00:00 +1: /home/runner/work/ajans-finans/ajans-finans/test/format_test.dart: kısa zaman iki haneli yazılır
+00:00 +2: /home/runner/work/ajans-finans/ajans-finans/test/format_test.dart: sayılar Türkçe biçimde yazılır
+00:00 +3: /home/runner/work/ajans-finans/ajans-finans/test/format_test.dart: eksik sayı sıfır değil tire olarak yazılır
+00:00 +4: /home/runner/work/ajans-finans/ajans-finans/test/format_test.dart: yüzde işaretli yazılır
+00:00 +5: /home/runner/work/ajans-finans/ajans-finans/test/format_test.dart: kur 4 basamak ve bülten günü saatsiz yazılır
+00:01 +6: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: (setUpAll)
+00:01 +6: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: Özet açılır, tarih ve bölümler görünür
+00:01 +7: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: Özet açılır, tarih ve bölümler görünür
+00:01 +8: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: Özet açılır, tarih ve bölümler görünür
+00:02 +9: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: Özet açılır, tarih ve bölümler görünür
+00:02 +10: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: Özet açılır, tarih ve bölümler görünür
+00:02 +11: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: Özet açılır, tarih ve bölümler görünür
+00:02 +12: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: Özet açılır, tarih ve bölümler görünür
+00:02 +13: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: Özet açılır, tarih ve bölümler görünür
+00:02 +14: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: Özet açılır, tarih ve bölümler görünür
+00:02 +15: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: Özet açılır, tarih ve bölümler görünür
+00:02 +16: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: Özet açılır, tarih ve bölümler görünür
+00:02 +17: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: Özet açılır, tarih ve bölümler görünür
+00:02 +18: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: Özet açılır, tarih ve bölümler görünür
+00:02 +19: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: Özet açılır, tarih ve bölümler görünür
+00:02 +20: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: Özet açılır, tarih ve bölümler görünür
+00:02 +21: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: Özet açılır, tarih ve bölümler görünür
+00:02 +22: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: Özet açılır, tarih ve bölümler görünür
+00:02 +23: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: Özet açılır, tarih ve bölümler görünür
+00:02 +24: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: Özet açılır, tarih ve bölümler görünür
+00:02 +25: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: Özet açılır, tarih ve bölümler görünür
+00:02 +26: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: Özet açılır, tarih ve bölümler görünür
+00:02 +27: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: Özette sahte sayı gösterilmez
+00:03 +28: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: alt menüdeki her sekme açılır
+00:03 +29: /home/runner/work/ajans-finans/ajans-finans/test/kur_test.dart: TCMB bülteni okuma tarih, bülten numarası ve kurlar okunur
+00:03 +30: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: küçük ekranda ve büyük yazıda taşma olmaz
+00:03 +31: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: küçük ekranda ve büyük yazıda taşma olmaz
+00:03 +32: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: küçük ekranda ve büyük yazıda taşma olmaz
+00:03 +33: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: küçük ekranda ve büyük yazıda taşma olmaz
+00:03 +34: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: küçük ekranda ve büyük yazıda taşma olmaz
+00:03 +35: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: küçük ekranda ve büyük yazıda taşma olmaz
+00:03 +36: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: küçük ekranda ve büyük yazıda taşma olmaz
+00:03 +37: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: küçük ekranda ve büyük yazıda taşma olmaz
+00:03 +38: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: küçük ekranda ve büyük yazıda taşma olmaz
+00:03 +39: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: küçük ekranda ve büyük yazıda taşma olmaz
+00:03 +40: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: küçük ekranda ve büyük yazıda taşma olmaz
+00:03 +41: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: küçük ekranda ve büyük yazıda taşma olmaz
+00:03 +42: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: kur yoksa sıfır değil açıklama görünür
+00:04 +43: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: dört kur kutusu TCMB satışı ve bülten tarihiyle görünür
+00:04 +44: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: bülten gecikince ve eskiyince durum değişir
+00:04 +45: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: bülten gecikince ve eskiyince durum değişir
+00:04 +46: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: bülten gecikince ve eskiyince durum değişir
+00:04 +47: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: bülten gecikince ve eskiyince durum değişir
+00:04 +48: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: bülten gecikince ve eskiyince durum değişir
+00:04 +49: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: bülten gecikince ve eskiyince durum değişir
+00:04 +50: /home/runner/work/ajans-finans/ajans-finans/test/bulten_test.dart: aynı gün iki kez kaydedilince tek kayıt kalır ve güncellenir
+00:04 +51: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: kur kutuları küçük ekranda ve büyük yazıda taşmaz
+00:04 +52: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: kur kutuları küçük ekranda ve büyük yazıda taşmaz
+00:04 +53: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: Özet takip listesinin ilk 3 kalemini gösterir
+00:04 +54: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: takip listesi açılır; kur fiyatı ve kaynak yazar, alt menü durur
+00:04 +55: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: kur eklenir, aynı kur ikinci kez seçilemez
+00:05 +56: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: kur eklenir, aynı kur ikinci kez seçilemez
+00:05 +57: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: kur eklenir, aynı kur ikinci kez seçilemez
+00:05 +58: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: kur eklenir, aynı kur ikinci kez seçilemez
+00:05 +59: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: kur eklenir, aynı kur ikinci kez seçilemez
+00:05 +60: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: kur eklenir, aynı kur ikinci kez seçilemez
+00:05 +61: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: kur eklenir, aynı kur ikinci kez seçilemez
+00:05 +62: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: kur eklenir, aynı kur ikinci kez seçilemez
+00:05 +63: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: kur eklenir, aynı kur ikinci kez seçilemez
+00:05 +64: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: kur eklenir, aynı kur ikinci kez seçilemez
+00:05 +65: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: kur eklenir, aynı kur ikinci kez seçilemez
+00:05 +66: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: kur eklenir, aynı kur ikinci kez seçilemez
+00:05 +67: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: kur eklenir, aynı kur ikinci kez seçilemez
+00:05 +68: /home/runner/work/ajans-finans/ajans-finans/test/yedek_test.dart: Daha sekmesi boşken yedek alınmadığı ve kur olmadığı yazar
+00:05 +69: /home/runner/work/ajans-finans/ajans-finans/test/yedek_test.dart: Daha sekmesi boşken yedek alınmadığı ve kur olmadığı yazar
+00:06 +70: /home/runner/work/ajans-finans/ajans-finans/test/yedek_test.dart: Daha sekmesi boşken yedek alınmadığı ve kur olmadığı yazar
+00:06 +71: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: takip listesi küçük ekranda ve büyük yazıda taşmaz
+00:06 +72: /home/runner/work/ajans-finans/ajans-finans/test/yedek_test.dart: Daha sekmesi dışa aktarınca şerit ve son yedek görünür
+00:06 +73: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: Özet en yeni 3 duyuruyu kaynak ve zamanıyla gösterir
+00:06 +74: /home/runner/work/ajans-finans/ajans-finans/test/yedek_test.dart: Daha sekmesi geri yükleme onay ister, sonra Geri al sunar
+00:07 +75: /home/runner/work/ajans-finans/ajans-finans/test/yedek_test.dart: Daha sekmesi geri yükleme onay ister, sonra Geri al sunar
+00:07 +76: /home/runner/work/ajans-finans/ajans-finans/test/yedek_test.dart: Daha sekmesi geri yükleme onay ister, sonra Geri al sunar
+00:07 +77: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: duyurular küçük ekranda ve büyük yazıda taşmaz
+00:07 +78: /home/runner/work/ajans-finans/ajans-finans/test/yedek_test.dart: Daha sekmesi bozuk dosyada uyarı kartı çıkar
+00:07 +79: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: bugünün gündemi kaydedilir; aynı gün ikinci kayıt güncellenir
+00:08 +80: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: kur ve duyuru yokken sıfır değil açıklama görünür
+00:08 +81: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: arşiv günleri listeler ve kaydedilen günü açar
+00:08 +82: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: arşiv günleri listeler ve kaydedilen günü açar
+00:08 +83: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: arşiv günleri listeler ve kaydedilen günü açar
+00:08 +84: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: arşiv günleri listeler ve kaydedilen günü açar
+00:08 +85: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: arşiv günleri listeler ve kaydedilen günü açar
+00:08 +86: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: arşiv günleri listeler ve kaydedilen günü açar
+00:08 +87: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: arşiv günleri listeler ve kaydedilen günü açar
+00:08 +88: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: arşiv günleri listeler ve kaydedilen günü açar
+00:08 +89: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: arşiv günleri listeler ve kaydedilen günü açar
+00:08 +90: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: arşiv günleri listeler ve kaydedilen günü açar
+00:08 +91: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: arşiv günleri listeler ve kaydedilen günü açar
+00:08 +92: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: arşiv günleri listeler ve kaydedilen günü açar
+00:08 +93: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: boş arşivden bugünün gündemi açılır
+00:08 +94: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: bülten ve arşiv ekranları küçük ekranda taşmaz
+00:08 +95: /home/runner/work/ajans-finans/ajans-finans/test/widget_test.dart: (tearDownAll)
+00:08 +95: /home/runner/work/ajans-finans/ajans-finans/test/duyuru_test.dart: TCMB beslemesi (Atom) başlık, https bağlantı ve kaynak okunur
+00:08 +96: /home/runner/work/ajans-finans/ajans-finans/test/duyuru_test.dart: TCMB beslemesi (Atom) İstanbul saati UTC olarak saklanır
+00:08 +97: /home/runner/work/ajans-finans/ajans-finans/test/duyuru_test.dart: TCMB beslemesi (Atom) saati verilmeyen duyuruda yalnız gün yazılır
+00:08 +98: /home/runner/work/ajans-finans/ajans-finans/test/duyuru_test.dart: RSS beslemeleri FED: HTML karakterleri çözülür, GMT İstanbul saatine çevrilir
+00:08 +99: /home/runner/work/ajans-finans/ajans-finans/test/duyuru_test.dart: RSS beslemeleri ECB: baştaki boşluk atılır, +0100 dikkate alınır
+00:08 +100: /home/runner/work/ajans-finans/ajans-finans/test/duyuru_test.dart: RSS beslemeleri okunamayan zaman "zaman bilinmiyor" olur, uydurulmaz
+00:08 +101: /home/runner/work/ajans-finans/ajans-finans/test/duyuru_test.dart: RSS beslemeleri XML değilse ya da kayıt yoksa biçim hatası
+00:08 +102: /home/runner/work/ajans-finans/ajans-finans/test/duyuru_test.dart: bağlantı denetimi yalnız kaynağın kendi alan adı kabul edilir
+00:08 +103: /home/runner/work/ajans-finans/ajans-finans/test/duyuru_test.dart: bağlantı denetimi başka alan adına giden kayıt beslemeden atlanır
+00:08 +104: /home/runner/work/ajans-finans/ajans-finans/test/duyuru_test.dart: birleştirme yenilenen kaynağın eskisi değişir, diğerleri kalır; yeniden eskiye
+00:08 +105: /home/runner/work/ajans-finans/ajans-finans/test/duyuru_test.dart: birleştirme aynı bağlantı bir kez saklanır, kaynak başına sınır var
+00:08 +106: /home/runner/work/ajans-finans/ajans-finans/test/duyuru_test.dart: birleştirme son kontrol, kaynağın en yeni indirme zamanıdır
+00:08 +107: /home/runner/work/ajans-finans/ajans-finans/test/duyuru_test.dart: denetleyici doğru adreslere gidilir, hepsi kaydedilir
+00:08 +108: /home/runner/work/ajans-finans/ajans-finans/test/duyuru_test.dart: denetleyici bir kaynak düşerse eski kaydı kalır ve hata yazılır
+00:09 +109: /home/runner/work/ajans-finans/ajans-finans/test/duyuru_test.dart: denetleyici internet yoksa liste değişmez, her kaynak hata verir
+00:09 +110: /home/runner/work/ajans-finans/ajans-finans/test/duyuru_test.dart: denetleyici kayıtlar yeniden açılınca duyurular geri gelir
+00:09 +111: /home/runner/work/ajans-finans/ajans-finans/test/screenshots_test.dart: (setUpAll)
+00:09 +111: /home/runner/work/ajans-finans/ajans-finans/test/screenshots_test.dart: ekran görüntüleri
+00:09 +111 ~1: /home/runner/work/ajans-finans/ajans-finans/test/screenshots_test.dart: (tearDownAll)
+00:09 +111 ~1: All tests passed!

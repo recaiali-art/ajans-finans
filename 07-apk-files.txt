@@ -1,0 +1,11 @@
+total 111220
+drwxr-xr-x 2 runner runner     4096 Dec  8 11:41 .
+drwxr-xr-x 8 runner runner     4096 Dec  8 11:41 ..
+-rw-r--r-- 1 runner runner 20211974 Dec  8 11:41 app-arm64-v8a-release.apk
+-rw-r--r-- 1 runner runner       40 Dec  8 11:41 app-arm64-v8a-release.apk.sha1
+-rw-r--r-- 1 runner runner 17930244 Dec  8 11:41 app-armeabi-v7a-release.apk
+-rw-r--r-- 1 runner runner       40 Dec  8 11:41 app-armeabi-v7a-release.apk.sha1
+-rw-r--r-- 1 runner runner 54264977 Dec  8 11:41 app-release.apk
+-rw-r--r-- 1 runner runner       40 Dec  8 11:41 app-release.apk.sha1
+-rw-r--r-- 1 runner runner 21447393 Dec  8 11:41 app-x86_64-release.apk
+-rw-r--r-- 1 runner runner       40 Dec  8 11:41 app-x86_64-release.apk.sha1
