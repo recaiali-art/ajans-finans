@@ -26,7 +26,7 @@ git show origin/ci-logs:SUMMARY.txt
 
 Etiket göndermek bu ortamda engelli. Bunun yerine:
 
-1. `pubspec.yaml` içindeki sürümü artır.
+1. `pubspec.yaml` içindeki sürümü artır; `lib/core/surum.dart` içindeki sürümü de aynı yap (Daha sekmesinde görünür, bir test ikisini karşılaştırır).
 2. `CHANGELOG.md` dosyasını o sürüm için yaz.
 3. Commit mesajına **`[release]`** ekleyip main'e gönder.
 4. CI, `v<sürüm>` etiketiyle GitHub Release oluşturur ve APK'yı ekler.

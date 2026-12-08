@@ -9,14 +9,18 @@ abstract class Depo {
   Future<void> yaz(Map<String, Object?> veri);
 }
 
-/// Cihazda uygulama klasöründeki `ajans_finans.json` dosyası.
+/// Cihazda uygulama klasöründeki JSON dosyası; varsayılan `ajans_finans.json`.
+/// Geri yüklemeden önceki kopya da aynı klasörde ayrı bir dosyada durur.
 class DosyaDepo implements Depo {
-  DosyaDepo({Future<Directory> Function()? klasor})
-    : _klasor = klasor ?? getApplicationDocumentsDirectory;
+  DosyaDepo({
+    Future<Directory> Function()? klasor,
+    this.ad = 'ajans_finans.json',
+  }) : _klasor = klasor ?? getApplicationDocumentsDirectory;
 
   final Future<Directory> Function() _klasor;
+  final String ad;
 
-  Future<File> _dosya() async => File('${(await _klasor()).path}/ajans_finans.json');
+  Future<File> _dosya() async => File('${(await _klasor()).path}/$ad');
 
   @override
   Future<Map<String, Object?>> oku() async {
@@ -49,8 +53,10 @@ class BellekDepo implements Depo {
   Map<String, Object?> veri;
 
   @override
-  Future<Map<String, Object?>> oku() async => jsonDecode(jsonEncode(veri)) as Map<String, Object?>;
+  Future<Map<String, Object?>> oku() async =>
+      jsonDecode(jsonEncode(veri)) as Map<String, Object?>;
 
   @override
-  Future<void> yaz(Map<String, Object?> v) async => veri = jsonDecode(jsonEncode(v)) as Map<String, Object?>;
+  Future<void> yaz(Map<String, Object?> v) async =>
+      veri = jsonDecode(jsonEncode(v)) as Map<String, Object?>;
 }

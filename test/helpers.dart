@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:ajans_finans/data/depo.dart';
 import 'package:ajans_finans/data/kayit_deposu.dart';
+import 'package:ajans_finans/data/yedek_dosyalari.dart';
 import 'package:ajans_finans/domain/bulten.dart';
 import 'package:ajans_finans/domain/duyuru.dart';
 import 'package:ajans_finans/domain/kur.dart';
@@ -12,6 +13,7 @@ import 'package:ajans_finans/sources/tcmb.dart';
 import 'package:ajans_finans/domain/kayit.dart';
 import 'package:ajans_finans/state/kur_denetleyici.dart';
 import 'package:ajans_finans/state/takip_denetleyici.dart';
+import 'package:ajans_finans/state/yedek_denetleyici.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -150,3 +152,39 @@ Finder bultenKaydirici() => find
       matching: find.byType(Scrollable),
     )
     .first;
+
+/// Android pencerelerinin yerine geçen sahte dosya kapısı.
+class SahteYedekDosyalari implements YedekDosyalari {
+  /// Kişi "Kaydet" penceresinde vazgeçerse false.
+  bool kaydetsin = true;
+
+  /// Dosya seçme penceresinde seçilen dosyanın metni (null: vazgeçti).
+  String? acilacak;
+  String? kaydedilenAd;
+  String? kaydedilenMetin;
+
+  @override
+  Future<bool> kaydet(String ad, String metin) async {
+    if (!kaydetsin) return false;
+    kaydedilenAd = ad;
+    kaydedilenMetin = metin;
+    return true;
+  }
+
+  @override
+  Future<String?> ac() async => acilacak;
+}
+
+/// Yedek denetleyicisi; saat Salı 8 Aralık 2026, 14:10 (İstanbul).
+YedekDenetleyici bosYedek({
+  KayitDeposu? kayitlar,
+  SahteYedekDosyalari? dosyalar,
+  BellekDepo? kopya,
+  Future<void> Function()? yenile,
+}) => YedekDenetleyici(
+  kayitlar: kayitlar ?? KayitDeposu(BellekDepo()),
+  dosyalar: dosyalar ?? SahteYedekDosyalari(),
+  oncekiKopya: kopya ?? BellekDepo(),
+  yenile: yenile ?? () async {},
+  saat: () => DateTime.utc(2026, 12, 8, 11, 10),
+);

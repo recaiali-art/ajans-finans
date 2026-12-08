@@ -5,9 +5,11 @@ import '../../state/bulten_denetleyici.dart';
 import '../../state/duyuru_denetleyici.dart';
 import '../../state/kur_denetleyici.dart';
 import '../../state/takip_denetleyici.dart';
+import '../../state/yedek_denetleyici.dart';
 import '../theme.dart';
 import 'arsiv.dart';
 import 'bugunun_gundemi.dart';
+import 'daha_tab.dart';
 import 'duyurular_ekrani.dart';
 import 'ozet_tab.dart';
 import 'takip_listem_ekrani.dart';
@@ -20,6 +22,7 @@ class HomeShell extends StatefulWidget {
     required this.takip,
     required this.duyurular,
     required this.bulten,
+    required this.yedek,
     this.now,
   });
 
@@ -27,6 +30,7 @@ class HomeShell extends StatefulWidget {
   final TakipDenetleyici takip;
   final DuyuruDenetleyici duyurular;
   final BultenDenetleyici bulten;
+  final YedekDenetleyici yedek;
   final DateTime? now;
 
   @override
@@ -55,7 +59,7 @@ const _tabs = [
     "Merkez bankası duyuruları şimdilik Özet'teki Duyurular kartında.",
   ),
   _Tab('Arşiv', Icons.inventory_2_outlined, ''),
-  _Tab('Daha', Icons.more_horiz, 'Ayarlar ve yedek burada olacak.'),
+  _Tab('Daha', Icons.more_horiz, ''),
 ];
 
 class _HomeShellState extends State<HomeShell> {
@@ -155,7 +159,7 @@ class _HomeShellState extends State<HomeShell> {
             onGunAc: _arsivGunAc,
             onBugunAc: _bultenAc,
           ),
-          _SoonTab(tab: _tabs[4]),
+          DahaTab(yedek: widget.yedek),
         ],
       ),
       bottomNavigationBar: _BottomBar(
