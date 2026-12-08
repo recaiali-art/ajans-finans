@@ -5,6 +5,7 @@ import 'package:ajans_finans/state/bulten_denetleyici.dart';
 import 'package:ajans_finans/state/duyuru_denetleyici.dart';
 import 'package:ajans_finans/state/kur_denetleyici.dart';
 import 'package:ajans_finans/state/takip_denetleyici.dart';
+import 'package:ajans_finans/state/yedek_denetleyici.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -20,6 +21,7 @@ void main() {
     TakipDenetleyici? takip,
     DuyuruDenetleyici? duyurular,
     BultenDenetleyici? bulten,
+    YedekDenetleyici? yedek,
     DateTime? now,
   }) async {
     t.view.physicalSize = size * 2;
@@ -31,6 +33,7 @@ void main() {
         takip: takip ?? bosTakip(),
         duyurular: duyurular ?? bosDuyurular(),
         bulten: bulten ?? bosBulten(),
+        yedek: yedek ?? bosYedek(),
         now: now ?? DateTime(2026, 12, 7, 8),
       ),
     );
@@ -77,7 +80,7 @@ void main() {
       'Haberler':
           "Merkez bankası duyuruları şimdilik Özet'teki Duyurular kartında.",
       'Arşiv': 'Arşivin henüz boş',
-      'Daha': 'Ayarlar ve yedek burada olacak.',
+      'Daha': 'Yedeği dışa aktar',
     };
     for (final e in aciklama.entries) {
       await t.tap(find.byKey(ValueKey('nav-${e.key}')));
@@ -351,11 +354,7 @@ void main() {
 
   Future<void> kaydet(WidgetTester t) async {
     final dugme = find.byKey(const ValueKey('bulten-kaydet'));
-    await t.scrollUntilVisible(
-      dugme,
-      200,
-      scrollable: bultenKaydirici(),
-    );
+    await t.scrollUntilVisible(dugme, 200, scrollable: bultenKaydirici());
     await t.tap(dugme);
     await t.pumpAndSettle();
   }

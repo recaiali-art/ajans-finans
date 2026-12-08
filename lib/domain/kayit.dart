@@ -34,7 +34,11 @@ class KaynakBilgisi {
 /// Merkez bankası duyurusu. Haber metni kopyalanmaz: yalnız başlık, zaman ve
 /// bağlantı saklanır.
 class Duyuru {
-  const Duyuru({required this.baslik, required this.baglanti, required this.bilgi});
+  const Duyuru({
+    required this.baslik,
+    required this.baglanti,
+    required this.bilgi,
+  });
 
   final String baslik;
   final String baglanti;
@@ -137,6 +141,24 @@ class GunlukBulten {
   }
 }
 
+/// Son dışa aktarılan yedeğin bilgisi (Daha sekmesinde gösterilir).
+class YedekBilgisi {
+  const YedekBilgisi({required this.alindi, required this.dosyaAdi});
+
+  final DateTime alindi;
+  final String dosyaAdi;
+
+  Map<String, Object?> toJson() => {
+    'alindi': alindi.toUtc().toIso8601String(),
+    'dosyaAdi': dosyaAdi,
+  };
+
+  factory YedekBilgisi.fromJson(Map<String, Object?> j) => YedekBilgisi(
+    alindi: DateTime.parse(j['alindi']! as String),
+    dosyaAdi: j['dosyaAdi']! as String,
+  );
+}
+
 /// Uygulamanın bütün kalıcı verisi. Değişmezdir; değiştirmek için
 /// [copyWith] ile yenisi üretilir.
 class Kayitlar {
@@ -145,6 +167,7 @@ class Kayitlar {
     this.duyurular = const [],
     this.takipListesi = const [],
     this.arsiv = const {},
+    this.sonYedek,
   });
 
   /// Belge biçiminin sürümü. Biçim değişirse artırılır ve [Kayitlar.fromJson]
@@ -163,20 +186,26 @@ class Kayitlar {
   /// Günlük bülten arşivi; anahtar "YYYY-AA-GG".
   final Map<String, GunlukBulten> arsiv;
 
+  /// Son dışa aktarılan yedek; hiç alınmadıysa null.
+  final YedekBilgisi? sonYedek;
+
   Kayitlar copyWith({
     KurBulteni? kurBulteni,
     List<Duyuru>? duyurular,
     List<TakipKalemi>? takipListesi,
     Map<String, GunlukBulten>? arsiv,
+    YedekBilgisi? sonYedek,
   }) => Kayitlar(
     kurBulteni: kurBulteni ?? this.kurBulteni,
     duyurular: duyurular ?? this.duyurular,
     takipListesi: takipListesi ?? this.takipListesi,
     arsiv: arsiv ?? this.arsiv,
+    sonYedek: sonYedek ?? this.sonYedek,
   );
 
   /// Günün bültenini arşive ekler; o gün zaten varsa yerine yazar.
-  Kayitlar bulteniKaydet(GunlukBulten b) => copyWith(arsiv: {...arsiv, b.anahtar: b});
+  Kayitlar bulteniKaydet(GunlukBulten b) =>
+      copyWith(arsiv: {...arsiv, b.anahtar: b});
 
   Map<String, Object?> toJson() => {
     'surum': surum,
@@ -184,6 +213,7 @@ class Kayitlar {
     'duyurular': [for (final d in duyurular) d.toJson()],
     'takipListesi': [for (final t in takipListesi) t.toJson()],
     'arsiv': {for (final e in arsiv.entries) e.key: e.value.toJson()},
+    'sonYedek': sonYedek?.toJson(),
   };
 
   /// Belgeyi okur. Bölümler birbirinden bağımsız okunur: bozuk bir bölüm
@@ -193,14 +223,22 @@ class Kayitlar {
   factory Kayitlar.fromJson(Map<String, Object?> j) {
     final s = j['surum'];
     if (s is num && s > surum) {
-      throw FormatException('Bu kayıt uygulamanın daha yeni bir sürümüyle yapılmış ($s)');
+      throw FormatException(
+        'Bu kayıt uygulamanın daha yeni bir sürümüyle yapılmış ($s)',
+      );
     }
     final kb = j['kurBulteni'];
+    final sy = j['sonYedek'];
     return Kayitlar(
-      kurBulteni: kb is Map<String, Object?> ? _dene(() => KurBulteni.fromJson(kb)) : null,
+      kurBulteni: kb is Map<String, Object?>
+          ? _dene(() => KurBulteni.fromJson(kb))
+          : null,
       duyurular: _liste(j['duyurular'], Duyuru.fromJson),
       takipListesi: _liste(j['takipListesi'], TakipKalemi.fromJson),
       arsiv: _arsivOku(j['arsiv']),
+      sonYedek: sy is Map<String, Object?>
+          ? _dene(() => YedekBilgisi.fromJson(sy))
+          : null,
     );
   }
 }
@@ -219,7 +257,10 @@ T? _dene<T extends Object>(T Function() f) {
   }
 }
 
-List<T> _liste<T extends Object>(Object? v, T Function(Map<String, Object?>) oku) {
+List<T> _liste<T extends Object>(
+  Object? v,
+  T Function(Map<String, Object?>) oku,
+) {
   final sonuc = <T>[];
   if (v is! List) return sonuc;
   for (final e in v) {

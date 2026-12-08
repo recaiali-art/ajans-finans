@@ -5,6 +5,7 @@ import 'state/bulten_denetleyici.dart';
 import 'state/duyuru_denetleyici.dart';
 import 'state/kur_denetleyici.dart';
 import 'state/takip_denetleyici.dart';
+import 'state/yedek_denetleyici.dart';
 import 'ui/screens/home_shell.dart';
 import 'ui/theme.dart';
 
@@ -15,6 +16,7 @@ class AjansFinansApp extends StatelessWidget {
     required this.takip,
     required this.duyurular,
     required this.bulten,
+    required this.yedek,
     this.now,
   });
 
@@ -22,6 +24,7 @@ class AjansFinansApp extends StatelessWidget {
   final TakipDenetleyici takip;
   final DuyuruDenetleyici duyurular;
   final BultenDenetleyici bulten;
+  final YedekDenetleyici yedek;
 
   /// Testlerde ekranda görünen tarih sabitlenebilir.
   final DateTime? now;
@@ -40,6 +43,7 @@ class AjansFinansApp extends StatelessWidget {
         takip: takip,
         duyurular: duyurular,
         bulten: bulten,
+        yedek: yedek,
         now: now,
       ),
     );

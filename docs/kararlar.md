@@ -9,6 +9,11 @@ yolu yeniden önermemek için bu dosyaya bakar. Yeni karar en üste eklenir.
 
 ## Verilmiş kararlar
 
+### Yedek (2026-12-08)
+- **Proje sahibi onayladı (tuvalde, kartla):** Yedek Daha sekmesindedir. Dışa aktarma Android'in kendi "Kaydet" penceresiyle yapılır (klasörü kişi seçer, dosya adı `ajans-finans-yedek-YYYY-AA-GG.json`). Geri yükleme şu anki verinin yerine geçer; önce yedektekiyle şu anki veri yan yana gösterilip onay alınır, şu anki verinin kopyası telefonda saklanır ve "Geri al" ile dönülebilir.
+- **Gerekçe:** Yeni paket gerekmez (Android'in pencereleri kısa bir Kotlin koduyla açılır, dosya izni istenmez); Kaydet penceresinde Google Drive da seçilebilir. Geri al sayesinde yanlış dosya yüklemek zarar vermez.
+- **Kurallar:** Yedek, telefondaki kayıt belgesiyle aynı biçimdedir; başına yalnız `uygulama` ve `yedekAlindi` eklenir. Uygulamanın kendi kayıt dosyası da yedek olarak açılır. Daha yeni sürümün yedeği ya da başka/bozuk dosya yüklenmez, veriye dokunulmaz.
+
 ### Logo, uygulama simgesi ve açılış ekranı (2026-12-08)
 - **Proje sahibi seçti (kartla):** Kendi yüklediği yeni logo kullanılır. Telefon simgesi yazısız, yalnız kart grafiği; önceki lime "A" simgesinin yerini alır. Açılış ekranında ortada grafik, altta "AJANS FİNANS" yazısı (tuvalde A seçeneği).
 - **Gerekçe:** Bu düzen Android'in kendi açılış ekranıyla yapılabiliyor, uygulamanın açılışına bekleme eklemiyor. Tam logoyu ortada göstermek ayrı bir ekran ve yaklaşık 1 saniye bekleme isterdi.

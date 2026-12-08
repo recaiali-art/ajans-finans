@@ -71,3 +71,7 @@ String gunIki(DateTime d) => _iki(d.day);
 
 /// Yalnız saat: "12:40".
 String saatYazi(DateTime d) => '${_iki(d.hour)}:${_iki(d.minute)}';
+
+/// "03.12.2026 22:00"
+String tamZaman(DateTime d) =>
+    '${_iki(d.day)}.${_iki(d.month)}.${d.year} ${_iki(d.hour)}:${_iki(d.minute)}';

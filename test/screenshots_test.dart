@@ -42,6 +42,7 @@ void main() {
           takip: takip,
           duyurular: doluDuyurular(),
           bulten: bulten,
+          yedek: bosYedek(kayitlar: takip.kayitlar),
           now: DateTime(2026, 12, 7, 8),
         ),
       ),
