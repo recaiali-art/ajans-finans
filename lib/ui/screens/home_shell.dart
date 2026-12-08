@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../../domain/kayit.dart';
+import '../../state/bulten_denetleyici.dart';
 import '../../state/duyuru_denetleyici.dart';
 import '../../state/kur_denetleyici.dart';
 import '../../state/takip_denetleyici.dart';
 import '../theme.dart';
+import 'arsiv.dart';
+import 'bugunun_gundemi.dart';
 import 'duyurular_ekrani.dart';
 import 'ozet_tab.dart';
 import 'takip_listem_ekrani.dart';
@@ -15,12 +19,14 @@ class HomeShell extends StatefulWidget {
     required this.kurlar,
     required this.takip,
     required this.duyurular,
+    required this.bulten,
     this.now,
   });
 
   final KurDenetleyici kurlar;
   final TakipDenetleyici takip;
   final DuyuruDenetleyici duyurular;
+  final BultenDenetleyici bulten;
   final DateTime? now;
 
   @override
@@ -48,11 +54,7 @@ const _tabs = [
     Icons.article_outlined,
     "Merkez bankası duyuruları şimdilik Özet'teki Duyurular kartında.",
   ),
-  _Tab(
-    'Arşiv',
-    Icons.inventory_2_outlined,
-    'Kaydettiğin günlük bültenler burada duracak.',
-  ),
+  _Tab('Arşiv', Icons.inventory_2_outlined, ''),
   _Tab('Daha', Icons.more_horiz, 'Ayarlar ve yedek burada olacak.'),
 ];
 
@@ -98,6 +100,38 @@ class _HomeShellState extends State<HomeShell> {
     );
   }
 
+  /// Alt menüsüyle birlikte bir ekran açar. Alt menüden başka bir sekmeye
+  /// dokunulunca ekran kapanır ve o sekme açılır.
+  void _ac(int sekme, Widget Function(Widget altMenu) ekran) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (routeContext) => ekran(
+          _BottomBar(
+            index: sekme,
+            onTap: (i) {
+              Navigator.of(routeContext).popUntil((r) => r.isFirst);
+              setState(() => index = i);
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _bultenAc() => _ac(
+    0,
+    (altMenu) => BugununGundemiEkrani(
+      bulten: widget.bulten,
+      kurlar: widget.kurlar,
+      duyurular: widget.duyurular,
+      now: widget.now,
+      altMenu: altMenu,
+    ),
+  );
+
+  void _arsivGunAc(GunlukBulten gun) =>
+      _ac(3, (altMenu) => ArsivGunEkrani(gun: gun, altMenu: altMenu));
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -110,9 +144,18 @@ class _HomeShellState extends State<HomeShell> {
             duyurular: widget.duyurular,
             onTakipAc: _takipAc,
             onDuyurularAc: _duyurularAc,
+            bulten: widget.bulten,
+            onBultenAc: _bultenAc,
             now: widget.now,
           ),
-          for (final t in _tabs.skip(1)) _SoonTab(tab: t),
+          _SoonTab(tab: _tabs[1]),
+          _SoonTab(tab: _tabs[2]),
+          ArsivTab(
+            bulten: widget.bulten,
+            onGunAc: _arsivGunAc,
+            onBugunAc: _bultenAc,
+          ),
+          _SoonTab(tab: _tabs[4]),
         ],
       ),
       bottomNavigationBar: _BottomBar(
